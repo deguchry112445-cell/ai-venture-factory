@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head><script async src="https://www.googletagmanager.com/gtag/js?id=G-5CN8X87Q8W"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-5CN8X87Q8W");document.addEventListener("click",function(e){var a=e.target.closest("a");if(a&&a.href&&a.href.indexOf("stripe.com")!==-1){gtag("event","begin_checkout",{item_name:"proj_0f1c4fab-ebb8-4bec-b95b-59c8db731691_project",value:1480,currency:"JPY"});}});</script><script>(function(){var p=new URLSearchParams(window.location.search),k=p.get("key"),s="vf_unlocked_proj_0f1c4fab-ebb8-4bec-b95b-59c8db731691_project";if(k==="9usysdaf94kls433v3qcj"){var f=localStorage.getItem(s)!=="true";localStorage.setItem(s,"true");if(f&&typeof gtag==="function"){gtag("event","first_product_access",{item_name:"proj_0f1c4fab-ebb8-4bec-b95b-59c8db731691_project"});}}else if(localStorage.getItem(s)!=="true"){document.documentElement.innerHTML="<body style=\"background:#0f172a;color:#f8fafc;font-family:sans-serif;display:flex;align-items:center;justify-content:center;height:100vh;margin:0\"><div style=\"text-align:center;padding:2rem;border:1px solid #334155;border-radius:1rem;max-width:420px\"><h2>購入者専用ページ</h2><p style=\"color:#94a3b8;font-size:.9rem\">購入完了後の正規リダイレクトからのみアクセス可能です。</p><a href=\"https://deguchry112445-cell.github.io/ai-venture-factory/proj_0f1c4fab-ebb8-4bec-b95b-59c8db731691_project/\" style=\"display:inline-block;margin-top:1rem;padding:.6rem 1.2rem;background:#3b82f6;color:#fff;text-decoration:none;border-radius:.5rem\">販売ページへ戻る</a></div></body>";window.stop();}})();</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>個人コンカフェ専用 キャスト給与・バック動的計算機 【完全版】 | Venture Factory</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-slate-950 text-slate-100 font-sans antialiased selection:bg-rose-500 selection:text-white">
+    
+    <!-- 重要保存バー -->
+    <div class="bg-rose-950/80 border-b border-rose-800/50 py-3 px-4 text-xs text-rose-200 text-center sticky top-0 z-50 backdrop-blur">
+        <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-center gap-2">
+            <span><i class="fa-solid fa-triangle-exclamation text-rose-400 mr-1"></i> 【重要】次回以降もこの完全版を利用するため、必ずこのページをブックマークするか専用URLをコピーして保管してください</span>
+            <button type="button" id="copy-url-btn" class="bg-rose-600 hover:bg-rose-500 text-white px-3 py-1 rounded font-bold transition flex items-center gap-1">
+                <i class="fa-solid fa-copy"></i> 現在の専用URLをコピー
+            </button>
+        </div>
+    </div>
+
+    <!-- ヘッダー -->
+    <header class="border-b border-slate-800 bg-slate-900/50">
+        <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
+            <div class="font-bold text-sm tracking-wide text-rose-500">コンカフェ給与計算機 <span class="text-xs text-slate-400 font-normal">Pro Edition</span></div>
+            <div class="text-xs text-slate-400">Venture Factory</div>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4 py-8 space-y-8">
+        
+        <!-- 入力フォームエリア -->
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 shadow-xl">
+            <h2 class="text-lg font-bold mb-4 flex items-center gap-2">
+                <i class="fa-solid fa-user-plus text-rose-500"></i> キャスト給与データ入力
+            </h2>
+            <form id="salary-form" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div>
+                    <label class="block text-xs text-slate-400 mb-1">キャスト名</label>
+                    <input type="text" id="input-name" required class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-sm text-slate-200 focus:outline-none focus:border-rose-500" placeholder="例: るな">
+                </div>
+                <div>
+                    <label class="block text-xs text-slate-400 mb-1">基本時給 (円)</label>
+                    <input type="number" id="input-wage" min="0" value="1200" required class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-sm text-slate-200 focus:outline-none focus:border-rose-500">
+                </div>
+                <div>
+                    <label class="block text-xs text-slate-400 mb-1">総勤務時間 (h)</label>
+                    <input type="number" id="input-hours" min="0" step="0.5" value="40" required class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-sm text-slate-200 focus:outline-none focus:border-rose-500">
+                </div>
+                <div>
+                    <label class="block text-xs text-slate-400 mb-1">ドリンクバック総額 (円)</label>
+                    <input type="number" id="input-drink" min="0" value="0" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-sm text-slate-200 focus:outline-none focus:border-rose-500">
+                </div>
+                <div>
+                    <label class="block text-xs text-slate-400 mb-1">チェキバック総額 (円)</label>
+                    <input type="number" id="input-cheki" min="0" value="0" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-sm text-slate-200 focus:outline-none focus:border-rose-500">
+                </div>
+                <div>
+                    <label class="block text-xs text-slate-400 mb-1">同伴バック総額 (円)</label>
+                    <input type="number" id="input-douhan" min="0" value="0" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-sm text-slate-200 focus:outline-none focus:border-rose-500">
+                </div>
+                <div>
+                    <label class="block text-xs text-slate-400 mb-1">罰金・雑費控除 (円)</label>
+                    <input type="number" id="input-deduct" min="0" value="0" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-sm text-slate-200 focus:outline-none focus:border-rose-500">
+                </div>
+                <div class="flex items-end">
+                    <button type="submit" class="w-full bg-rose-600 hover:bg-rose-500 text-white font-bold py-2.5 px-4 rounded-lg transition text-sm flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-plus"></i> リストに追加する
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <!-- 一覧・アクションエリア -->
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 shadow-xl">
+            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6 pb-4 border-b border-slate-800">
+                <div>
+                    <h2 class="text-lg font-bold">登録キャスト一覧 & 計算結果</h2>
+                    <p class="text-xs text-slate-400 mt-0.5">※データはブラウザのlocalStorageに自動保存されます</p>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                    <button type="button" id="export-csv-btn" class="bg-slate-800 hover:bg-slate-700 text-xs font-bold text-slate-200 px-4 py-2 rounded-lg border border-slate-700 transition flex items-center gap-1">
+                        <i class="fa-solid fa-file-csv text-emerald-400"></i> CSVエクスポート
+                    </button>
+                    <button type="button" id="clear-all-btn" class="bg-rose-950/50 hover:bg-rose-900/50 text-xs text-rose-300 px-3 py-2 rounded-lg border border-rose-900 transition">
+                        <i class="fa-solid fa-trash"></i> 全クリア
+                    </button>
+                </div>
+            </div>
+
+            <div class="overflow-x-auto">
+                <table class="w-full text-left text-sm">
+                    <thead class="bg-slate-950 text-slate-400 text-xs uppercase border-b border-slate-800">
+                        <tr>
+                            <th class="p-3">キャスト名</th>
+                            <th class="p-3">基本給</th>
+                            <th class="p-3">バック合計</th>
+                            <th class="p-3">控除</th>
+                            <th class="p-3 font-bold text-rose-400">総支給額</th>
+                            <th class="p-3 text-right">操作</th>
+                        </tr>
+                    </thead>
+                    <tbody id="salary-table-body" class="divide-y divide-slate-800/50">
+                        <!-- 動的に挿入 -->
+                    </tbody>
+                </table>
+            </div>
+            <div id="empty-message" class="text-center py-12 text-slate-500 text-sm hidden">
+                登録されているデータがありません。上のフォームからキャストを追加してください。
+            </div>
+        </div>
+
+        <!-- 明細テキスト一括出力エリア -->
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 shadow-xl">
+            <div class="flex justify-between items-center mb-4">
+                <h2 class="text-lg font-bold flex items-center gap-2">
+                    <i class="fa-solid fa-message text-rose-500"></i> LINE配信用 明細テキスト出力
+                </h2>
+                <button type="button" id="copy-all-text-btn" class="bg-slate-800 hover:bg-slate-700 text-xs font-bold text-slate-200 px-4 py-2 rounded-lg border border-slate-700 transition flex items-center gap-1">
+                    <i class="fa-solid fa-copy"></i> 全明細を一括コピー
+                </button>
+            </div>
+            <textarea id="output-textarea" readonly class="w-full h-40 bg-slate-950 border border-slate-800 rounded-xl p-4 text-xs font-mono text-slate-300 focus:outline-none" placeholder="キャストを追加すると明細テキストがここに生成されます..."></textarea>
+        </div>
+
+        <!-- 利用制限・免責事項 -->
+        <div class="text-xs text-slate-500 space-y-1 px-2">
+            <p>※本ツールは、各店舗における給与計算の補助を目的としたものであり、労務管理・税務申告の完全性を保証するものではありません。</p>
+            <p>※入力されたデータはお使いのブラウザのlocalStorageにのみ保存されます。ブラウザのキャッシュをクリアするとデータが消去されますのでご注意ください。</p>
+        </div>
+    </main>
+
+    <!-- フッター -->
+    <footer class="border-t border-slate-800 py-8 px-4 text-center text-xs text-slate-500">
+        <p>&copy; 2026 Venture Factory. All rights reserved.</p>
+    </footer>
+
+    <script>
+        let salaryData = [];
+
+        function loadData() {
+            const saved = localStorage.getItem('vf_concaffe_salary_data');
+            if (saved) {
+                try {
+                    salaryData = JSON.parse(saved);
+                } catch (e) {
+                    salaryData = [];
+                }
+            }
+        }
+
+        function saveData() {
+            localStorage.setItem('vf_concaffe_salary_data', JSON.stringify(salaryData));
+        }
+
+        function calculateSalary(item) {
+            const wage = Math.max(0, parseFloat(item.wage) || 0);
+            const hours = Math.max(0, parseFloat(item.hours) || 0);
+            const drink = Math.max(0, parseFloat(item.drink) || 0);
+            const cheki = Math.max(0, parseFloat(item.cheki) || 0);
+            const douhan = Math.max(0, parseFloat(item.douhan) || 0);
+            const deduct = Math.max(0, parseFloat(item.deduct) || 0);
+
+            const base = wage * hours;
+            const backs = drink + cheki + douhan;
+            const total = Math.max(0, base + backs - deduct);
+            return { base, backs, total, deduct };
+        }
+
+        function render() {
+            const tbody = document.getElementById('salary-table-body');
+            const emptyMsg = document.getElementById('empty-message');
+            tbody.innerHTML = '';
+
+            if (salaryData.length === 0) {
+                emptyMsg.classList.remove('hidden');
+                document.getElementById('output-textarea').value = '';
+                return;
+            }
+            emptyMsg.classList.add('hidden');
+
+            let textOutput = '';
+
+            salaryData.forEach((item, index) => {
+                const calc = calculateSalary(item);
+                
+                const tr = document.createElement('tr');
+                tr.className = 'hover:bg-slate-800/30 transition';
+                
+                const tdName = document.createElement('td');
+                tdName.className = 'p-3 font-semibold';
+                tdName.textContent = item.name;
+                
+                const tdBase = document.createElement('td');
+                tdBase.className = 'p-3';
+                tdBase.textContent = '¥' + calc.base.toLocaleString();
+                
+                const tdBacks = document.createElement('td');
+                tdBacks.className = 'p-3';
+                tdBacks.textContent = '¥' + calc.backs.toLocaleString();
+                
+                const tdDeduct = document.createElement('td');
+                tdDeduct.className = 'p-3 text-rose-400';
+                tdDeduct.textContent = '-¥' + calc.deduct.toLocaleString();
+                
+                const tdTotal = document.createElement('td');
+                tdTotal.className = 'p-3 font-bold text-rose-400';
+                tdTotal.textContent = '¥' + calc.total.toLocaleString();
+                
+                const tdAction = document.createElement('td');
+                tdAction.className = 'p-3 text-right';
+                const delBtn = document.createElement('button');
+                delBtn.className = 'text-slate-500 hover:text-rose-400 p-1 transition';
+                delBtn.innerHTML = '<i class="fa-solid fa-trash"></i>';
+                delBtn.onclick = () => deleteItem(index);
+                tdAction.appendChild(delBtn);
+
+                tr.appendChild(tdName);
+                tr.appendChild(tdBase);
+                tr.appendChild(tdBacks);
+                tr.appendChild(tdDeduct);
+                tr.appendChild(tdTotal);
+                tr.appendChild(tdAction);
+                tbody.appendChild(tr);
+
+                textOutput += `【給与明細】${item.name}様\n・基本給: ¥${calc.base.toLocaleString()} (${item.hours}h)\n・バック合計: ¥${calc.backs.toLocaleString()} (ドリ:${item.drink}/チェキ:${item.cheki}/同伴:${item.douhan})\n・控除: -¥${calc.deduct.toLocaleString()}\n-------------------\n総支給額: ¥${calc.total.toLocaleString()}\n\n`;
+            });
+
+            document.getElementById('output-textarea').value = textOutput.trim();
+        }
+
+        document.getElementById('salary-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const newItem = {
+                name: document.getElementById('input-name').value.trim(),
+                wage: document.getElementById('input-wage').value,
+                hours: document.getElementById('input-hours').value,
+                drink: document.getElementById('input-drink').value,
+                cheki: document.getElementById('input-cheki').value,
+                douhan: document.getElementById('input-douhan').value,
+                deduct: document.getElementById('input-deduct').value
+            };
+            salaryData.push(newItem);
+            saveData();
+            render();
+            e.target.reset();
+            document.getElementById('input-wage').value = '1200';
+            document.getElementById('input-hours').value = '40';
+        });
+
+        function deleteItem(index) {
+            salaryData.splice(index, 1);
+            saveData();
+            render();
+        }
+
+        document.getElementById('clear-all-btn').addEventListener('click', () => {
+            if (confirm('登録されているすべてのデータを削除しますか？')) {
+                salaryData = [];
+                saveData();
+                render();
+            }
+        });
+
+        document.getElementById('copy-url-btn').addEventListener('click', () => {
+            navigator.clipboard.writeText(window.location.href).then(() => {
+                alert('専用URLをコピーしました！');
+            });
+        });
+
+        document.getElementById('copy-all-text-btn').addEventListener('click', () => {
+            const ta = document.getElementById('output-textarea');
+            ta.select();
+            navigator.clipboard.writeText(ta.value).then(() => {
+                alert('全明細テキストをコピーしました！');
+            });
+        });
+
+        document.getElementById('export-csv-btn').addEventListener('click', () => {
+            if (salaryData.length === 0) {
+                alert('エクスポートするデータがありません。');
+                return;
+            }
+            let csv = '\uFEFFキャスト名,基本給,バック合計,控除,総支給額\n';
+            salaryData.forEach(item => {
+                const c = calculateSalary(item);
+                csv += `"${item.name}",${c.base},${c.backs},${c.deduct},${c.total}\n`;
+            });
+            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'concaffe_salary_' + new Date().toISOString().slice(0, 10) + '.csv';
+            a.click();
+            URL.revokeObjectURL(url);
+        });
+
+        loadData();
+        render();
+    </script>
+</body>
+</html>
