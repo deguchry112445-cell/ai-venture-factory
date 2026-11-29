@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head><script async src="https://www.googletagmanager.com/gtag/js?id=G-5CN8X87Q8W"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-5CN8X87Q8W");document.addEventListener("click",function(e){var a=e.target.closest("a");if(a&&a.href&&a.href.indexOf("stripe.com")!==-1){gtag("event","begin_checkout",{item_name:"proj_156d4bbc-51c5-4cd6-80f2-f5c8e05a9c08_project",value:1480,currency:"JPY"});}});</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>個人ライブハウス専用 複数出演者・売上歩合動的計算機</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-slate-900 text-slate-100 font-sans antialiased selection:bg-indigo-500 selection:text-white">
+    <!-- ヘッダー -->
+    <header class="border-b border-slate-800 bg-slate-900/80 backdrop-blur sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto px-4 py-4 flex justify-between items-center">
+            <a href="../" class="text-sm text-slate-400 hover:text-white transition flex items-center gap-2">
+                <i class="fa-solid fa-arrow-left"></i> ツール一覧へ戻る
+            </a>
+            <span class="text-xs bg-indigo-500/10 text-indigo-400 border border-indigo-500/20 px-3 py-1 rounded-full font-medium">TRK-A ライセンス</span>
+        </div>
+    </header>
+
+    <!-- ヒーローセクション -->
+    <section class="py-20 px-4 text-center relative overflow-hidden">
+        <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-indigo-900/20 via-slate-900 to-slate-900 pointer-events-none"></div>
+        <div class="max-w-4xl mx-auto relative z-10">
+            <div class="inline-flex items-center gap-2 bg-rose-500/10 border border-rose-500/20 text-rose-400 px-4 py-1.5 rounded-full text-sm font-semibold mb-6">
+                <i class="fa-solid fa-triangle-exclamation"></i> 計算ミスや出演者とのトラブルにサヨナラ
+            </div>
+            <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight leading-tight mb-6">
+                チケット売上・ドリンクバックの計算ミスで<br class="hidden md:inline">
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-pink-400">出演者と揉めていませんか？</span>
+            </h1>
+            <p class="text-lg md:text-xl text-slate-300 mb-10 max-w-2xl mx-auto leading-relaxed">
+                条件を入力するだけで、複数出演者の複雑な歩合分配と精算書を3秒で自動出力するライブハウス専用計算機。
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <a href="https://buy.stripe.com/4gMbJ10RN3Di3ee4xneQM0E" class="bg-indigo-600 hover:bg-indigo-500 text-white font-bold px-8 py-4 rounded-xl shadow-lg shadow-indigo-600/30 transition transform hover:-translate-y-0.5 flex items-center justify-center gap-3 text-lg">
+                    <i class="fa-solid fa-cart-shopping"></i> 今すぐ導入する (1,480円)
+                </a>
+                <a href="#demo" class="bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold px-8 py-4 rounded-xl transition flex items-center justify-center gap-2 text-lg">
+                    <i class="fa-solid fa-desktop"></i> 無料デモを試す
+                </a>
+            </div>
+            <p class="text-xs text-slate-500 mt-4">※ブラウザ上で即座に使える買い切りWebツール（データ自動保存・CSV出力機能付き）</p>
+        </div>
+    </section>
+
+    <!-- 課題と解決 -->
+    <section class="py-16 bg-slate-950/50 border-y border-slate-800 px-4">
+        <div class="max-w-5xl mx-auto">
+            <h2 class="text-2xl md:text-3xl font-bold text-center mb-12">こんな「精算の悩み」を抱えていませんか？</h2>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-slate-900 border border-slate-800 p-6 rounded-2xl">
+                    <div class="w-12 h-12 bg-rose-500/10 text-rose-400 rounded-xl flex items-center justify-center text-xl mb-4">
+                        <i class="fa-solid fa-calculator"></i>
+                    </div>
+                    <h3 class="font-bold text-lg mb-2 text-slate-200">複雑な歩合条件の計算ミス</h3>
+                    <p class="text-slate-400 text-sm">「売上〇円以上で歩合率アップ」「ドリンクバック別枠控除」など、手計算やExcelの関数ミスで信頼を失うリスク。</p>
+                </div>
+                <div class="bg-slate-900 border border-slate-800 p-6 rounded-2xl">
+                    <div class="w-12 h-12 bg-amber-500/10 text-amber-400 rounded-xl flex items-center justify-center text-xl mb-4">
+                        <i class="fa-solid fa-clock"></i>
+                    </div>
+                    <h3 class="font-bold text-lg mb-2 text-slate-200">終演後の精算に時間がかかる</h3>
+                    <p class="text-slate-400 text-sm">ライブが終わって疲れている中、各出演者の取り分を電卓で叩き直す作業はスタッフの大きな負担に。</p>
+                </div>
+                <div class="bg-slate-900 border border-slate-800 p-6 rounded-2xl">
+                    <div class="w-12 h-12 bg-indigo-500/10 text-indigo-400 rounded-xl flex items-center justify-center text-xl mb-4">
+                        <i class="fa-solid fa-face-frowning"></i>
+                    </div>
+                    <h3 class="font-bold text-lg mb-2 text-slate-200">出演者とのトラブル</h3>
+                    <p class="text-slate-400 text-sm">「思っていた金額と違う」と指摘され、その場で根拠を示せずクレームに発展してしまう悪循環。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 無料ライブ体験デモ枠 -->
+    <section id="demo" class="py-20 px-4 max-w-4xl mx-auto">
+        <div class="text-center mb-10">
+            <span class="bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 text-xs px-3 py-1 rounded-full font-semibold">無料ライブ体験デモ枠</span>
+            <h2 class="text-3xl font-bold mt-3 mb-2">今すぐブラウザで動作を体感</h2>
+            <p class="text-slate-400 text-sm">登録不要で計算ロジックをお試しいただけます。</p>
+        </div>
+
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 md:p-8 shadow-2xl">
+            <div class="flex justify-between items-center mb-6 pb-4 border-b border-slate-800">
+                <h3 class="font-bold text-lg text-slate-200"><i class="fa-solid fa-sliders text-indigo-400 mr-2"></i>デモ入力フォーム</h3>
+                <button type="button" id="demo-sample-btn" class="bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold px-4 py-2 rounded-lg transition border border-slate-700">
+                    <i class="fa-solid fa-wand-magic-sparkles mr-1 text-indigo-400"></i>サンプルデータを自動入力
+                </button>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-6 mb-6">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-400 mb-2">イベント総チケット売上 (円)</label>
+                    <input type="number" id="demo-total-sales" value="100000" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-slate-100 focus:outline-none focus:border-indigo-500">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-400 mb-2">箱代・チャージ控除額 (円)</label>
+                    <input type="number" id="demo-box-fee" value="20000" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-slate-100 focus:outline-none focus:border-indigo-500">
+                </div>
+            </div>
+
+            <div class="mb-6">
+                <label class="block text-xs font-semibold text-slate-400 mb-2">出演者Aのチケット売上 / 歩合率 (%)</label>
+                <div class="grid grid-cols-2 gap-4">
+                    <input type="number" id="demo-artist-sales" value="60000" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-slate-100 focus:outline-none focus:border-indigo-500" placeholder="売上">
+                    <input type="number" id="demo-artist-rate" value="70" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-slate-100 focus:outline-none focus:border-indigo-500" placeholder="歩合率">
+                </div>
+            </div>
+
+            <div class="bg-slate-950 rounded-xl p-6 border border-slate-800 mb-6">
+                <h4 class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-4">計算結果プレビュー</h4>
+                <div class="grid md:grid-cols-3 gap-4 text-center">
+                    <div class="bg-slate-900 p-4 rounded-lg border border-slate-800">
+                        <div class="text-xs text-slate-400 mb-1">配分対象総額</div>
+                        <div id="demo-res-base" class="text-xl font-bold text-slate-100">0円</div>
+                    </div>
+                    <div class="bg-slate-900 p-4 rounded-lg border border-slate-800">
+                        <div class="text-xs text-slate-400 mb-1">出演者A 取分</div>
+                        <div id="demo-res-artist" class="text-xl font-bold text-indigo-400">0円</div>
+                    </div>
+                    <div class="bg-slate-900 p-4 rounded-lg border border-slate-800">
+                        <div class="text-xs text-slate-400 mb-1">店舗取り分</div>
+                        <div id="demo-res-store" class="text-xl font-bold text-emerald-400">0円</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ロックされた機能 -->
+            <div class="grid md:grid-cols-3 gap-4">
+                <button type="button" class="lock-trigger bg-slate-950 border border-slate-800 text-slate-500 p-3 rounded-xl text-xs font-semibold flex items-center justify-center gap-2 hover:border-indigo-500/50 transition">
+                    <i class="fa-solid fa-lock text-indigo-400"></i> CSV出力機能 (完全版で解放)
+                </button>
+                <button type="button" class="lock-trigger bg-slate-950 border border-slate-800 text-slate-500 p-3 rounded-xl text-xs font-semibold flex items-center justify-center gap-2 hover:border-indigo-500/50 transition">
+                    <i class="fa-solid fa-lock text-indigo-400"></i> 履歴保存・一括処理
+                </button>
+                <button type="button" class="lock-trigger bg-slate-950 border border-slate-800 text-slate-500 p-3 rounded-xl text-xs font-semibold flex items-center justify-center gap-2 hover:border-indigo-500/50 transition">
+                    <i class="fa-solid fa-lock text-indigo-400"></i> 複数出演者(無制限)追加
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- 価格とCTA -->
+    <section class="py-20 bg-slate-950/80 border-t border-slate-800 px-4 text-center">
+        <div class="max-w-3xl mx-auto">
+            <h2 class="text-3xl font-bold mb-6">トラブルゼロの安心を買う</h2>
+            <p class="text-slate-400 mb-8 max-w-xl mx-auto">
+                外部API不使用・モダンJavaScriptによる完全ローカル処理。月額費用一切なし、一度購入すれば永続的にご利用いただけます。
+            </p>
+            <div class="bg-slate-900 border border-indigo-500/30 rounded-3xl p-8 md:p-12 shadow-2xl relative">
+                <div class="absolute -top-3 left-1/2 -translate-x-1/2 bg-indigo-600 text-white px-4 py-1 rounded-full text-xs font-bold uppercase tracking-widest">
+                    買い切りプラン
+                </div>
+                <div class="text-4xl md:text-5xl font-extrabold mb-2">
+                    1,480<span class="text-lg text-slate-400 font-normal">円（税込）</span>
+                </div>
+                <p class="text-slate-400 text-sm mb-8">一回払いの買い切り型・追加料金なし</p>
+                <a href="https://buy.stripe.com/4gMbJ10RN3Di3ee4xneQM0E" class="inline-flex items-center justify-center gap-3 bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-lg px-10 py-5 rounded-xl shadow-xl shadow-indigo-600/30 transition transform hover:-translate-y-0.5 w-full md:w-auto">
+                    <i class="fa-solid fa-shield-halved"></i> 今すぐ完全版を購入する
+                </a>
+                <p class="text-xs text-slate-500 mt-6">※決済完了後、即座に専用URL（完全版ツール）へリダイレクトされます。</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- フッター -->
+    <footer class="py-12 border-t border-slate-800 text-center text-xs text-slate-500 px-4">
+        <div class="max-w-6xl mx-auto space-y-4">
+            <p>特定商取引法に基づく表記は決済画面（Stripe）にてご確認いただけます。</p>
+            <p>&copy; 2026 Venture Factory. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // 独立した純粋計算関数
+        function calculateRevenue(totalSales, boxFee, artistSales, artistRate) {
+            const ts = Math.max(0, Number(totalSales) || 0);
+            const bf = Math.max(0, Number(boxFee) || 0);
+            const as = Math.max(0, Number(artistSales) || 0);
+            const ar = Math.max(0, Math.min(100, Number(artistRate) || 0));
+
+            const base = Math.max(0, ts - bf);
+            const actualArtistSales = Math.min(as, ts);
+            const artistShare = Math.round(actualArtistSales * (ar / 100));
+            const storeShare = Math.max(0, base - artistShare);
+
+            return {
+                base,
+                artistShare,
+                storeShare
+            };
+        }
+
+        function updateDemo() {
+            const ts = document.getElementById('demo-total-sales').value;
+            const bf = document.getElementById('demo-box-fee').value;
+            const as = document.getElementById('demo-artist-sales').value;
+            const ar = document.getElementById('demo-artist-rate').value;
+
+            const res = calculateRevenue(ts, bf, as, ar);
+
+            document.getElementById('demo-res-base').textContent = res.base.toLocaleString() + '円';
+            document.getElementById('demo-res-artist').textContent = res.artistShare.toLocaleString() + '円';
+            document.getElementById('demo-res-store').textContent = res.storeShare.toLocaleString() + '円';
+        }
+
+        document.querySelectorAll('#demo input').forEach(input => {
+            input.addEventListener('input', updateDemo);
+        });
+
+        document.getElementById('demo-sample-btn').addEventListener('click', () => {
+            document.getElementById('demo-total-sales').value = 120000;
+            document.getElementById('demo-box-fee').value = 30000;
+            document.getElementById('demo-artist-sales').value = 75000;
+            document.getElementById('demo-artist-rate').value = 80;
+            updateDemo();
+        });
+
+        document.querySelectorAll('.lock-trigger').forEach(btn => {
+            btn.addEventListener('click', () => {
+                window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+            });
+        });
+
+        updateDemo();
+    </script>
+</body>
+</html>
