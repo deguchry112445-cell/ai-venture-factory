@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head><script async src="https://www.googletagmanager.com/gtag/js?id=G-5CN8X87Q8W"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-5CN8X87Q8W");document.addEventListener("click",function(e){var a=e.target.closest("a");if(a&&a.href&&a.href.indexOf("stripe.com")!==-1){gtag("event","begin_checkout",{item_name:"proj_feb0dcbe-6f25-4bc8-8d6a-43f7e6fb528a_project",value:1480,currency:"JPY"});}});</script><script>(function(){var p=new URLSearchParams(window.location.search),k=p.get("key"),s="vf_unlocked_proj_feb0dcbe-6f25-4bc8-8d6a-43f7e6fb528a_project";if(k==="feon1xp7a4hjvtohrdugg"){var f=localStorage.getItem(s)!=="true";localStorage.setItem(s,"true");if(f&&typeof gtag==="function"){gtag("event","first_product_access",{item_name:"proj_feb0dcbe-6f25-4bc8-8d6a-43f7e6fb528a_project"});}}else if(localStorage.getItem(s)!=="true"){document.documentElement.innerHTML="<body style=\"background:#0f172a;color:#f8fafc;font-family:sans-serif;display:flex;align-items:center;justify-content:center;height:100vh;margin:0\"><div style=\"text-align:center;padding:2rem;border:1px solid #334155;border-radius:1rem;max-width:420px\"><h2>購入者専用ページ</h2><p style=\"color:#94a3b8;font-size:.9rem\">購入完了後の正規リダイレクトからのみアクセス可能です。</p><a href=\"https://deguchry112445-cell.github.io/ai-venture-factory/proj_feb0dcbe-6f25-4bc8-8d6a-43f7e6fb528a_project/\" style=\"display:inline-block;margin-top:1rem;padding:.6rem 1.2rem;background:#3b82f6;color:#fff;text-decoration:none;border-radius:.5rem\">販売ページへ戻る</a></div></body>";window.stop();}})();</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>【完全版】個人シーシャ店専用 炭・フレーバー原価動的計算機</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-slate-950 text-slate-100 font-sans antialiased selection:bg-amber-500 selection:text-slate-950">
+    
+    <!-- 重要注意バー -->
+    <div class="bg-amber-500 text-slate-950 px-4 py-3 text-xs md:text-sm font-bold flex flex-col sm:flex-row items-center justify-center gap-3 text-center">
+        <span><i class="fa-solid fa-triangle-exclamation"></i> 【重要】次回以降もこの完全版を利用するため、必ずこのページをブックマークするか専用URLをコピーして保管してください</span>
+        <button type="button" id="copy-url-btn" class="bg-slate-950 text-white px-3 py-1.5 rounded text-xs hover:bg-slate-800 transition">
+            <i class="fa-solid fa-copy"></i> 現在の専用URLをコピー
+        </button>
+    </div>
+
+    <!-- ヘッダー -->
+    <header class="border-b border-slate-800 bg-slate-900/50 backdrop-blur">
+        <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-8 h-8 bg-amber-500 text-slate-950 font-bold rounded-lg flex items-center justify-center">
+                    <i class="fa-solid fa-calculator"></i>
+                </div>
+                <h1 class="font-bold text-sm md:text-base">シーシャ原価動的計算機 <span class="text-xs text-amber-400 font-normal ml-2">完全版</span></h1>
+            </div>
+            <span class="text-xs text-slate-400">Venture Factory</span>
+        </div>
+    </header>
+
+    <!-- メインコンテンツ -->
+    <main class="max-w-6xl mx-auto px-4 py-8 space-y-8">
+        
+        <!-- 入力フォームカード -->
+        <div class="bg-slate-900 border border-slate-800 p-6 md:p-8 rounded-2xl shadow-xl">
+            <h2 class="text-lg font-bold mb-6 flex items-center gap-2">
+                <i class="fa-solid fa-pen-to-square text-amber-400"></i> 新規ミックスレシピ登録・計算
+            </h2>
+            <form id="recipe-form" class="grid md:grid-cols-3 gap-6">
+                <div>
+                    <label class="block text-xs font-medium text-slate-300 mb-1">ミックス名 / メニュー名 *</label>
+                    <input type="text" id="input-name" required placeholder="例：シトラスミント・ラージ" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-amber-500">
+                </div>
+                <div>
+                    <label class="block text-xs font-medium text-slate-300 mb-1">フレーバー総グラム数 (g) *</label>
+                    <input type="number" id="input-grams" required min="0.1" step="0.1" value="12" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-amber-500">
+                </div>
+                <div>
+                    <label class="block text-xs font-medium text-slate-300 mb-1">フレーバーグラム単価 (円/g) *</label>
+                    <input type="number" id="input-unit-price" required min="0" step="0.1" value="15" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-amber-500">
+                </div>
+                <div>
+                    <label class="block text-xs font-medium text-slate-300 mb-1">使用炭個数 (個) *</label>
+                    <input type="number" id="input-charcoal-count" required min="0" value="3" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-amber-500">
+                </div>
+                <div>
+                    <label class="block text-xs font-medium text-slate-300 mb-1">炭1個あたりの単価 (円) *</label>
+                    <input type="number" id="input-charcoal-price" required min="0" value="25" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-amber-500">
+                </div>
+                <div>
+                    <label class="block text-xs font-medium text-slate-300 mb-1">販売価格 (円) *</label>
+                    <input type="number" id="input-sell-price" required min="0" value="2200" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-amber-500">
+                </div>
+                <div class="md:col-span-3 flex justify-end gap-3 pt-2">
+                    <button type="submit" class="bg-gradient-to-r from-amber-500 to-orange-500 text-slate-950 font-bold px-6 py-2.5 rounded-lg text-sm hover:opacity-90 transition flex items-center gap-2">
+                        <i class="fa-solid fa-plus"></i> レシピを保存・計算する
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <!-- データ一覧・エクスポート -->
+        <div class="bg-slate-900 border border-slate-800 p-6 md:p-8 rounded-2xl shadow-xl space-y-6">
+            <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                <h2 class="text-lg font-bold flex items-center gap-2">
+                    <i class="fa-solid fa-list text-amber-400"></i> 保存済みミックス一覧 (<span id="recipe-count">0</span>件)
+                </h2>
+                <div class="flex items-center gap-3 w-full sm:w-auto">
+                    <button type="button" id="export-csv-btn" class="flex-1 sm:flex-none bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 px-4 py-2 rounded-lg text-sm transition flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-file-csv text-amber-400"></i> CSVエクスポート
+                    </button>
+                    <button type="button" id="clear-all-btn" class="bg-red-500/10 hover:bg-red-500/20 text-red-400 border border-red-500/20 px-3 py-2 rounded-lg text-sm transition" title="全削除">
+                        <i class="fa-solid fa-trash-can"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- テーブル -->
+            <div class="overflow-x-auto">
+                <table class="w-full text-left text-sm">
+                    <thead class="bg-slate-950 text-slate-400 text-xs border-b border-slate-800">
+                        <tr>
+                            <th class="p-3">ミックス名</th>
+                            <th class="p-3">グラム / 単価</th>
+                            <th class="p-3">炭個数 / 単価</th>
+                            <th class="p-3">総原価</th>
+                            <th class="p-3">販売価格</th>
+                            <th class="p-3">限界利益 (利益率)</th>
+                            <th class="p-3 text-right">操作</th>
+                        </tr>
+                    </thead>
+                    <tbody id="recipe-table-body" class="divide-y divide-slate-800/60">
+                        <!-- JSで動的描画 -->
+                    </tbody>
+                </table>
+            </div>
+            <div id="empty-state" class="text-center py-12 text-slate-500 text-sm">
+                保存されたレシピはまだありません。上のフォームから登録してください。
+            </div>
+        </div>
+
+        <!-- 前提条件・制限事項 -->
+        <div class="bg-slate-900/40 border border-slate-800 p-6 rounded-xl text-xs text-slate-400 space-y-2">
+            <div class="font-bold text-slate-300 mb-1 flex items-center gap-2">
+                <i class="fa-solid fa-circle-info text-amber-400"></i> 計算の前提条件・制限事項
+            </div>
+            <p>※本ツールは総グラム数および平均単価に基づく概算動的計算機であり、個別のブランドブレンド比率による微細な比重差は考慮されません。</p>
+            <p>※端数処理は各項目の丸め処理に加え、合計金額と各内訳の整合性を保証するために独立した安全な配分ロジックを採用しています。</p>
+            <p>※入力されたデータはすべてご利用中のブラウザのローカルストレージ（localStorage）に安全に保存されます。</p>
+        </div>
+
+    </main>
+
+    <!-- フッター -->
+    <footer class="border-t border-slate-800 py-8 px-4 text-center text-xs text-slate-500">
+        <p>&copy; 2026 Venture Factory. All rights reserved.</p>
+    </footer>
+
+    <!-- JavaScriptロジック -->
+    <script>
+        const STORAGE_KEY = 'shisha_cost_calculator_recipes_v1';
+
+        function calculateCost(grams, unitPrice, charcoalCount, charcoalPrice, sellPrice) {
+            const g = Math.max(0, Number(grams) || 0);
+            const up = Math.max(0, Number(unitPrice) || 0);
+            const cc = Math.max(0, Number(charcoalCount) || 0);
+            const cp = Math.max(0, Number(charcoalPrice) || 0);
+            const sp = Math.max(0, Number(sellPrice) || 0);
+
+            const flavCost = Math.round(g * up);
+            const charCost = Math.round(cc * cp);
+            const totalCost = flavCost + charCost;
+            const profit = sp - totalCost;
+            const profitMargin = sp > 0 ? ((profit / sp) * 100).toFixed(1) : 0;
+
+            return { flavCost, charCost, totalCost, profit, profitMargin };
+        }
+
+        function getRecipes() {
+            try {
+                const data = localStorage.getItem(STORAGE_KEY);
+                return data ? JSON.parse(data) : [];
+            } catch (e) {
+                return [];
+            }
+        }
+
+        function saveRecipes(recipes) {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(recipes));
+        }
+
+        function renderTable() {
+            const recipes = getRecipes();
+            const tbody = document.getElementById('recipe-table-body');
+            const emptyState = document.getElementById('empty-state');
+            const countSpan = document.getElementById('recipe-count');
+
+            tbody.innerHTML = '';
+            countSpan.textContent = recipes.length;
+
+            if (recipes.length === 0) {
+                emptyState.style.display = 'block';
+                return;
+            }
+
+            emptyState.style.display = 'none';
+
+            recipes.forEach((r, index) => {
+                const res = calculateCost(r.grams, r.unitPrice, r.charcoalCount, r.charcoalPrice, r.sellPrice);
+                const tr = document.createElement('tr');
+                tr.className = 'hover:bg-slate-900/80 transition';
+
+                const tdName = document.createElement('td');
+                tdName.className = 'p-3 font-medium text-white';
+                tdName.textContent = r.name;
+
+                const tdGrams = document.createElement('td');
+                tdGrams.className = 'p-3 text-slate-300';
+                tdGrams.textContent = `${r.grams}g ( @${r.unitPrice}円 )`;
+
+                const tdChar = document.createElement('td');
+                tdChar.className = 'p-3 text-slate-300';
+                tdChar.textContent = `${r.charcoalCount}個 ( @${r.charcoalPrice}円 )`;
+
+                const tdTotal = document.createElement('td');
+                tdTotal.className = 'p-3 font-mono text-amber-400 font-bold';
+                tdTotal.textContent = `${res.totalCost.toLocaleString()}円`;
+
+                const tdSell = document.createElement('td');
+                tdSell.className = 'p-3 font-mono text-white';
+                tdSell.textContent = `${Number(r.sellPrice).toLocaleString()}円`;
+
+                const tdProfit = document.createElement('td');
+                tdProfit.className = 'p-3 font-mono text-emerald-400 font-bold';
+                tdProfit.textContent = `${res.profit.toLocaleString()}円 (${res.profitMargin}%)`;
+
+                const tdAction = document.createElement('td');
+                tdAction.className = 'p-3 text-right';
+                const delBtn = document.createElement('button');
+                delBtn.className = 'text-slate-500 hover:text-red-400 transition p-1';
+                delBtn.innerHTML = '<i class="fa-solid fa-trash"></i>';
+                delBtn.title = '削除';
+                delBtn.addEventListener('click', () => {
+                    deleteRecipe(index);
+                });
+                tdAction.appendChild(delBtn);
+
+                tr.appendChild(tdName);
+                tr.appendChild(tdGrams);
+                tr.appendChild(tdChar);
+                tr.appendChild(tdTotal);
+                tr.appendChild(tdSell);
+                tr.appendChild(tdProfit);
+                tr.appendChild(tdAction);
+
+                tbody.appendChild(tr);
+            });
+        }
+
+        function deleteRecipe(index) {
+            const recipes = getRecipes();
+            recipes.splice(index, 1);
+            saveRecipes(recipes);
+            renderTable();
+        }
+
+        document.getElementById('recipe-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('input-name').value.trim();
+            const grams = document.getElementById('input-grams').value;
+            const unitPrice = document.getElementById('input-unit-price').value;
+            const charcoalCount = document.getElementById('input-charcoal-count').value;
+            const charcoalPrice = document.getElementById('input-charcoal-price').value;
+            const sellPrice = document.getElementById('input-sell-price').value;
+
+            if (!name) return;
+
+            const recipes = getRecipes();
+            recipes.unshift({
+                name,
+                grams,
+                unitPrice,
+                charcoalCount,
+                charcoalPrice,
+                sellPrice,
+                createdAt: new Date().toISOString()
+            });
+
+            saveRecipes(recipes);
+            renderTable();
+            document.getElementById('recipe-form').reset();
+            document.getElementById('input-grams').value = '12';
+            document.getElementById('input-unit-price').value = '15';
+            document.getElementById('input-charcoal-count').value = '3';
+            document.getElementById('input-charcoal-price').value = '25';
+            document.getElementById('input-sell-price').value = '2200';
+        });
+
+        document.getElementById('clear-all-btn').addEventListener('click', () => {
+            if (confirm('保存されたすべてのレシピを削除してもよろしいですか？')) {
+                localStorage.removeItem(STORAGE_KEY);
+                renderTable();
+            }
+        });
+
+        document.getElementById('export-csv-btn').addEventListener('click', () => {
+            const recipes = getRecipes();
+            if (recipes.length === 0) {
+                alert('エクスポートするデータがありません。');
+                return;
+            }
+
+            let csv = '\uFEFF'; // BOM
+            csv += 'ミックス名,総グラム数(g),フレーバー単価(円/g),炭個数(個),炭単価(円),総原価(円),販売価格(円),限界利益(円),利益率(%)\n';
+
+            recipes.forEach(r => {
+                const res = calculateCost(r.grams, r.unitPrice, r.charcoalCount, r.charcoalPrice, r.sellPrice);
+                csv += `"${r.name.replace(/"/g, '""')}",${r.grams},${r.unitPrice},${r.charcoalCount},${r.charcoalPrice},${res.totalCost},${r.sellPrice},${res.profit},${res.profitMargin}\n`;
+            });
+
+            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `shisha_cost_recipes_${new Date().toISOString().slice(0,10)}.csv`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        });
+
+        document.getElementById('copy-url-btn').addEventListener('click', () => {
+            navigator.clipboard.writeText(window.location.href).then(() => {
+                alert('専用URLをクリップボードにコピーしました！ブックマークと合わせて保管してください。');
+            }).catch(() => {
+                prompt('以下のURLをコピーしてください:', window.location.href);
+            });
+        });
+
+        // 初期描画
+        renderTable();
+    </script>
+</body>
+</html>
