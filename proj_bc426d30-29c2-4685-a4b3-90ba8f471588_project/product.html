@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head><script async src="https://www.googletagmanager.com/gtag/js?id=G-5CN8X87Q8W"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-5CN8X87Q8W");document.addEventListener("click",function(e){var a=e.target.closest("a");if(a&&a.href&&a.href.indexOf("stripe.com")!==-1){gtag("event","begin_checkout",{item_name:"proj_bc426d30-29c2-4685-a4b3-90ba8f471588_project",value:1480,currency:"JPY"});}});</script><script>(function(){var p=new URLSearchParams(window.location.search),k=p.get("key"),s="vf_unlocked_proj_bc426d30-29c2-4685-a4b3-90ba8f471588_project";if(k==="4luu2i32wpcir7hdcgul4"){var f=localStorage.getItem(s)!=="true";localStorage.setItem(s,"true");if(f&&typeof gtag==="function"){gtag("event","first_product_access",{item_name:"proj_bc426d30-29c2-4685-a4b3-90ba8f471588_project"});}}else if(localStorage.getItem(s)!=="true"){document.documentElement.innerHTML="<body style=\"background:#0f172a;color:#f8fafc;font-family:sans-serif;display:flex;align-items:center;justify-content:center;height:100vh;margin:0\"><div style=\"text-align:center;padding:2rem;border:1px solid #334155;border-radius:1rem;max-width:420px\"><h2>購入者専用ページ</h2><p style=\"color:#94a3b8;font-size:.9rem\">購入完了後の正規リダイレクトからのみアクセス可能です。</p><a href=\"https://deguchry112445-cell.github.io/ai-venture-factory/proj_bc426d30-29c2-4685-a4b3-90ba8f471588_project/\" style=\"display:inline-block;margin-top:1rem;padding:.6rem 1.2rem;background:#3b82f6;color:#fff;text-decoration:none;border-radius:.5rem\">販売ページへ戻る</a></div></body>";window.stop();}})();</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>個人サウナ専用 貸切枠別・電気・水道代動的按分計算機【完全版】</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-slate-900 text-slate-100 font-sans antialiased min-h-screen flex flex-col">
+    <!-- 注意バー -->
+    <div class="bg-amber-500 text-slate-950 px-4 py-2 text-xs font-bold text-center flex flex-col sm:flex-row items-center justify-center gap-2">
+        <span>【重要】次回以降もこの完全版を利用するため、必ずこのページをブックマークするか専用URLをコピーして保管してください。</span>
+        <button type="button" id="copy-url-btn" class="bg-slate-950 text-amber-400 hover:bg-slate-900 px-3 py-1 rounded text-[11px] transition">
+            現在の専用URLをコピー
+        </button>
+    </div>
+
+    <!-- ヘッダー -->
+    <header class="bg-slate-900 border-b border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+                <i class="fa-solid fa-calculator text-amber-400"></i>
+                <span class="font-bold text-sm sm:text-base">個人サウナ専用 貸切枠別按分計算機 <span class="text-xs bg-amber-500/10 text-amber-400 border border-amber-500/30 px-2 py-0.5 rounded font-normal">完全版</span></span>
+            </div>
+            <span class="text-xs text-slate-400">Venture Factory</span>
+        </div>
+    </header>
+
+    <!-- メインコンテンツ -->
+    <main class="flex-1 max-w-7xl w-full mx-auto p-4 sm:p-6 lg:p-8 grid lg:grid-cols-3 gap-8">
+        <!-- 入力エリア -->
+        <div class="lg:col-span-1 space-y-6">
+            <div class="bg-slate-800/50 border border-slate-700/80 rounded-2xl p-5">
+                <h2 class="font-bold text-sm mb-4 flex items-center gap-2">
+                    <i class="fa-solid fa-file-invoice-dollar text-amber-400"></i> 請求書総額の入力
+                </h2>
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-medium text-slate-300 mb-1">電気代総額 (円)</label>
+                        <input type="number" id="app-elec" value="50000" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-amber-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-slate-300 mb-1">水道代総額 (円)</label>
+                        <input type="number" id="app-water" value="18000" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-amber-500">
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-slate-800/50 border border-slate-700/80 rounded-2xl p-5">
+                <div class="flex items-center justify-between mb-4">
+                    <h2 class="font-bold text-sm flex items-center gap-2">
+                        <i class="fa-solid fa-list-check text-amber-400"></i> 利用枠・ウエイト設定
+                    </h2>
+                    <button type="button" id="add-slot-btn" class="bg-slate-700 hover:bg-slate-600 text-xs px-3 py-1.5 rounded-lg transition">
+                        + 枠を追加
+                    </button>
+                </div>
+                <div id="app-slots-list" class="space-y-3">
+                    <!-- 動的生成 -->
+                </div>
+            </div>
+
+            <button type="button" id="calc-execute-btn" class="w-full bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold py-3.5 rounded-xl transition shadow-lg text-sm">
+                計算を実行・結果を更新
+            </button>
+        </div>
+
+        <!-- 結果・管理エリア -->
+        <div class="lg:col-span-2 space-y-6">
+            <div class="bg-slate-800/50 border border-slate-700/80 rounded-2xl p-5">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-4">
+                    <h2 class="font-bold text-sm flex items-center gap-2">
+                        <i class="fa-solid fa-table text-amber-400"></i> 按分計算結果明細（合計ズレゼロ保証）
+                    </h2>
+                    <div class="flex gap-2">
+                        <button type="button" id="save-history-btn" class="bg-slate-700 hover:bg-slate-600 text-xs px-3 py-1.5 rounded-lg transition flex items-center gap-1.5">
+                            <i class="fa-solid fa-bookmark text-amber-400"></i> 履歴に保存
+                        </button>
+                        <button type="button" id="export-csv-btn" class="bg-amber-500/10 hover:bg-amber-500/20 text-amber-400 border border-amber-500/30 text-xs px-3 py-1.5 rounded-lg transition flex items-center gap-1.5">
+                            <i class="fa-solid fa-download"></i> CSV出力
+                        </button>
+                    </div>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left text-xs">
+                        <thead class="bg-slate-900 text-slate-400 uppercase">
+                            <tr>
+                                <th class="p-3 rounded-l-lg">利用枠名称</th>
+                                <th class="p-3 text-right">ウエイト</th>
+                                <th class="p-3 text-right">電気代</th>
+                                <th class="p-3 text-right">水道代</th>
+                                <th class="p-3 text-right rounded-r-lg">合計負担額</th>
+                            </tr>
+                        </thead>
+                        <tbody id="app-result-tbody" class="divide-y divide-slate-800">
+                            <!-- 動的生成 -->
+                        </tbody>
+                    </table>
+                </div>
+                <p class="text-[11px] text-slate-500 mt-4">
+                    ※本ツールは総容積・稼働時間等のウエイトベースの概算であり端数は最大剰余法により完全に元総額に一致させます。
+                </p>
+            </div>
+
+            <!-- 保存された履歴一覧 -->
+            <div class="bg-slate-800/50 border border-slate-700/80 rounded-2xl p-5">
+                <div class="flex items-center justify-between mb-4">
+                    <h2 class="font-bold text-sm flex items-center gap-2">
+                        <i class="fa-solid fa-clock-rotate-left text-amber-400"></i> 保存された計算履歴（LocalStorage自動保存）
+                    </h2>
+                    <button type="button" id="clear-history-btn" class="text-xs text-red-400 hover:text-red-300 transition">
+                        履歴をすべてクリア
+                    </button>
+                </div>
+                <div id="history-list-area" class="space-y-3">
+                    <!-- 動的生成 -->
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- フッター -->
+    <footer class="py-6 bg-slate-950 border-t border-slate-800/60 text-center text-xs text-slate-500">
+        <p class="mb-1">特定商取引法に基づく表記は決済画面（Stripe）にてご確認いただけます。</p>
+        <p>&copy; 2026 Venture Factory. All rights reserved.</p>
+    </footer>
+
+    <!-- アプリケーションスクリプト -->
+    <script>
+        // ＵＲＬコピー
+        document.getElementById('copy-url-btn').addEventListener('click', () => {
+            navigator.clipboard.writeText(window.location.href).then(() => {
+                alert('専用URLをクリップボードにコピーしました！');
+            });
+        });
+
+        // 計算ロジック（純粋関数）
+        function calculateApportionment(totalElec, totalWater, slots) {
+            totalElec = Math.max(0, Number(totalElec) || 0);
+            totalWater = Math.max(0, Number(totalWater) || 0);
+            
+            const validSlots = slots.map(s => ({
+                name: s.name || '無名枠',
+                weight: Math.max(0, Number(s.weight) || 0)
+            }));
+
+            const totalWeight = validSlots.reduce((sum, s) => sum + s.weight, 0);
+            
+            if (totalWeight === 0) {
+                return validSlots.map(s => ({ name: s.name, weight: s.weight, elec: 0, water: 0, total: 0 }));
+            }
+
+            function apportionWithRemainder(totalAmount, weights, totalW) {
+                let rawAllocations = weights.map(w => (totalAmount * w) / totalW);
+                let floored = rawAllocations.map(a => Math.floor(a));
+                let sumFloored = floored.reduce((a, b) => a + b, 0);
+                let remainder = totalAmount - sumFloored;
+
+                let remaindersList = rawAllocations.map((a, i) => ({ index: i, rem: a - floored[i] }));
+                remaindersList.sort((a, b) => b.rem - a.rem);
+
+                for (let i = 0; i < remainder; i++) {
+                    floored[remaindersList[i].index]++;
+                }
+                return floored;
+            }
+
+            const weights = validSlots.map(s => s.weight);
+            const elecResults = apportionWithRemainder(totalElec, weights, totalWeight);
+            const waterResults = apportionWithRemainder(totalWater, weights, totalWeight);
+
+            return validSlots.map((s, i) => ({
+                name: s.name,
+                weight: s.weight,
+                elec: elecResults[i],
+                water: waterResults[i],
+                total: elecResults[i] + waterResults[i]
+            }));
+        }
+
+        // 状態管理
+        let currentSlots = [
+            { name: '早朝貸切枠', weight: 25 },
+            { name: 'メインサウナ昼枠', weight: 60 },
+            { name: 'ナイトラグジュアリー枠', weight: 85 }
+        ];
+
+        const slotsListContainer = document.getElementById('app-slots-list');
+
+        function renderSlotsEditor() {
+            slotsListContainer.innerHTML = '';
+            currentSlots.forEach((s, idx) => {
+                const row = document.createElement('div');
+                row.className = 'flex gap-2 items-center bg-slate-900 p-2.5 rounded-xl border border-slate-700/60';
+                
+                const nameInput = document.createElement('input');
+                nameInput.type = 'text';
+                nameInput.value = s.name;
+                nameInput.className = 'flex-1 bg-slate-950 border border-slate-700 rounded-lg px-3 py-1.5 text-xs text-white';
+                nameInput.addEventListener('input', (e) => { currentSlots[idx].name = e.target.value; });
+
+                const weightInput = document.createElement('input');
+                weightInput.type = 'number';
+                weightInput.value = s.weight;
+                weightInput.className = 'w-20 bg-slate-950 border border-slate-700 rounded-lg px-2 py-1.5 text-xs text-white text-right';
+                weightInput.addEventListener('input', (e) => { currentSlots[idx].weight = Number(e.target.value); });
+
+                const delBtn = document.createElement('button');
+                delBtn.type = 'button';
+                delBtn.className = 'text-slate-500 hover:text-red-400 p-1 text-xs';
+                delBtn.innerHTML = '<i class="fa-solid fa-trash"></i>';
+                delBtn.addEventListener('click', () => {
+                    currentSlots.splice(idx, 1);
+                    renderSlotsEditor();
+                    executeCalculation();
+                });
+
+                row.appendChild(nameInput);
+                row.appendChild(weightInput);
+                row.appendChild(delBtn);
+                slotsListContainer.appendChild(row);
+            });
+        }
+
+        document.getElementById('add-slot-btn').addEventListener('click', () => {
+            currentSlots.push({ name: `新規利用枠 ${currentSlots.length + 1}`, weight: 30 });
+            renderSlotsEditor();
+            executeCalculation();
+        });
+
+        let lastCalculatedResults = [];
+
+        function executeCalculation() {
+            const elec = document.getElementById('app-elec').value;
+            const water = document.getElementById('app-water').value;
+            lastCalculatedResults = calculateApportionment(elec, water, currentSlots);
+
+            const tbody = document.getElementById('app-result-tbody');
+            tbody.innerHTML = '';
+
+            lastCalculatedResults.forEach(r => {
+                const tr = document.createElement('tr');
+                tr.className = 'hover:bg-slate-900/40 transition';
+                
+                const tdName = document.createElement('td');
+                tdName.className = 'p-3 font-medium';
+                tdName.textContent = r.name;
+
+                const tdWeight = document.createElement('td');
+                tdWeight.className = 'p-3 text-right text-slate-400';
+                tdWeight.textContent = r.weight;
+
+                const tdElec = document.createElement('td');
+                tdElec.className = 'p-3 text-right';
+                tdElec.textContent = `¥${r.elec.toLocaleString()}`;
+
+                const tdWater = document.createElement('td');
+                tdWater.className = 'p-3 text-right';
+                tdWater.textContent = `¥${r.water.toLocaleString()}`;
+
+                const tdTotal = document.createElement('td');
+                tdTotal.className = 'p-3 text-right font-bold text-amber-400';
+                tdTotal.textContent = `¥${r.total.toLocaleString()}`;
+
+                tr.appendChild(tdName);
+                tr.appendChild(tdWeight);
+                tr.appendChild(tdElec);
+                tr.appendChild(tdWater);
+                tr.appendChild(tdTotal);
+                tbody.appendChild(tr);
+            });
+        }
+
+        document.getElementById('calc-execute-btn').addEventListener('click', executeCalculation);
+        document.getElementById('app-elec').addEventListener('input', executeCalculation);
+        document.getElementById('app-water').addEventListener('input', executeCalculation);
+
+        // 履歴管理
+        function loadHistory() {
+            try {
+                return JSON.parse(localStorage.getItem('sauna_calc_history') || '[]');
+            } catch(e) { return []; }
+        }
+
+        function saveHistory(history) {
+            localStorage.setItem('sauna_calc_history', JSON.stringify(history));
+        }
+
+        function renderHistoryList() {
+            const history = loadHistory();
+            const area = document.getElementById('history-list-area');
+            area.innerHTML = '';
+
+            if (history.length === 0) {
+                area.innerHTML = '<p class="text-xs text-slate-500 text-center py-4">保存された履歴はありません。</p>';
+                return;
+            }
+
+            history.forEach((h, idx) => {
+                const div = document.createElement('div');
+                div.className = 'bg-slate-900 p-3 rounded-xl border border-slate-800 text-xs flex justify-between items-center';
+                
+                const info = document.createElement('div');
+                info.textContent = `${h.date} - 電気: ¥${h.elec.toLocaleString()} / 水道: ¥${h.water.toLocaleString()} (${h.results.length}枠)`;
+
+                const btnWrap = document.createElement('div');
+                btnWrap.className = 'flex gap-2';
+
+                const delItemBtn = document.createElement('button');
+                delItemBtn.className = 'text-slate-500 hover:text-red-400';
+                delItemBtn.innerHTML = '<i class="fa-solid fa-trash"></i>';
+                delItemBtn.addEventListener('click', () => {
+                    let hist = loadHistory();
+                    hist.splice(idx, 1);
+                    saveHistory(hist);
+                    renderHistoryList();
+                });
+
+                btnWrap.appendChild(delItemBtn);
+                div.appendChild(info);
+                div.appendChild(btnWrap);
+                area.appendChild(div);
+            });
+        }
+
+        document.getElementById('save-history-btn').addEventListener('click', () => {
+            const elec = Number(document.getElementById('app-elec').value);
+            const water = Number(document.getElementById('app-water').value);
+            const history = loadHistory();
+            history.unshift({
+                date: new Date().toLocaleString(),
+                elec,
+                water,
+                results: lastCalculatedResults
+            });
+            saveHistory(history.slice(0, 20)); // 最大20件
+            renderHistoryList();
+            alert('現在の計算結果を履歴に保存しました！');
+        });
+
+        document.getElementById('clear-history-btn').addEventListener('click', () => {
+            if (confirm('保存された履歴をすべて削除しますか？')) {
+                localStorage.removeItem('sauna_calc_history');
+                renderHistoryList();
+            }
+        });
+
+        // CSVエクスポート
+        document.getElementById('export-csv-btn').addEventListener('click', () => {
+            if (lastCalculatedResults.length === 0) {
+                alert('出力するデータがありません。');
+                return;
+            }
+
+            let csv = '\uFEFF'; // BOM
+            csv += '利用枠名称,ウエイト,電気代(円),水道代(円),合計負担額(円)\n';
+            lastCalculatedResults.forEach(r => {
+                csv += `"${r.name}",${r.weight},${r.elec},${r.water},${r.total}\n`;
+            });
+
+            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `sauna_apportionment_${new Date().toISOString().slice(0,10)}.csv`;
+            a.click();
+            URL.revokeObjectURL(url);
+        });
+
+        // 初期実行
+        renderSlotsEditor();
+        executeCalculation();
+        renderHistoryList();
+    </script>
+</body>
+</html>
