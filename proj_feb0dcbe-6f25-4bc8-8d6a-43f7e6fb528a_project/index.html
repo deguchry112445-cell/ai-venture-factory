@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head><script async src="https://www.googletagmanager.com/gtag/js?id=G-5CN8X87Q8W"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-5CN8X87Q8W");document.addEventListener("click",function(e){var a=e.target.closest("a");if(a&&a.href&&a.href.indexOf("stripe.com")!==-1){gtag("event","begin_checkout",{item_name:"proj_feb0dcbe-6f25-4bc8-8d6a-43f7e6fb528a_project",value:1480,currency:"JPY"});}});</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>個人シーシャ店専用 炭・フレーバー原価動的計算機</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-slate-950 text-slate-100 font-sans antialiased selection:bg-amber-500 selection:text-slate-950">
+    <!-- ヘッダー -->
+    <header class="border-b border-slate-800 bg-slate-900/50 backdrop-blur sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
+            <a href="../" class="text-sm text-slate-400 hover:text-white transition flex items-center gap-2">
+                <i class="fa-solid fa-arrow-left"></i> ツール一覧へ戻る
+            </a>
+            <span class="text-xs font-mono bg-amber-500/10 text-amber-400 border border-amber-500/20 px-3 py-1 rounded-full">TRK-A</span>
+        </div>
+    </header>
+
+    <!-- ヒーローセクション -->
+    <section class="py-20 px-4 text-center relative overflow-hidden">
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(245,158,11,0.08)_0,transparent_70%)] pointer-events-none"></div>
+        <div class="max-w-4xl mx-auto relative z-10">
+            <div class="inline-flex items-center gap-2 bg-slate-900 border border-slate-800 px-4 py-2 rounded-full text-sm text-amber-400 mb-6">
+                <i class="fa-solid fa-triangle-exclamation"></i> 開業1〜3年目の個人シーシャ店オーナー必見
+            </div>
+            <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight mb-6 leading-tight">
+                フレーバーミックスの原価計算で<br><span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 to-orange-500">赤字になっていませんか？</span>
+            </h1>
+            <p class="text-lg md:text-xl text-slate-300 mb-10 max-w-2xl mx-auto">
+                シーシャ特有の「提供サイズ×炭の個数×フレーバーグラム単価×ミックス比率」を完全網羅。ブラウザ入力30秒で正しい限界利益を弾き出し、どんぶり勘定による利益漏れを防ぎます。
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <a href="https://buy.stripe.com/dRm28r2ZV3Di2aafc1eQM0K" class="bg-gradient-to-r from-amber-500 to-orange-500 text-slate-950 font-bold px-8 py-4 rounded-xl shadow-lg hover:opacity-90 transition text-lg flex items-center justify-center gap-3">
+                    <i class="fa-solid fa-cart-shopping"></i> 今すぐ導入する (1,480円)
+                </a>
+            </div>
+            <p class="text-xs text-slate-500 mt-3">※ブラウザ完結の買い切り型Webツール（インストール不要・即利用可能）</p>
+        </div>
+    </section>
+
+    <!-- 無料ライブ体験デモ枠 -->
+    <section class="py-16 px-4 bg-slate-900/40 border-y border-slate-800">
+        <div class="max-w-4xl mx-auto">
+            <div class="text-center mb-10">
+                <h2 class="text-2xl md:text-3xl font-bold mb-3">無料ライブ体験デモ</h2>
+                <p class="text-slate-400 text-sm">登録不要。実際の計算ロジックを今すぐブラウザでお試しください。</p>
+                <button type="button" id="demo-fill-btn" class="mt-4 text-xs bg-slate-800 hover:bg-slate-700 text-amber-400 border border-slate-700 px-4 py-2 rounded-lg transition inline-flex items-center gap-2">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i> サンプルデータを自動入力して試す
+                </button>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8 bg-slate-900 border border-slate-800 p-6 md:p-8 rounded-2xl shadow-xl">
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-medium text-slate-300 mb-1">ミックス名</label>
+                        <input type="text" id="demo-name" value="ダブルアップル王道ミックス" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-amber-500">
+                    </div>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-medium text-slate-300 mb-1">総グラム数 (g)</label>
+                            <input type="number" id="demo-grams" value="12" min="1" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-amber-500">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-medium text-slate-300 mb-1">フレーバー単価 (円/g)</label>
+                            <input type="number" id="demo-unit-price" value="15" min="0" step="0.1" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-amber-500">
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-medium text-slate-300 mb-1">使用炭個数</label>
+                            <input type="number" id="demo-charcoal-count" value="3" min="0" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-amber-500">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-medium text-slate-300 mb-1">炭1個あたりの単価 (円)</label>
+                            <input type="number" id="demo-charcoal-price" value="25" min="0" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-amber-500">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-slate-300 mb-1">販売価格 (円)</label>
+                        <input type="number" id="demo-sell-price" value="2200" min="0" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-amber-500">
+                    </div>
+                </div>
+
+                <div class="bg-slate-950 border border-slate-800 p-6 rounded-xl flex flex-col justify-between">
+                    <div class="space-y-4">
+                        <h3 class="text-sm font-bold text-slate-400 uppercase tracking-wider border-b border-slate-800 pb-2">計算結果プレビュー</h3>
+                        <div class="flex justify-between items-center">
+                            <span class="text-xs text-slate-400">フレーバー原価:</span>
+                            <span id="demo-res-flav" class="font-mono font-bold text-white">180円</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-xs text-slate-400">炭原価:</span>
+                            <span id="demo-res-char" class="font-mono font-bold text-white">75円</span>
+                        </div>
+                        <div class="flex justify-between items-center border-t border-slate-800 pt-2">
+                            <span class="text-xs text-amber-400 font-bold">合計原価:</span>
+                            <span id="demo-res-total" class="font-mono font-bold text-amber-400 text-lg">255円</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-xs text-slate-400">限界利益 / 利益率:</span>
+                            <span id="demo-res-profit" class="font-mono font-bold text-emerald-400">1,945円 (88.4%)</span>
+                        </div>
+                    </div>
+
+                    <!-- ロックされた高度な機能 -->
+                    <div class="mt-6 pt-4 border-t border-slate-800 space-y-2">
+                        <div class="text-xs text-slate-500 mb-2">※完全版では以下の機能が解放されます</div>
+                        <div class="grid grid-cols-3 gap-2">
+                            <button type="button" class="locked-trigger bg-slate-900 border border-slate-800 text-slate-500 text-xs py-2 rounded flex items-center justify-center gap-1 cursor-pointer hover:border-amber-500/50">
+                                <i class="fa-solid fa-lock text-amber-500 text-[10px]"></i> CSV出力
+                            </button>
+                            <button type="button" class="locked-trigger bg-slate-900 border border-slate-800 text-slate-500 text-xs py-2 rounded flex items-center justify-center gap-1 cursor-pointer hover:border-amber-500/50">
+                                <i class="fa-solid fa-lock text-amber-500 text-[10px]"></i> 履歴保存
+                            </button>
+                            <button type="button" class="locked-trigger bg-slate-900 border border-slate-800 text-slate-500 text-xs py-2 rounded flex items-center justify-center gap-1 cursor-pointer hover:border-amber-500/50">
+                                <i class="fa-solid fa-lock text-amber-500 text-[10px]"></i> 一括処理
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 特徴セクション -->
+    <section class="py-20 px-4">
+        <div class="max-w-5xl mx-auto grid md:grid-cols-3 gap-8">
+            <div class="bg-slate-900/60 border border-slate-800 p-6 rounded-2xl">
+                <div class="w-12 h-12 bg-amber-500/10 border border-amber-500/20 rounded-xl flex items-center justify-center text-amber-400 mb-4 text-xl">
+                    <i class="fa-solid fa-bolt"></i>
+                </div>
+                <h3 class="font-bold text-lg mb-2">ブラウザ完結・30秒計算</h3>
+                <p class="text-slate-400 text-sm">Excelを開く必要なし。スマホやタブレットからもサクッと入力して、その場で原価を瞬時算出できます。</p>
+            </div>
+            <div class="bg-slate-900/60 border border-slate-800 p-6 rounded-2xl">
+                <div class="w-12 h-12 bg-amber-500/10 border border-amber-500/20 rounded-xl flex items-center justify-center text-amber-400 mb-4 text-xl">
+                    <i class="fa-solid fa-fire"></i>
+                </div>
+                <h3 class="font-bold text-lg mb-2">炭・フレーバー完全連動</h3>
+                <p class="text-slate-400 text-sm">フレーバーのグラム単価だけでなく、使用する炭の個数と単価を掛け合わせることで、正確なトータル原価を割り出します。</p>
+            </div>
+            <div class="bg-slate-900/60 border border-slate-800 p-6 rounded-2xl">
+                <div class="w-12 h-12 bg-amber-500/10 border border-amber-500/20 rounded-xl flex items-center justify-center text-amber-400 mb-4 text-xl">
+                    <i class="fa-solid fa-shield-halved"></i>
+                </div>
+                <h3 class="font-bold text-lg mb-2">データ自動保存＆CSV出力</h3>
+                <p class="text-slate-400 text-sm">作成したミックスレシピはブラウザに自動保存。BOM付きUTF-8のCSVエクスポートで分析もラクラク。</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTAセクション -->
+    <section class="py-20 px-4 bg-gradient-to-t from-slate-900 to-slate-950 border-t border-slate-800 text-center">
+        <div class="max-w-3xl mx-auto">
+            <h2 class="text-3xl md:text-4xl font-bold mb-6">仕入れミスを1回防ぐだけで、<br>ツールの代金は一瞬で回収できます。</h2>
+            <p class="text-slate-400 mb-8">どんぶり勘定による利益漏れを完全に防ぎ、健全な店舗経営を実現しましょう。</p>
+            <a href="https://buy.stripe.com/dRm28r2ZV3Di2aafc1eQM0K" class="inline-flex items-center justify-center gap-3 bg-gradient-to-r from-amber-500 to-orange-500 text-slate-950 font-bold px-10 py-5 rounded-xl shadow-xl hover:opacity-90 transition text-lg">
+                <i class="fa-solid fa-cart-shopping"></i> 今すぐ完全版を手に入れる (1,480円)
+            </a>
+        </div>
+    </section>
+
+    <!-- フッター -->
+    <footer class="border-t border-slate-800 py-10 px-4 text-center text-xs text-slate-500 space-y-3">
+        <p>特定商取引法に基づく表記は決済画面（Stripe）にてご確認いただけます。</p>
+        <p>&copy; 2026 Venture Factory. All rights reserved.</p>
+    </footer>
+
+    <script>
+        function calculateCost(grams, unitPrice, charcoalCount, charcoalPrice, sellPrice) {
+            const g = Math.max(0, Number(grams) || 0);
+            const up = Math.max(0, Number(unitPrice) || 0);
+            const cc = Math.max(0, Number(charcoalCount) || 0);
+            const cp = Math.max(0, Number(charcoalPrice) || 0);
+            const sp = Math.max(0, Number(sellPrice) || 0);
+
+            const flavCost = Math.round(g * up);
+            const charCost = Math.round(cc * cp);
+            const totalCost = flavCost + charCost;
+            const profit = sp - totalCost;
+            const profitMargin = sp > 0 ? ((profit / sp) * 100).toFixed(1) : 0;
+
+            return { flavCost, charCost, totalCost, profit, profitMargin };
+        }
+
+        function updateDemo() {
+            const g = document.getElementById('demo-grams').value;
+            const up = document.getElementById('demo-unit-price').value;
+            const cc = document.getElementById('demo-charcoal-count').value;
+            const cp = document.getElementById('demo-charcoal-price').value;
+            const sp = document.getElementById('demo-sell-price').value;
+
+            const res = calculateCost(g, up, cc, cp, sp);
+
+            document.getElementById('demo-res-flav').textContent = res.flavCost.toLocaleString() + '円';
+            document.getElementById('demo-res-char').textContent = res.charCost.toLocaleString() + '円';
+            document.getElementById('demo-res-total').textContent = res.totalCost.toLocaleString() + '円';
+            document.getElementById('demo-res-profit').textContent = res.profit.toLocaleString() + '円 (' + res.profitMargin + '%)';
+        }
+
+        ['demo-grams', 'demo-unit-price', 'demo-charcoal-count', 'demo-charcoal-price', 'demo-sell-price'].forEach(id => {
+            document.getElementById(id).addEventListener('input', updateDemo);
+        });
+
+        document.getElementById('demo-fill-btn').addEventListener('click', () => {
+            document.getElementById('demo-name').value = 'ミントパンチ・レギュラー';
+            document.getElementById('demo-grams').value = '10';
+            document.getElementById('demo-unit-price').value = '16';
+            document.getElementById('demo-charcoal-count').value = '2';
+            document.getElementById('demo-charcoal-price').value = '25';
+            document.getElementById('demo-sell-price').value = '1980';
+            updateDemo();
+        });
+
+        document.querySelectorAll('.locked-trigger').forEach(btn => {
+            btn.addEventListener('click', () => {
+                window.location.href = 'https://buy.stripe.com/dRm28r2ZV3Di2aafc1eQM0K';
+            });
+        });
+
+        updateDemo();
+    </script>
+</body>
+</html>
