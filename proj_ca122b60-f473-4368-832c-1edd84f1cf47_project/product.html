@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head><script async src="https://www.googletagmanager.com/gtag/js?id=G-5CN8X87Q8W"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-5CN8X87Q8W");document.addEventListener("click",function(e){var a=e.target.closest("a");if(a&&a.href&&a.href.indexOf("stripe.com")!==-1){gtag("event","begin_checkout",{item_name:"proj_ca122b60-f473-4368-832c-1edd84f1cf47_project",value:1480,currency:"JPY"});}});</script><script>(function(){var p=new URLSearchParams(window.location.search),k=p.get("key"),s="vf_unlocked_proj_ca122b60-f473-4368-832c-1edd84f1cf47_project";if(k==="wm27hzgd5jktclac6hdmg"){var f=localStorage.getItem(s)!=="true";localStorage.setItem(s,"true");if(f&&typeof gtag==="function"){gtag("event","first_product_access",{item_name:"proj_ca122b60-f473-4368-832c-1edd84f1cf47_project"});}}else if(localStorage.getItem(s)!=="true"){document.documentElement.innerHTML="<body style=\"background:#0f172a;color:#f8fafc;font-family:sans-serif;display:flex;align-items:center;justify-content:center;height:100vh;margin:0\"><div style=\"text-align:center;padding:2rem;border:1px solid #334155;border-radius:1rem;max-width:420px\"><h2>購入者専用ページ</h2><p style=\"color:#94a3b8;font-size:.9rem\">購入完了後の正規リダイレクトからのみアクセス可能です。</p><a href=\"https://deguchry112445-cell.github.io/ai-venture-factory/proj_ca122b60-f473-4368-832c-1edd84f1cf47_project/\" style=\"display:inline-block;margin-top:1rem;padding:.6rem 1.2rem;background:#3b82f6;color:#fff;text-decoration:none;border-radius:.5rem\">販売ページへ戻る</a></div></body>";window.stop();}})();</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>完全版：打席・会員プラン別電気代動的按分計算機 | Venture Factory</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-slate-900 text-slate-100 font-sans antialiased selection:bg-emerald-500 selection:text-white">
+
+    <!-- Critical Bookmark Banner -->
+    <div class="bg-amber-500/10 border-b border-amber-500/30 text-amber-300 px-4 py-3 text-xs sm:text-sm">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
+            <div class="flex items-center gap-2 text-center sm:text-left">
+                <i class="fa-solid fa-triangle-exclamation text-amber-400 shrink-0"></i>
+                <span><strong>【重要】</strong>次回以降もこの完全版を利用するため、必ずこのページをブックマークするか専用URLをコピーして保管してください。</span>
+            </div>
+            <button onclick="copyCurrentUrl()" class="px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs transition shrink-0 flex items-center gap-1.5">
+                <i class="fa-solid fa-copy"></i> 現在の専用URLをコピー
+            </button>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="bg-slate-900 border-b border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <span class="text-sm font-bold text-white">インドアゴルフ専用電気代按分計算機</span>
+                <span class="text-xs font-semibold px-2.5 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">完全版 (Pro)</span>
+            </div>
+            <div class="text-xs text-slate-400">
+                Venture Factory
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-10">
+
+        <!-- Calculator Form Card -->
+        <div class="bg-slate-950 border border-slate-800 rounded-2xl p-6 sm:p-8 shadow-xl">
+            <h2 class="text-lg font-bold mb-6 flex items-center gap-2 text-emerald-400">
+                <i class="fa-solid fa-calculator"></i> 新規按分計算の実行
+            </h2>
+
+            <form id="calc-form" class="space-y-6">
+                <div class="grid sm:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-300 mb-2">計算対象月・識別名</label>
+                        <input type="text" id="input-title" value="2026年3月度分" required class="w-full bg-slate-900 border border-slate-800 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-emerald-500 transition">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-300 mb-2">今月の電気代総額 (円)</label>
+                        <input type="number" id="input-total-bill" value="52000" min="0" required class="w-full bg-slate-900 border border-slate-800 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-emerald-500 transition">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-slate-300 mb-2">プラン別利用割合 (%) [合計100%になるよう調整]</label>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        <div class="bg-slate-900 p-4 rounded-xl border border-slate-800">
+                            <span class="text-xs text-slate-400 mb-1 block">① 月額会員プラン</span>
+                            <input type="number" id="ratio-1" value="60" min="0" max="100" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-white text-sm focus:outline-none focus:border-emerald-500 transition">
+                        </div>
+                        <div class="bg-slate-900 p-4 rounded-xl border border-slate-800">
+                            <span class="text-xs text-slate-400 mb-1 block">② ビジタープラン</span>
+                            <input type="number" id="ratio-2" value="30" min="0" max="100" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-white text-sm focus:outline-none focus:border-emerald-500 transition">
+                        </div>
+                        <div class="bg-slate-900 p-4 rounded-xl border border-slate-800">
+                            <span class="text-xs text-slate-400 mb-1 block">③ レッスン・その他</span>
+                            <input type="number" id="ratio-3" value="10" min="0" max="100" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-white text-sm focus:outline-none focus:border-emerald-500 transition">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex justify-end gap-4 pt-4 border-t border-slate-800">
+                    <button type="submit" class="px-8 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm shadow-lg shadow-emerald-500/20 transition flex items-center gap-2">
+                        <i class="fa-solid fa-floppy-disk"></i> 計算して保存する
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Saved History Section -->
+        <div class="bg-slate-950 border border-slate-800 rounded-2xl p-6 sm:p-8 shadow-xl">
+            <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-6">
+                <h2 class="text-lg font-bold flex items-center gap-2 text-emerald-400">
+                    <i class="fa-solid fa-clock-rotate-left"></i> 計算履歴一覧
+                </h2>
+                <div class="flex items-center gap-3">
+                    <button type="button" onclick="exportCSV()" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-emerald-400 text-xs font-semibold border border-slate-800 transition flex items-center gap-2">
+                        <i class="fa-solid fa-file-csv">></i> CSVダウンロード (BOM付き)
+                    </button>
+                    <button type="button" onclick="clearHistory()" class="px-4 py-2 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 text-xs font-semibold border border-rose-500/20 transition">
+                        全履歴削除
+                    </button>
+                </div>
+            </div>
+
+            <div class="overflow-x-auto">
+                <table class="w-full text-left text-xs sm:text-sm">
+                    <thead class="bg-slate-900 text-slate-400 uppercase text-[10px] tracking-wider border-b border-slate-800">
+                        <tr>
+                            <th class="py-3 px-4">タイトル</th>
+                            <th class="py-3 px-4">電気代総額</th>
+                            <th class="py-3 px-4">月額会員 (60%)</th>
+                            <th class="py-3 px-4">ビジター (30%)</th>
+                            <th class="py-3 px-4">レッスン (10%)</th>
+                            <th class="py-3 px-4 text-right">操作</th>
+                        </tr>
+                    </thead>
+                    <tbody id="history-tbody" class="divide-y divide-slate-800/60">
+                        <!-- Populated by JS -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Notice & Limitations -->
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 text-xs text-slate-400 space-y-2">
+            <p class="font-semibold text-slate-300">※ 計算の前提条件・制限事項</p>
+            <p>1. 本ツールは入力された電気代総額とプラン別利用割合（%）をもとに、最大剰余法を用いて合計金額が完全に一致するよう1円単位で自動調整して按分します。</p>
+            <p>2. 計算結果および履歴データはご使用中のブラウザのLocalStorageに保存されます。シークレットモードでのご利用やブラウザデータの消去にご注意ください。</p>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-950 border-t border-slate-800 py-12 mt-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <p class="text-xs text-slate-600">
+                &copy; 2026 Venture Factory. All rights reserved.
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        const STORAGE_KEY = 'indoor_golf_electricity_calc_history_v1';
+
+        function calculateSplit(totalBill, ratios) {
+            const totalRatio = ratios.reduce((a, b) => a + b, 0);
+            if (totalRatio <= 0 || isNaN(totalBill) || totalBill < 0) return ratios.map(() => 0);
+            
+            let allocated = ratios.map(r => Math.floor(totalBill * (r / totalRatio)));
+            let currentSum = allocated.reduce((a, b) => a + b, 0);
+            let remainder = totalBill - currentSum;
+            
+            let fractions = ratios.map((r, i) => ({
+                index: i,
+                frac: (totalBill * (r / totalRatio)) - Math.floor(totalBill * (r / totalRatio))
+            }));
+            fractions.sort((a, b) => b.frac - a.frac);
+            
+            for (let i = 0; i < remainder; i++) {
+                allocated[fractions[i % fractions.length].index] += 1;
+            }
+            return allocated;
+        }
+
+        function loadHistory() {
+            try {
+                const data = localStorage.getItem(STORAGE_KEY);
+                return data ? JSON.parse(data) : [];
+            } catch (e) {
+                return [];
+            }
+        }
+
+        function saveHistory(history) {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(history));
+        }
+
+        function renderHistory() {
+            const history = loadHistory();
+            const tbody = document.getElementById('history-tbody');
+            tbody.innerHTML = '';
+
+            if (history.length === 0) {
+                const tr = document.createElement('tr');
+                const td = document.createElement('td');
+                td.colSpan = 6;
+                td.className = 'py-6 px-4 text-center text-slate-500';
+                td.textContent = '保存された計算履歴はまだありません。';
+                tr.appendChild(td);
+                tbody.appendChild(tr);
+                return;
+            }
+
+            history.forEach((item, index) => {
+                const tr = document.createElement('tr');
+                tr.className = 'hover:bg-slate-900/50 transition';
+
+                const tdTitle = document.createElement('td');
+                tdTitle.className = 'py-3 px-4 font-medium text-slate-200';
+                tdTitle.textContent = item.title;
+
+                const tdTotal = document.createElement('td');
+                tdTotal.className = 'py-3 px-4 text-slate-300';
+                tdTotal.textContent = Number(item.totalBill).toLocaleString() + ' 円';
+
+                const tdR1 = document.createElement('td');
+                tdR1.className = 'py-3 px-4 text-emerald-400 font-semibold';
+                tdR1.textContent = Number(item.results[0]).toLocaleString() + ' 円';
+
+                const tdR2 = document.createElement('td');
+                tdR2.className = 'py-3 px-4 text-slate-300';
+                tdR2.textContent = Number(item.results[1]).toLocaleString() + ' 円';
+
+                const tdR3 = document.createElement('td');
+                tdR3.className = 'py-3 px-4 text-slate-300';
+                tdR3.textContent = Number(item.results[2]).toLocaleString() + ' 円';
+
+                const tdAction = document.createElement('td');
+                tdAction.className = 'py-3 px-4 text-right';
+                
+                const delBtn = document.createElement('button');
+                delBtn.className = 'text-slate-500 hover:text-rose-400 transition';
+                delBtn.innerHTML = '<i class="fa-solid fa-trash"></i>';
+                delBtn.onclick = () => deleteItem(index);
+                tdAction.appendChild(delBtn);
+
+                tr.appendChild(tdTitle);
+                tr.appendChild(tdTotal);
+                tr.appendChild(tdR1);
+                tr.appendChild(tdR2);
+                tr.appendChild(tdR3);
+                tr.appendChild(tdAction);
+
+                tbody.appendChild(tr);
+            });
+        }
+
+        document.getElementById('calc-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const title = document.getElementById('input-title').value;
+            const totalBill = parseFloat(document.getElementById('input-total-bill').value) || 0;
+            const r1 = parseFloat(document.getElementById('ratio-1').value) || 0;
+            const r2 = parseFloat(document.getElementById('ratio-2').value) || 0;
+            const r3 = parseFloat(document.getElementById('ratio-3').value) || 0;
+
+            const ratios = [r1, r2, r3];
+            const results = calculateSplit(totalBill, ratios);
+
+            const history = loadHistory();
+            history.unshift({
+                title,
+                totalBill,
+                ratios,
+                results,
+                createdAt: new Date().toISOString()
+            });
+
+            saveHistory(history);
+            renderHistory();
+            alert('計算結果を保存しました。');
+        });
+
+        function deleteItem(index) {
+            if (confirm('この履歴を削除してもよろしいですか？')) {
+                const history = loadHistory();
+                history.splice(index, 1);
+                saveHistory(history);
+                renderHistory();
+            }
+        }
+
+        function clearHistory() {
+            if (confirm('すべての履歴を削除してもよろしいですか？')) {
+                localStorage.removeItem(STORAGE_KEY);
+                renderHistory();
+            }
+        }
+
+        function exportCSV() {
+            const history = loadHistory();
+            if (history.length === 0) {
+                alert('エクスポートするデータがありません。');
+                return;
+            }
+
+            let csv = '\uFEFF'; // BOM
+            csv += 'タイトル,電気代総額,月額会員プラン,ビジタープラン,レッスンその他,作成日時\n';
+            
+            history.forEach(item => {
+                csv += `"${item.title}",${item.totalBill},${item.results[0]},${item.results[1]},${item.results[2]},"${item.createdAt}"\n`;
+            });
+
+            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `indoor_golf_electricity_history_${new Date().toISOString().slice(0,10)}.csv`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+
+        function copyCurrentUrl() {
+            navigator.clipboard.writeText(window.location.href).then(() => {
+                alert('専用URLをクリップボードにコピーしました！次回以降アクセスする際はこのURLをご利用ください。');
+            }).catch(() => {
+                alert('コピーに失敗しました。ブラウザのアドレスバーから手動でコピーしてください。');
+            });
+        }
+
+        renderHistory();
+    </script>
+</body>
+</html>
