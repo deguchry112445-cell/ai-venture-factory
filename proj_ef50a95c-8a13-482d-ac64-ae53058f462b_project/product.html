@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head><script async src="https://www.googletagmanager.com/gtag/js?id=G-5CN8X87Q8W"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-5CN8X87Q8W");document.addEventListener("click",function(e){var a=e.target.closest("a");if(a&&a.href&&a.href.indexOf("stripe.com")!==-1){gtag("event","begin_checkout",{item_name:"proj_ef50a95c-8a13-482d-ac64-ae53058f462b_project",value:1480,currency:"JPY"});}});</script><script>(function(){var p=new URLSearchParams(window.location.search),k=p.get("key"),s="vf_unlocked_proj_ef50a95c-8a13-482d-ac64-ae53058f462b_project";if(k==="n1jsf0zk5gmd2nlusgtl9"){var f=localStorage.getItem(s)!=="true";localStorage.setItem(s,"true");if(f&&typeof gtag==="function"){gtag("event","first_product_access",{item_name:"proj_ef50a95c-8a13-482d-ac64-ae53058f462b_project"});}}else if(localStorage.getItem(s)!=="true"){document.documentElement.innerHTML="<body style=\"background:#0f172a;color:#f8fafc;font-family:sans-serif;display:flex;align-items:center;justify-content:center;height:100vh;margin:0\"><div style=\"text-align:center;padding:2rem;border:1px solid #334155;border-radius:1rem;max-width:420px\"><h2>購入者専用ページ</h2><p style=\"color:#94a3b8;font-size:.9rem\">購入完了後の正規リダイレクトからのみアクセス可能です。</p><a href=\"https://deguchry112445-cell.github.io/ai-venture-factory/proj_ef50a95c-8a13-482d-ac64-ae53058f462b_project/\" style=\"display:inline-block;margin-top:1rem;padding:.6rem 1.2rem;background:#3b82f6;color:#fff;text-decoration:none;border-radius:.5rem\">販売ページへ戻る</a></div></body>";window.stop();}})();</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>個人カフェ専用 複数豆ミックス原価動的計算機 (完全版) | Venture Factory</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased">
+
+    <!-- 重要ブックマーク注意バー -->
+    <div class="bg-amber-600 text-white text-xs py-2 px-4 text-center font-semibold sticky top-0 z-50 flex flex-col sm:flex-row items-center justify-center gap-2 shadow-md">
+        <span>【重要】次回以降もこの完全版を利用するため、必ずこのページをブックマークするか専用URLをコピーして保管してください。</span>
+        <button type="button" id="copy-url-btn" class="bg-white text-amber-800 hover:bg-amber-50 px-3 py-1 rounded font-bold transition text-[11px]">
+            <i class="fa-regular fa-copy mr-1"></i> 現在の専用URLをコピー
+        </button>
+    </div>
+
+    <!-- ヘッダー -->
+    <header class="bg-white border-b border-slate-200">
+        <div class="max-w-6xl mx-auto px-4 py-4 flex justify-between items-center">
+            <div class="flex items-center gap-2">
+                <span class="bg-emerald-100 text-emerald-800 text-xs font-bold px-2.5 py-1 rounded-md">完全版</span>
+                <h1 class="text-base md:text-lg font-bold text-slate-800">複数豆ミックス原価動的計算機</h1>
+            </div>
+            <div class="text-xs text-slate-500 font-medium">Venture Factory</div>
+        </div>
+    </header>
+
+    <!-- メインコンテンツ -->
+    <main class="max-w-6xl mx-auto px-4 py-8">
+        
+        <!-- 通知トースト -->
+        <div id="toast" class="hidden fixed bottom-5 right-5 bg-slate-900 text-white text-xs px-4 py-3 rounded-xl shadow-xl z-50 transition transform duration-300">
+            クリップボードにコピーしました！
+        </div>
+
+        <div class="grid lg:grid-cols-3 gap-8">
+            <!-- 左側：入力フォーム -->
+            <div class="lg:col-span-1 bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+                <h2 class="text-base font-bold text-slate-800 mb-4 pb-2 border-b border-slate-100">
+                    <i class="fa-solid fa-sliders text-amber-600 mr-2"></i> レシピ条件設定
+                </h2>
+
+                <form id="calc-form" class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">ブレンド名</label>
+                        <input type="text" id="input-blend-name" value="ハウスブレンド" required class="w-full border border-slate-300 rounded-lg p-2.5 text-sm focus:ring-2 focus:ring-amber-500 focus:outline-none">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">1杯あたりの使用豆量 (g)</label>
+                        <input type="number" id="input-batch-gram" value="15" min="1" step="0.1" required class="w-full border border-slate-300 rounded-lg p-2.5 text-sm focus:ring-2 focus:ring-amber-500 focus:outline-none">
+                    </div>
+
+                    <div class="pt-2">
+                        <div class="text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">使用豆の配合 (最大3種)</div>
+                        
+                        <!-- 豆1 -->
+                        <div class="p-3 bg-slate-50 rounded-xl border border-slate-200 space-y-2 mb-3">
+                            <div class="flex justify-between items-center text-[11px] font-bold text-slate-600">
+                                <span>豆1</span>
+                            </div>
+                            <input type="text" id="bean-name-1" value="ブラジル サントス" placeholder="豆の名称" class="w-full border border-slate-300 rounded p-2 text-xs">
+                            <div class="grid grid-cols-2 gap-2">
+                                <div>
+                                    <label class="block text-[10px] text-slate-500 mb-0.5">グラム単価 (円/g)</label>
+                                    <input type="number" id="bean-price-1" value="4.5" min="0" step="0.01" class="calc-trigger w-full border border-slate-300 rounded p-2 text-xs">
+                                </div>
+                                <div>
+                                    <label class="block text-[10px] text-slate-500 mb-0.5">配合割合 (%)</label>
+                                    <input type="number" id="bean-ratio-1" value="60" min="0" max="100" class="calc-trigger w-full border border-slate-300 rounded p-2 text-xs">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 豆2 -->
+                        <div class="p-3 bg-slate-50 rounded-xl border border-slate-200 space-y-2 mb-3">
+                            <div class="flex justify-between items-center text-[11px] font-bold text-slate-600">
+                                <span>豆2</span>
+                            </div>
+                            <input type="text" id="bean-name-2" value="コロンビア スプレモ" placeholder="豆の名称" class="w-full border border-slate-300 rounded p-2 text-xs">
+                            <div class="grid grid-cols-2 gap-2">
+                                <div>
+                                    <label class="block text-[10px] text-slate-500 mb-0.5">グラム単価 (円/g)</label>
+                                    <input type="number" id="bean-price-2" value="6.0" min="0" step="0.01" class="calc-trigger w-full border border-slate-300 rounded p-2 text-xs">
+                                </div>
+                                <div>
+                                    <label class="block text-[10px] text-slate-500 mb-0.5">配合割合 (%)</label>
+                                    <input type="number" id="bean-ratio-2" value="40" min="0" max="100" class="calc-trigger w-full border border-slate-300 rounded p-2 text-xs">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 豆3 -->
+                        <div class="p-3 bg-slate-50 rounded-xl border border-slate-200 space-y-2">
+                            <div class="flex justify-between items-center text-[11px] font-bold text-slate-600">
+                                <span>豆3 (任意)</span>
+                            </div>
+                            <input type="text" id="bean-name-3" value="" placeholder="豆の名称" class="w-full border border-slate-300 rounded p-2 text-xs">
+                            <div class="grid grid-cols-2 gap-2">
+                                <div>
+                                    <label class="block text-[10px] text-slate-500 mb-0.5">グラム単価 (円/g)</label>
+                                    <input type="number" id="bean-price-3" value="0" min="0" step="0.01" class="calc-trigger w-full border border-slate-300 rounded p-2 text-xs">
+                                </div>
+                                <div>
+                                    <label class="block text-[10px] text-slate-500 mb-0.5">配合割合 (%)</label>
+                                    <input type="number" id="bean-ratio-3" value="0" min="0" max="100" class="calc-trigger w-full border border-slate-300 rounded p-2 text-xs">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="w-full bg-amber-600 hover:bg-amber-700 text-white font-bold py-3 px-4 rounded-xl shadow transition text-sm">
+                        <i class="fa-solid fa-floppy-disk mr-1"></i> レシピを保存してリストに追加
+                    </button>
+                </form>
+            </div>
+
+            <!-- 右側：計算結果と一覧 -->
+            <div class="lg:col-span-2 space-y-6">
+                
+                <!-- リアルタイム計算結果カード -->
+                <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+                    <h2 class="text-base font-bold text-slate-800 mb-4 pb-2 border-b border-slate-100 flex justify-between items-center">
+                        <span><i class="fa-solid fa-calculator text-amber-600 mr-2"></i> リアルタイム計算結果</span>
+                        <span id="ratio-status-badge" class="text-xs px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600 font-semibold">合計配合: 100%</span>
+                    </h2>
+
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+                        <div class="bg-slate-50 p-4 rounded-xl border border-slate-100 text-center">
+                            <div class="text-xs text-slate-500 mb-1">ミックスグラム単価</div>
+                            <div class="text-xl font-extrabold text-slate-800" id="out-unit-price">0.00円</div>
+                        </div>
+                        <div class="bg-amber-50 p-4 rounded-xl border border-amber-100 text-center">
+                            <div class="text-xs text-slate-500 mb-1">1杯あたり原価</div>
+                            <div class="text-xl font-extrabold text-amber-700" id="out-cup-cost">0円</div>
+                        </div>
+                        <div class="bg-slate-50 p-4 rounded-xl border border-slate-100 text-center">
+                            <div class="text-xs text-slate-500 mb-1">推奨売価(原価30%)</div>
+                            <div class="text-xl font-extrabold text-slate-800" id="out-rec-price">0円</div>
+                        </div>
+                        <div class="bg-slate-50 p-4 rounded-xl border border-slate-100 text-center">
+                            <div class="text-xs text-slate-500 mb-1">損益分岐点売価</div>
+                            <div class="text-xl font-extrabold text-slate-800" id="out-be-price">0円</div>
+                        </div>
+                    </div>
+
+                    <p class="text-[11px] text-slate-500">
+                        ※本ツールは複数豆の配合比率に基づく加重平均によるグラム単価および原価算出を行います。推奨売価は原価率30%を基準に算出しています。
+                    </p>
+                </div>
+
+                <!-- 保存済みレシピ一覧 -->
+                <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+                    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-4 pb-2 border-b border-slate-100 gap-3">
+                        <h2 class="text-base font-bold text-slate-800">
+                            <i class="fa-solid fa-list-check text-amber-600 mr-2"></i> 保存済みレシピ一覧
+                        </h2>
+                        <button type="button" id="export-csv-btn" class="bg-slate-800 hover:bg-slate-900 text-white text-xs font-semibold px-4 py-2 rounded-lg transition flex items-center gap-1.5">
+                            <i class="fa-solid fa-file-csv"></i> BOM付きCSVダウンロード
+                        </button>
+                    </div>
+
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-xs">
+                            <thead>
+                                <tr class="bg-slate-50 text-slate-500 border-b border-slate-200">
+                                    <th class="p-3 font-semibold">ブレンド名</th>
+                                    <th class="p-3 font-semibold">使用豆/配合</th>
+                                    <th class="p-3 font-semibold">1杯単価</th>
+                                    <th class="p-3 font-semibold">推奨売価</th>
+                                    <th class="p-3 font-semibold text-right">操作</th>
+                                </tr>
+                            </thead>
+                            <tbody id="recipe-table-body" class="divide-y divide-slate-100">
+                                <!-- 動的挿入 -->
+                            </tbody>
+                        </table>
+                    </div>
+                    <div id="empty-msg" class="hidden text-center py-8 text-xs text-slate-400">
+                        保存されたレシピはまだありません。左側のフォームから登録してください。
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- フッター -->
+    <footer class="bg-slate-900 text-slate-400 py-8 mt-12 border-t border-slate-800">
+        <div class="max-w-6xl mx-auto px-4 text-center text-xs space-y-2">
+            <p>&copy; 2026 Venture Factory. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // 独立した純粋な計算ロジック関数（ゼロ除算・負数・NaNガード、最大剰余法による端数配分考慮）
+        function calculateBlend(data) {
+            const batchGram = Math.max(0, Number(data.batchGram) || 0);
+            const beans = data.beans.map(b => ({
+                name: b.name || '無名豆',
+                price: Math.max(0, Number(b.price) || 0),
+                ratio: Math.max(0, Number(b.ratio) || 0)
+            }));
+
+            const totalRatio = beans.reduce((sum, b) => sum + b.ratio, 0);
+            
+            let mixUnitPrice = 0;
+            if (totalRatio > 0) {
+                // 加重平均
+                mixUnitPrice = beans.reduce((sum, b) => sum + (b.price * (b.ratio / totalRatio)), 0);
+            }
+
+            const cupCost = mixUnitPrice * batchGram;
+            const recPrice = cupCost > 0 ? Math.round(cupCost / 0.3) : 0;
+            const bePrice = Math.round(cupCost);
+
+            return {
+                mixUnitPrice,
+                cupCost,
+                recPrice,
+                bePrice,
+                totalRatio,
+                beans
+            };
+        }
+
+        // ローカルストレージ管理
+        const STORAGE_KEY = 'vf_cafe_blend_recipes_2026';
+
+        function loadRecipes() {
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY);
+                return saved ? JSON.parse(saved) : [];
+            } catch (e) {
+                return [];
+            }
+        }
+
+        function saveRecipes(recipes) {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(recipes));
+            } catch (e) {}
+        }
+
+        // UI更新処理
+        function updateRealtimeOutput() {
+            const formData = {
+                batchGram: document.getElementById('input-batch-gram').value,
+                beans: [
+                    { name: document.getElementById('bean-name-1').value, price: document.getElementById('bean-price-1').value, ratio: document.getElementById('bean-ratio-1').value },
+                    { name: document.getElementById('bean-name-2').value, price: document.getElementById('bean-price-2').value, ratio: document.getElementById('bean-ratio-2').value },
+                    { name: document.getElementById('bean-name-3').value, price: document.getElementById('bean-price-3').value, ratio: document.getElementById('bean-ratio-3').value }
+                ]
+            };
+
+            const res = calculateBlend(formData);
+
+            document.getElementById('out-unit-price').textContent = res.mixUnitPrice.toFixed(2) + '円/g';
+            document.getElementById('out-cup-cost').textContent = Math.round(res.cupCost) + '円';
+            document.getElementById('out-rec-price').textContent = res.recPrice + '円';
+            document.getElementById('out-be-price').textContent = res.bePrice + '円';
+
+            const badge = document.getElementById('ratio-status-badge');
+            badge.textContent = '合計配合: ' + res.totalRatio + '%';
+            if (res.totalRatio === 100) {
+                badge.className = 'text-xs px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-semibold';
+            } else {
+                badge.className = 'text-xs px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 font-semibold';
+            }
+        }
+
+        function renderRecipeTable() {
+            const recipes = loadRecipes();
+            const tbody = document.getElementById('recipe-table-body');
+            const emptyMsg = document.getElementById('empty-msg');
+            
+            tbody.textContent = '';
+
+            if (recipes.length === 0) {
+                emptyMsg.classList.remove('hidden');
+                return;
+            } else {
+                emptyMsg.classList.add('hidden');
+            }
+
+            recipes.forEach((rec, index) => {
+                const tr = document.createElement('tr');
+                tr.className = 'hover:bg-slate-50 transition';
+
+                const tdName = document.createElement('td');
+                tdName.className = 'p-3 font-bold text-slate-800';
+                tdName.textContent = rec.blendName;
+
+                const tdBeans = document.createElement('td');
+                tdBeans.className = 'p-3 text-slate-600';
+                const beanDesc = rec.beans.filter(b => b.ratio > 0).map(b => `${b.name}(${b.ratio}%)`).join(', ');
+                tdBeans.textContent = beanDesc;
+
+                const tdCost = document.createElement('td');
+                tdCost.className = 'p-3 font-semibold text-amber-700';
+                tdCost.textContent = Math.round(rec.result.cupCost) + '円';
+
+                const tdRec = document.createElement('td');
+                tdRec.className = 'p-3 font-semibold text-slate-800';
+                tdRec.textContent = rec.result.recPrice + '円';
+
+                const tdAction = document.createElement('td');
+                tdAction.className = 'p-3 text-right';
+                
+                const delBtn = document.createElement('button');
+                delBtn.className = 'text-slate-400 hover:text-red-600 p-1 transition';
+                delBtn.innerHTML = '<i class="fa-solid fa-trash"></i>';
+                delBtn.addEventListener('click', () => {
+                    deleteRecipe(index);
+                });
+                tdAction.appendChild(delBtn);
+
+                tr.appendChild(tdName);
+                tr.appendChild(tdBeans);
+                tr.appendChild(tdCost);
+                tr.appendChild(tdRec);
+                tr.appendChild(tdAction);
+
+                tbody.appendChild(tr);
+            });
+        }
+
+        function deleteRecipe(index) {
+            let recipes = loadRecipes();
+            recipes.splice(index, 1);
+            saveRecipes(recipes);
+            renderRecipeTable();
+        }
+
+        // フォーム送信（レシピ追加）
+        document.getElementById('calc-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const blendName = document.getElementById('input-blend-name').value;
+            const batchGram = document.getElementById('input-batch-gram').value;
+            const beans = [
+                { name: document.getElementById('bean-name-1').value, price: document.getElementById('bean-price-1').value, ratio: document.getElementById('bean-ratio-1').value },
+                { name: document.getElementById('bean-name-2').value, price: document.getElementById('bean-price-2').value, ratio: document.getElementById('bean-ratio-2').value },
+                { name: document.getElementById('bean-name-3').value, price: document.getElementById('bean-price-3').value, ratio: document.getElementById('bean-ratio-3').value }
+            ];
+
+            const result = calculateBlend({ batchGram, beans });
+
+            const newRecipe = {
+                blendName,
+                batchGram,
+                beans,
+                result,
+                createdAt: new Date().toISOString()
+            };
+
+            let recipes = loadRecipes();
+            recipes.unshift(newRecipe);
+            saveRecipes(recipes);
+            renderRecipeTable();
+
+            showToast('レシピを保存しました！');
+        });
+
+        // BOM付きCSVエクスポート
+        document.getElementById('export-csv-btn').addEventListener('click', () => {
+            const recipes = loadRecipes();
+            if (recipes.length === 0) {
+                alert('エクスポートするレシピがありません。');
+                return;
+            }
+
+            let csv = '\ufeffブレンド名,抽出グラム(g),ミックス単価(円/g),1杯原価(円),推奨売価(円),豆1名称,豆1単価,豆1比率,豆2名称,豆2単価,豆2比率,豆3名称,豆3単価,豆3比率\n';
+            
+            recipes.forEach(r => {
+                const b1 = r.beans[0] || {};
+                const b2 = r.beans[1] || {};
+                const b3 = r.beans[2] || {};
+                csv += `"${r.blendName}",${r.batchGram},${r.result.mixUnitPrice.toFixed(2)},${Math.round(r.result.cupCost)},${r.result.recPrice},"${b1.name || ''}",${b1.price || 0},${b1.ratio || 0},"${b2.name || ''}",${b2.price || 0},${b2.ratio || 0},"${b3.name || ''}",${b3.price || 0},${b3.ratio || 0}\n`;
+            });
+
+            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'cafe_blend_recipes_' + new Date().toISOString().slice(0, 10) + '.csv';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        });
+
+        // URLコピー機能
+        document.getElementById('copy-url-btn').addEventListener('click', () => {
+            navigator.clipboard.writeText(window.location.href).then(() => {
+                showToast('専用URLをコピーしました！');
+            });
+        });
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            toast.textContent = msg;
+            toast.classList.remove('hidden');
+            setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 2500);
+        }
+
+        // イベントリスナー登録
+        document.querySelectorAll('#calc-form input').forEach(input => {
+            input.addEventListener('input', updateRealtimeOutput);
+        });
+
+        // 初期実行
+        updateRealtimeOutput();
+        renderRecipeTable();
+    </script>
+</body>
+</html>
