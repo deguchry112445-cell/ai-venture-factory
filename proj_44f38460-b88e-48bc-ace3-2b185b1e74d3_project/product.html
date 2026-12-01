@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head><script async src="https://www.googletagmanager.com/gtag/js?id=G-5CN8X87Q8W"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-5CN8X87Q8W");document.addEventListener("click",function(e){var a=e.target.closest("a");if(a&&a.href&&a.href.indexOf("stripe.com")!==-1){gtag("event","begin_checkout",{item_name:"proj_44f38460-b88e-48bc-ace3-2b185b1e74d3_project",value:1480,currency:"JPY"});}});</script><script>(function(){var p=new URLSearchParams(window.location.search),k=p.get("key"),s="vf_unlocked_proj_44f38460-b88e-48bc-ace3-2b185b1e74d3_project";if(k==="7vw3w18crogsp7zptbp13b"){var f=localStorage.getItem(s)!=="true";localStorage.setItem(s,"true");if(f&&typeof gtag==="function"){gtag("event","first_product_access",{item_name:"proj_44f38460-b88e-48bc-ace3-2b185b1e74d3_project"});}}else if(localStorage.getItem(s)!=="true"){document.documentElement.innerHTML="<body style=\"background:#0f172a;color:#f8fafc;font-family:sans-serif;display:flex;align-items:center;justify-content:center;height:100vh;margin:0\"><div style=\"text-align:center;padding:2rem;border:1px solid #334155;border-radius:1rem;max-width:420px\"><h2>購入者専用ページ</h2><p style=\"color:#94a3b8;font-size:.9rem\">購入完了後の正規リダイレクトからのみアクセス可能です。</p><a href=\"https://deguchry112445-cell.github.io/ai-venture-factory/proj_44f38460-b88e-48bc-ace3-2b185b1e74d3_project/\" style=\"display:inline-block;margin-top:1rem;padding:.6rem 1.2rem;background:#3b82f6;color:#fff;text-decoration:none;border-radius:.5rem\">販売ページへ戻る</a></div></body>";window.stop();}})();</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>【完全版】個人コインランドリー専用 洗剤・ガス代動費按分計算機</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased">
+    <!-- 注意バー -->
+    <div class="bg-amber-500 text-slate-950 px-4 py-2 text-xs font-bold text-center">
+        【重要】次回以降もこの完全版を利用するため、必ずこのページをブックマークするか専用URLをコピーして保管してください。
+        <button type="button" id="copy-url-btn" class="ml-2 bg-slate-950 text-white px-2 py-0.5 rounded text-[11px] hover:bg-slate-800 transition">
+            現在の専用URLをコピー
+        </button>
+    </div>
+
+    <!-- ヘッダー -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center gap-2">
+                <span class="text-xs font-bold text-indigo-600 bg-indigo-50 px-2.5 py-1 rounded-full">PRO</span>
+                <h1 class="text-sm font-bold text-slate-800">コインランドリー専用 洗剤・ガス代動費按分計算機</h1>
+            </div>
+            <span class="text-xs text-slate-400">Venture Factory</span>
+        </div>
+    </header>
+
+    <main class="max-w-5xl mx-auto px-4 py-8 space-y-8">
+        <!-- 入力パネル -->
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
+            <h2 class="text-base font-bold text-slate-800 mb-4"><i class="fa-solid fa-sliders text-indigo-600 mr-2"></i>基本データ入力</h2>
+            <div class="grid sm:grid-cols-2 gap-4 mb-6">
+                <div>
+                    <label class="block text-xs font-bold text-slate-600 mb-1">総ガス代・水道光熱費 (円)</label>
+                    <input type="number" id="total-gas" value="45000" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-600 mb-1">総洗剤費 (円)</label>
+                    <input type="number" id="total-detergent" value="12000" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none">
+                </div>
+            </div>
+
+            <div class="border-t border-slate-200 pt-4 mb-4">
+                <div class="flex justify-between items-center mb-3">
+                    <h3 class="text-xs font-bold text-slate-500 uppercase tracking-wider">パートナー別 利用実績</h3>
+                    <button type="button" id="add-partner-btn" class="text-xs bg-indigo-50 text-indigo-600 hover:bg-indigo-100 font-bold px-3 py-1.5 rounded-lg transition">
+                        <i class="fa-solid fa-plus mr-1"></i> パートナーを追加
+                    </button>
+                </div>
+                <div id="partners-container" class="space-y-3">
+                    <!-- JSで動的生成 -->
+                </div>
+            </div>
+
+            <div class="flex gap-3">
+                <button type="button" id="calc-btn" class="flex-1 bg-indigo-600 hover:bg-indigo-500 text-white font-bold py-3 rounded-xl transition text-sm">
+                    按分計算を実行する
+                </button>
+                <button type="button" id="save-history-btn" class="bg-slate-800 hover:bg-slate-700 text-white font-semibold px-5 py-3 rounded-xl transition text-sm flex items-center gap-1.5">
+                    <i class="fa-solid fa-floppy-disk"></i> 履歴保存
+                </button>
+            </div>
+        </div>
+
+        <!-- 計算結果パネル -->
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
+            <div class="flex justify-between items-center mb-4">
+                <h2 class="text-base font-bold text-slate-800"><i class="fa-solid fa-table-list text-indigo-600 mr-2"></i>計算結果明細（端数調整済）</h2>
+                <button type="button" id="csv-download-btn" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold px-3.5 py-2 rounded-lg transition flex items-center gap-1.5">
+                    <i class="fa-solid fa-download"></i> CSVダウンロード
+                </button>
+            </div>
+            <div class="overflow-x-auto">
+                <table class="w-full text-left text-sm">
+                    <thead class="bg-slate-100 text-slate-600 text-xs">
+                        <tr>
+                            <th class="p-3">パートナー名</th>
+                            <th class="p-3">利用回数</th>
+                            <th class="p-3 text-right">ガス代按分</th>
+                            <th class="p-3 text-right">洗剤費按分</th>
+                            <th class="p-3 text-right">合計金額</th>
+                        </tr>
+                    </thead>
+                    <tbody id="result-table-body" class="divide-y divide-slate-200">
+                        <!-- JSで動的生成 -->
+                    </tbody>
+                </table>
+            </div>
+            <p class="text-[11px] text-slate-400 mt-4">※本ツールは総利用回数ベースの按分であり、最大剰余法アルゴリズムにより合計金額の誤差（1円ズレ）を完全に解消しています。</p>
+        </div>
+
+        <!-- 履歴一覧 -->
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
+            <div class="flex justify-between items-center mb-4">
+                <h2 class="text-base font-bold text-slate-800"><i class="fa-solid fa-clock-rotate-left text-indigo-600 mr-2"></i>保存された計算履歴</h2>
+                <button type="button" id="clear-history-btn" class="text-xs text-red-600 hover:text-red-500 font-semibold">
+                    履歴を全削除
+                </button>
+            </div>
+            <div id="history-container" class="space-y-2 text-sm text-slate-600">
+                <p class="text-xs text-slate-400">保存された履歴はありません。</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- フッター -->
+    <footer class="bg-white border-t border-slate-200 py-6 px-4 text-xs text-center text-slate-500 mt-12">
+        &copy; 2026 Venture Factory. All rights reserved.
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // 状態管理
+        let partners = [
+            { id: 1, name: 'パートナーA', usage: 45 },
+            { id: 2, name: 'パートナーB', usage: 75 }
+        ];
+
+        // URLコピー機能
+        document.getElementById('copy-url-btn').addEventListener('click', () => {
+            navigator.clipboard.writeText(window.location.href).then(() => {
+                alert('専用URLをコピーしました。');
+            });
+        });
+
+        // パートナー入力欄描画
+        function renderPartners() {
+            const container = document.getElementById('partners-container');
+            container.innerHTML = '';
+            partners.forEach((p, index) => {
+                const row = document.createElement('div');
+                row.className = 'flex items-center gap-3 bg-slate-50 p-3 rounded-xl border border-slate-200';
+                row.innerHTML = `
+                    <input type="text" value="${p.name}" data-id="${p.id}" class="p-name-input flex-1 border border-slate-300 rounded px-2.5 py-1 text-sm bg-white" placeholder="パートナー名">
+                    <div class="flex items-center gap-1">
+                        <input type="number" value="${p.usage}" data-id="${p.id}" class="p-usage-input w-24 border border-slate-300 rounded px-2.5 py-1 text-sm bg-white" placeholder="利用回数">
+                        <span class="text-xs text-slate-500">回</span>
+                    </div>
+                    <button type="button" onclick="removePartner(${p.id})" class="text-slate-400 hover:text-red-600 p-1">
+                        <i class="fa-solid fa-trash"></i>
+                    </button>
+                `;
+                container.appendChild(row);
+            });
+
+            // イベントリスナー再設定
+            document.querySelectorAll('.p-name-input').forEach(input => {
+                input.addEventListener('input', (e) => {
+                    const id = parseInt(e.target.dataset.id);
+                    const target = partners.find(p => p.id === id);
+                    if (target) target.name = e.target.value;
+                });
+            });
+            document.querySelectorAll('.p-usage-input').forEach(input => {
+                input.addEventListener('input', (e) => {
+                    const id = parseInt(e.target.dataset.id);
+                    const target = partners.find(p => p.id === id);
+                    if (target) target.usage = parseFloat(e.target.value) || 0;
+                });
+            });
+        }
+
+        function removePartner(id) {
+            if (partners.length <= 1) {
+                alert('最低1つのパートナーが必要です。');
+                return;
+            }
+            partners = partners.filter(p => p.id !== id);
+            renderPartners();
+        }
+
+        document.getElementById('add-partner-btn').addEventListener('click', () => {
+            const newId = partners.length > 0 ? Math.max(...partners.map(p => p.id)) + 1 : 1;
+            partners.push({ id: newId, name: `パートナー${String.fromCharCode(65 + partners.length)}`, usage: 30 });
+            renderPartners();
+        });
+
+        // 計算ロジック（最大剰余法）
+        function executeCalculation() {
+            const totalGas = parseFloat(document.getElementById('total-gas').value) || 0;
+            const totalDet = parseFloat(document.getElementById('total-detergent').value) || 0;
+            const totalUsage = partners.reduce((sum, p) => sum + p.usage, 0);
+
+            if (totalUsage <= 0) {
+                alert('利用回数の合計は0より大きい必要があります。');
+                return null;
+            }
+
+            // 按分計算と剰余の管理
+            let calculated = partners.map(p => {
+                const rawGas = (totalGas * p.usage) / totalUsage;
+                const rawDet = (totalDet * p.usage) / totalUsage;
+                return {
+                    ...p,
+                    rawGas,
+                    rawDet,
+                    floorGas: Math.floor(rawGas),
+                    floorDet: Math.floor(rawDet),
+                    remGas: rawGas - Math.floor(rawGas),
+                    remDet: rawDet - Math.floor(rawDet)
+                };
+            });
+
+            let sumFloorGas = calculated.reduce((s, p) => s + p.floorGas, 0);
+            let sumFloorDet = calculated.reduce((s, p) => s + p.floorDet, 0);
+
+            let diffGas = totalGas - sumFloorGas;
+            let diffDet = totalDet - sumFloorDet;
+
+            // 剰余が大きい順に配分
+            calculated.sort((a, b) => b.remGas - a.remGas);
+            for (let i = 0; i < diffGas; i++) {
+                calculated[i].floorGas += 1;
+            }
+
+            calculated.sort((a, b) => b.remDet - a.remDet);
+            for (let i = 0; i < diffDet; i++) {
+                calculated[i].floorDet += 1;
+            }
+
+            return calculated.map(p => ({
+                name: p.name,
+                usage: p.usage,
+                gas: p.floorGas,
+                det: p.floorDet,
+                total: p.floorGas + p.floorDet
+            }));
+        }
+
+        // 結果テーブルの描画
+        function renderResults(results) {
+            const tbody = document.getElementById('result-table-body');
+            tbody.innerHTML = '';
+            if (!results) return;
+
+            results.forEach(r => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td class="p-3 font-semibold text-slate-800"></td>
+                    <td class="p-3 text-slate-600"></td>
+                    <td class="p-3 text-right text-slate-600"></td>
+                    <td class="p-3 text-right text-slate-600"></td>
+                    <td class="p-3 text-right font-bold text-indigo-600"></td>
+                `;
+                tr.children[0].textContent = r.name;
+                tr.children[1].textContent = `${r.usage} 回`;
+                tr.children[2].textContent = `¥${r.gas.toLocaleString()}`;
+                tr.children[3].textContent = `¥${r.det.toLocaleString()}`;
+                tr.children[4].textContent = `¥${r.total.toLocaleString()}`;
+                tbody.appendChild(tr);
+            });
+        }
+
+        document.getElementById('calc-btn').addEventListener('click', () => {
+            const results = executeCalculation();
+            renderResults(results);
+        });
+
+        // CSVダウンロード（BOM付きUTF-8）
+        document.getElementById('csv-download-btn').addEventListener('click', () => {
+            const results = executeCalculation();
+            if (!results) return;
+
+            let csv = '\uFEFFパートナー名,利用回数,ガス代按分,洗剤費按分,合計金額\n';
+            results.forEach(r => {
+                csv += `"${r.name}",${r.usage},${r.gas},${r.det},${r.total}\n`;
+            });
+
+            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `coin_laundry_bunpai_${new Date().toISOString().slice(0,10)}.csv`;
+            a.click();
+            URL.revokeObjectURL(url);
+        });
+
+        // ローカルストレージ履歴保存
+        document.getElementById('save-history-btn').addEventListener('click', () => {
+            const results = executeCalculation();
+            if (!results) return;
+
+            const history = JSON.parse(localStorage.getItem('cl_history') || '[]');
+            history.unshift({
+                date: new Date().toLocaleString(),
+                results
+            });
+            localStorage.setItem('cl_history', JSON.stringify(history));
+            loadHistory();
+            alert('計算結果を履歴に保存しました。');
+        });
+
+        function loadHistory() {
+            const container = document.getElementById('history-container');
+            const history = JSON.parse(localStorage.getItem('cl_history') || '[]');
+            if (history.length === 0) {
+                container.innerHTML = '<p class="text-xs text-slate-400">保存された履歴はありません。</p>';
+                return;
+            }
+            container.innerHTML = '';
+            history.forEach((h, idx) => {
+                const div = document.createElement('div');
+                div.className = 'bg-slate-50 p-3 rounded-xl border border-slate-200 text-xs flex justify-between items-center';
+                
+                const summary = h.results.map(r => `${r.name}: ¥${r.total.toLocaleString()}`).join(' / ');
+                div.textContent = `[${h.date}] ${summary}`;
+                container.appendChild(div);
+            });
+        }
+
+        document.getElementById('clear-history-btn').addEventListener('click', () => {
+            if (confirm('履歴をすべて削除しますか？')) {
+                localStorage.removeItem('cl_history');
+                loadHistory();
+            }
+        });
+
+        // 初期描画
+        renderPartners();
+        loadHistory();
+    </script>
+</body>
+</html>
