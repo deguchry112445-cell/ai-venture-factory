@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head><script async src="https://www.googletagmanager.com/gtag/js?id=G-5CN8X87Q8W"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-5CN8X87Q8W");document.addEventListener("click",function(e){var a=e.target.closest("a");if(a&&a.href&&a.href.indexOf("stripe.com")!==-1){gtag("event","begin_checkout",{item_name:"proj_ce2340de-620b-45ad-a508-273d4d5ee095_project",value:1480,currency:"JPY"});}});</script><script>(function(){var p=new URLSearchParams(window.location.search),k=p.get("key"),s="vf_unlocked_proj_ce2340de-620b-45ad-a508-273d4d5ee095_project";if(k==="2lrcfbofton0poihqay9w7h"){var f=localStorage.getItem(s)!=="true";localStorage.setItem(s,"true");if(f&&typeof gtag==="function"){gtag("event","first_product_access",{item_name:"proj_ce2340de-620b-45ad-a508-273d4d5ee095_project"});}}else if(localStorage.getItem(s)!=="true"){document.documentElement.innerHTML="<body style=\"background:#0f172a;color:#f8fafc;font-family:sans-serif;display:flex;align-items:center;justify-content:center;height:100vh;margin:0\"><div style=\"text-align:center;padding:2rem;border:1px solid #334155;border-radius:1rem;max-width:420px\"><h2>購入者専用ページ</h2><p style=\"color:#94a3b8;font-size:.9rem\">購入完了後の正規リダイレクトからのみアクセス可能です。</p><a href=\"https://deguchry112445-cell.github.io/ai-venture-factory/proj_ce2340de-620b-45ad-a508-273d4d5ee095_project/\" style=\"display:inline-block;margin-top:1rem;padding:.6rem 1.2rem;background:#3b82f6;color:#fff;text-decoration:none;border-radius:.5rem\">販売ページへ戻る</a></div></body>";window.stop();}})();</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>【完全版】個人ラーメン店専用 複数スープ・麺原価動的計算機 | Venture Factory</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-slate-900 text-slate-100 font-sans antialiased selection:bg-amber-500 selection:text-slate-900">
+    <!-- Important Notice Bar -->
+    <div class="bg-amber-500 text-slate-950 px-4 py-3 text-xs md:text-sm font-bold">
+        <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+                <i class="fa-solid fa-triangle-exclamation text-base"></i>
+                <span>【重要】次回以降もこの完全版を利用するため、必ずこのページをブックマークするか専用URLをコピーして保管してください。</span>
+            </div>
+            <button id="copy-url-btn" class="bg-slate-950 text-amber-400 hover:bg-slate-900 px-3 py-1.5 rounded-lg text-xs transition">
+                <i class="fa-regular fa-copy mr-1"></i> 現在の専用URLをコピー
+            </button>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="bg-slate-900 border-b border-slate-800">
+        <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
+            <div class="font-bold tracking-wider text-amber-400 text-sm flex items-center gap-2">
+                <i class="fa-solid fa-bowl-food"></i> 複数スープ・麺原価動的計算機 <span class="text-xs bg-amber-500/20 text-amber-400 px-2 py-0.5 rounded">完全版</span>
+            </div>
+            <div class="text-xs text-slate-400">Venture Factory</div>
+        </div>
+    </header>
+
+    <!-- Main Tool Container -->
+    <main class="max-w-6xl mx-auto px-4 py-8 space-y-8">
+        <!-- Input Form Card -->
+        <div class="bg-slate-950 border border-slate-800 rounded-2xl p-6 md:p-8 shadow-xl">
+            <h2 class="text-lg font-bold mb-6 flex items-center gap-2">
+                <i class="fa-solid fa-calculator text-amber-400"></i> 新規レシピ・原価データの入力
+            </h2>
+            <form id="recipe-form" class="grid md:grid-cols-3 gap-6">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-300 mb-1">レシピ名 / メニュー名</label>
+                    <input type="text" id="recipe-name" required placeholder="例: 特製豚骨醤油ラーメン" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-amber-500">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-300 mb-1">スープ総仕込量 (g)</label>
+                    <input type="number" id="soup-qty" required min="1" step="any" value="5000" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-amber-500">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-300 mb-1">スープ仕入総額 (円)</label>
+                    <input type="number" id="soup-cost" required min="0" step="any" value="3500" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-amber-500">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-300 mb-1">歩留まり率 (%)</label>
+                    <input type="number" id="yield-rate" required min="1" max="100" step="any" value="85" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-amber-500">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-300 mb-1">一杯あたりスープ使用量 (g)</label>
+                    <input type="number" id="bowl-qty" required min="1" step="any" value="300" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-amber-500">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-300 mb-1">麺・トッピング・光熱費等 (円)</label>
+                    <input type="number" id="sub-cost" required min="0" step="any" value="180" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-amber-500">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-300 mb-1">販売価格 (円)</label>
+                    <input type="number" id="price" required min="0" step="any" value="850" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-amber-500">
+                </div>
+                <div class="md:col-span-2 flex items-end">
+                    <button type="submit" class="w-full bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold px-6 py-2.5 rounded-lg text-sm transition shadow-lg shadow-amber-500/20">
+                        <i class="fa-solid fa-plus mr-1.5"></i> 計算してリストに追加保存
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <!-- List & Management Card -->
+        <div class="bg-slate-950 border border-slate-800 rounded-2xl p-6 md:p-8 shadow-xl">
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-4 mb-6">
+                <h2 class="text-lg font-bold flex items-center gap-2">
+                    <i class="fa-solid fa-list text-amber-400"></i> 登録済みレシピ一覧・原価分析
+                </h2>
+                <div class="flex items-center gap-3 w-full sm:w-auto">
+                    <button id="export-csv-btn" class="flex-1 sm:flex-none bg-slate-900 hover:bg-slate-800 text-amber-400 border border-slate-700 px-4 py-2 rounded-lg text-xs font-bold transition flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-file-csv"></i> CSVダウンロード
+                    </button>
+                    <button id="clear-all-btn" class="bg-red-500/10 hover:bg-red-500/20 text-red-400 border border-red-500/30 px-3 py-2 rounded-lg text-xs transition">
+                        <i class="fa-solid fa-trash-can"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="overflow-x-auto">
+                <table class="w-full text-left text-sm">
+                    <thead class="bg-slate-900 text-slate-400 text-xs border-b border-slate-800">
+                        <tr>
+                            <th class="p-3">メニュー名</th>
+                            <th class="p-3">スープ原価</th>
+                            <th class="p-3">総原価</th>
+                            <th class="p-3">販売価格</th>
+                            <th class="p-3">粗利益</th>
+                            <th class="p-3">原価率</th>
+                            <th class="p-3 text-right">操作</th>
+                        </tr>
+                    </thead>
+                    <tbody id="recipe-table-body" class="divide-y divide-slate-800">
+                        <!-- Dynamic rows -->
+                    </tbody>
+                </table>
+            </div>
+            <div id="empty-msg" class="text-center py-12 text-slate-500 text-sm">
+                レシピがまだ登録されていません。上のフォームからデータを入力してください。
+            </div>
+        </div>
+
+        <!-- Notice / Limitation -->
+        <div class="text-xs text-slate-500 space-y-1 px-2">
+            <p>※本ツールは総容積および歩留まり率ベースの概算であり、日々の食材の個体差や微小な計量誤差を完全に保証するものではありません。</p>
+            <p>※入力されたデータはお使いのブラウザのローカルストレージ（localStorage）に安全に保存されます。</p>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="py-8 px-4 bg-slate-950 border-t border-slate-800 text-center text-xs text-slate-400 mt-16">
+        <div class="max-w-6xl mx-auto">
+            <p>&copy; 2026 Venture Factory. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Copy URL handler
+        document.getElementById('copy-url-btn').addEventListener('click', () => {
+            navigator.clipboard.writeText(window.location.href).then(() => {
+                alert('専用URLをコピーしました！ブックマーク等に保存してください。');
+            }).catch(err => {
+                alert('コピーに失敗しました。ブラウザのアドレスバーからコピーしてください。');
+            });
+        });
+
+        // Calculation pure function with strict guarantees
+        function calculateRecipe(soupQty, soupCost, yieldRate, bowlQty, subCost, price) {
+            const sQty = Math.max(0, Number(soupQty) || 0);
+            const sCost = Math.max(0, Number(soupCost) || 0);
+            const yRate = Math.min(100, Math.max(1, Number(yieldRate) || 100)) / 100;
+            const bQty = Math.max(0, Number(bowlQty) || 0);
+            const suCost = Math.max(0, Number(subCost) || 0);
+            const pPrice = Math.max(0, Number(price) || 0);
+
+            const effectiveSoupQty = sQty * yRate;
+            const soupUnitCost = effectiveSoupQty > 0 ? (sCost / effectiveSoupQty) * bQty : 0;
+            const totalCost = soupUnitCost + suCost;
+            const profit = pPrice - totalCost;
+            const rate = pPrice > 0 ? (totalCost / pPrice) * 100 : 0;
+
+            return {
+                soupUnitCost: Math.round(soupUnitCost * 10) / 10,
+                totalCost: Math.round(totalCost * 10) / 10,
+                profit: Math.round(profit * 10) / 10,
+                rate: Math.round(rate * 10) / 10
+            };
+        }
+
+        // State management
+        let recipes = [];
+
+        function loadRecipes() {
+            try {
+                const saved = localStorage.getItem('vf_ramen_recipes_2026');
+                if (saved) {
+                    recipes = JSON.parse(saved);
+                }
+            } catch (e) {
+                recipes = [];
+            }
+            renderTable();
+        }
+
+        function saveRecipes() {
+            try {
+                localStorage.setItem('vf_ramen_recipes_2026', JSON.stringify(recipes));
+            } catch (e) {}
+        }
+
+        function renderTable() {
+            const tbody = document.getElementById('recipe-table-body');
+            const emptyMsg = document.getElementById('empty-msg');
+            tbody.innerHTML = '';
+
+            if (recipes.length === 0) {
+                emptyMsg.style.display = 'block';
+                return;
+            }
+            emptyMsg.style.display = 'none';
+
+            recipes.forEach((r, index) => {
+                const tr = document.createElement('tr');
+                tr.className = 'hover:bg-slate-900/50 transition';
+
+                const nameTd = document.createElement('td');
+                nameTd.className = 'p-3 font-semibold text-white';
+                nameTd.textContent = r.name;
+
+                const soupTd = document.createElement('td');
+                soupTd.className = 'p-3 text-amber-400';
+                soupTd.textContent = r.res.soupUnitCost + '円';
+
+                const totalTd = document.createElement('td');
+                totalTd.className = 'p-3 text-white';
+                totalTd.textContent = r.res.totalCost + '円';
+
+                const priceTd = document.createElement('td');
+                priceTd.className = 'p-3 text-slate-300';
+                priceTd.textContent = r.price + '円';
+
+                const profitTd = document.createElement('td');
+                profitTd.className = 'p-3 text-green-400 font-bold';
+                profitTd.textContent = r.res.profit + '円';
+
+                const rateTd = document.createElement('td');
+                rateTd.className = 'p-3 text-blue-400';
+                rateTd.textContent = r.res.rate + '%';
+
+                const actionTd = document.createElement('td');
+                actionTd.className = 'p-3 text-right';
+                const delBtn = document.createElement('button');
+                delBtn.className = 'text-slate-500 hover:text-red-400 p-1 transition';
+                delBtn.innerHTML = '<i class="fa-solid fa-trash-can"></i>';
+                delBtn.addEventListener('click', () => {
+                    recipes.splice(index, 1);
+                    saveRecipes();
+                    renderTable();
+                });
+                actionTd.appendChild(delBtn);
+
+                tr.appendChild(nameTd);
+                tr.appendChild(soupTd);
+                tr.appendChild(totalTd);
+                tr.appendChild(priceTd);
+                tr.appendChild(profitTd);
+                tr.appendChild(rateTd);
+                tr.appendChild(actionTd);
+
+                tbody.appendChild(tr);
+            });
+        }
+
+        document.getElementById('recipe-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('recipe-name').value;
+            const soupQty = document.getElementById('soup-qty').value;
+            const soupCost = document.getElementById('soup-cost').value;
+            const yieldRate = document.getElementById('yield-rate').value;
+            const bowlQty = document.getElementById('bowl-qty').value;
+            const subCost = document.getElementById('sub-cost').value;
+            const price = document.getElementById('price').value;
+
+            const res = calculateRecipe(soupQty, soupCost, yieldRate, bowlQty, subCost, price);
+
+            recipes.unshift({
+                name,
+                price: Number(price) || 0,
+                res
+            });
+
+            saveRecipes();
+            renderTable();
+            document.getElementById('recipe-name').value = '';
+        });
+
+        document.getElementById('clear-all-btn').addEventListener('click', () => {
+            if (confirm('すべての登録データを削除してもよろしいですか？')) {
+                recipes = [];
+                saveRecipes();
+                renderTable();
+            }
+        });
+
+        document.getElementById('export-csv-btn').addEventListener('click', () => {
+            if (recipes.length === 0) {
+                alert('エクスポートするデータがありません。');
+                return;
+            }
+            let csv = '\uFEFFメニュー名,スープ原価(円),総原価(円),販売価格(円),粗利益(円),原価率(%)\n';
+            recipes.forEach(r => {
+                csv += `"${r.name}",${r.res.soupUnitCost},${r.res.totalCost},${r.price},${r.res.profit},${r.res.rate}\n`;
+            });
+
+            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'ramen_recipe_cost_' + new Date().toISOString().slice(0, 10) + '.csv';
+            a.click();
+            URL.revokeObjectURL(url);
+        });
+
+        loadRecipes();
+    </script>
+</body>
+</html>
