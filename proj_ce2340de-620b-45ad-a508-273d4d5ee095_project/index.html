@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head><script async src="https://www.googletagmanager.com/gtag/js?id=G-5CN8X87Q8W"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-5CN8X87Q8W");document.addEventListener("click",function(e){var a=e.target.closest("a");if(a&&a.href&&a.href.indexOf("stripe.com")!==-1){gtag("event","begin_checkout",{item_name:"proj_ce2340de-620b-45ad-a508-273d4d5ee095_project",value:1480,currency:"JPY"});}});</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>個人ラーメン店専用 複数スープ・麺原価動的計算機 | Venture Factory</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-slate-900 text-slate-100 font-sans antialiased selection:bg-amber-500 selection:text-slate-900">
+    <!-- Header -->
+    <header class="bg-slate-900/80 backdrop-blur-md border-b border-slate-800 sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
+            <a href="../" class="text-xs text-slate-400 hover:text-white transition flex items-center gap-1.5">
+                <i class="fa-solid fa-arrow-left"></i> ツール一覧へ戻る
+            </a>
+            <div class="font-bold tracking-wider text-amber-400 text-sm">
+                <i class="fa-solid fa-bowl-food mr-1.5"></i> Venture Factory
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="py-16 md:py-24 px-4 bg-gradient-to-b from-slate-900 via-slate-800 to-slate-900">
+        <div class="max-w-4xl mx-auto text-center">
+            <div class="inline-flex items-center gap-2 bg-amber-500/10 border border-amber-500/30 text-amber-400 px-4 py-1.5 rounded-full text-xs font-semibold mb-6">
+                <i class="fa-solid fa-triangle-exclamation"></i> 開業1〜3年目の個人経営店オーナー専用
+            </div>
+            <h1 class="text-3xl md:text-5xl font-extrabold tracking-tight mb-6 leading-tight">
+                毎日のスープの仕込み原価、<br class="hidden md:inline"><span class="text-amber-400">本当に把握できていますか？</span>
+            </h1>
+            <p class="text-slate-300 text-base md:text-lg max-w-2xl mx-auto mb-10 leading-relaxed">
+                グラム単位の複雑な歩留まり計算とスープ別ロス率をブラウザで30秒入力するだけで、一杯あたりの正確な原価と損益分岐点を瞬時に弾き出す。手計算のミスによる赤字を今すぐゼロに。
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center items-center gap-4">
+                <a href="https://buy.stripe.com/4gM9AT43Z2ze5mmgg5eQM0R" class="w-full sm:w-auto bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold px-8 py-4 rounded-xl shadow-lg shadow-amber-500/20 transition transform hover:-translate-y-0.5 text-center">
+                    <i class="fa-solid fa-bolt mr-2"></i> 今すぐ導入する（1,480円）
+                </a>
+                <span class="text-xs text-slate-400">買い切り型・月額費用なし</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pain & Solution -->
+    <section class="py-16 px-4 bg-slate-950 border-y border-slate-800">
+        <div class="max-w-5xl mx-auto">
+            <h2 class="text-2xl font-bold text-center mb-12">こんなお悩みを抱えていませんか？</h2>
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="bg-slate-900 border border-slate-800 p-6 rounded-2xl">
+                    <div class="w-10 h-10 rounded-lg bg-red-500/10 text-red-400 flex items-center justify-center font-bold mb-4">
+                        <i class="fa-solid fa-xmark"></i>
+                    </div>
+                    <h3 class="font-bold text-lg mb-2">Excelの固定数式では限界</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        豚骨や鶏ガラの炊き出し量、チャーシューの仕込みロス、仕入単価の変動が絡み、日々の微小な原価ブレを追いきれず毎朝20分以上ロスしている。
+                    </p>
+                </div>
+                <div class="bg-slate-900 border border-slate-800 p-6 rounded-2xl">
+                    <div class="w-10 h-10 rounded-lg bg-red-500/10 text-red-400 flex items-center justify-center font-bold mb-4">
+                        <i class="fa-solid fa-xmark"></i>
+                    </div>
+                    <h3 class="font-bold text-lg mb-2">どんぶり勘定での赤字</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        「なんとなくこの価格」で販売を続け、仕入れ価格が高騰している月に気づかず、知らず知らずのうちに月数万円の赤字を垂れ流している。
+                    </p>
+                </div>
+                <div class="bg-slate-900 border border-slate-800 p-6 rounded-2xl">
+                    <div class="w-10 h-10 rounded-lg bg-green-500/10 text-green-400 flex items-center justify-center font-bold mb-4">
+                        <i class="fa-solid fa-check"></i>
+                    </div>
+                    <h3 class="font-bold text-lg mb-2">30秒で完了する動的計算</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        外部API不使用。ブラウザ上の高速演算で、グラム単価と歩留まり率からリアルタイムに一杯あたりの原価と損益分岐点を瞬時に算出します。
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Demo Section -->
+    <section class="py-20 px-4 bg-slate-900">
+        <div class="max-w-4xl mx-auto">
+            <div class="text-center mb-10">
+                <span class="text-amber-400 text-xs font-bold uppercase tracking-wider bg-amber-500/10 px-3 py-1 rounded-full">Free Live Demo</span>
+                <h2 class="text-2xl md:text-3xl font-bold mt-3">無料ライブ体験デモ</h2>
+                <p class="text-slate-400 text-sm mt-2">登録不要。下の数値を変更するかサンプルボタンを押して動作をご確認ください。</p>
+            </div>
+
+            <div class="bg-slate-950 border border-slate-800 rounded-2xl p-6 md:p-8 shadow-2xl">
+                <div class="flex justify-end mb-4">
+                    <button id="demo-sample-btn" class="text-xs bg-slate-800 hover:bg-slate-700 text-amber-400 px-3 py-1.5 rounded-lg border border-slate-700 transition flex items-center gap-1.5">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i> サンプルデータを自動入力して試す
+                    </button>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-6 mb-8">
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-300 mb-1">スープ総仕込量 (g)</label>
+                            <input type="number" id="demo-soup-qty" value="5000" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-amber-500">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-300 mb-1">仕入総額 (円)</label>
+                            <input type="number" id="demo-soup-cost" value="3500" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-amber-500">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-300 mb-1">歩留まり率 (%)</label>
+                            <input type="number" id="demo-yield" value="85" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-amber-500">
+                        </div>
+                    </div>
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-300 mb-1">一杯あたりのスープ使用量 (g)</label>
+                            <input type="number" id="demo-bowl-qty" value="300" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-amber-500">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-300 mb-1">麺・トッピング・光熱費等 (円)</label>
+                            <input type="number" id="demo-sub-cost" value="180" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-amber-500">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-300 mb-1">販売価格 (円)</label>
+                            <input type="number" id="demo-price" value="850" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-amber-500">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Result Box -->
+                <div class="bg-slate-900 border border-slate-800 rounded-xl p-6 mb-6">
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
+                        <div class="border-r border-slate-800 last:border-0">
+                            <div class="text-xs text-slate-400 mb-1">一杯あたりスープ原価</div>
+                            <div id="demo-res-soup" class="text-lg md:text-xl font-bold text-amber-400">0円</div>
+                        </div>
+                        <div class="border-r border-slate-800 last:border-0">
+                            <div class="text-xs text-slate-400 mb-1">一杯あたり総原価</div>
+                            <div id="demo-res-total" class="text-lg md:text-xl font-bold text-white">0円</div>
+                        </div>
+                        <div class="border-r border-slate-800 last:border-0">
+                            <div class="text-xs text-slate-400 mb-1">粗利益</div>
+                            <div id="demo-res-profit" class="text-lg md:text-xl font-bold text-green-400">0円</div>
+                        </div>
+                        <div>
+                            <div class="text-xs text-slate-400 mb-1">原価率</div>
+                            <div id="demo-res-rate" class="text-lg md:text-xl font-bold text-blue-400">0%</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Locked features -->
+                <div class="grid md:grid-cols-3 gap-3">
+                    <button class="demo-lock-btn bg-slate-900 hover:bg-slate-800 border border-slate-800 p-3 rounded-lg text-xs text-slate-400 flex items-center justify-center gap-2 transition">
+                        <i class="fa-solid fa-lock text-amber-500"></i> CSV出力機能 (完全版で解放)
+                    </button>
+                    <button class="demo-lock-btn bg-slate-900 hover:bg-slate-800 border border-slate-800 p-3 rounded-lg text-xs text-slate-400 flex items-center justify-center gap-2 transition">
+                        <i class="fa-solid fa-lock text-amber-500"></i> 履歴保存・複数レシピ管理
+                    </button>
+                    <button class="demo-lock-btn bg-slate-900 hover:bg-slate-800 border border-slate-800 p-3 rounded-lg text-xs text-slate-400 flex items-center justify-center gap-2 transition">
+                        <i class="fa-solid fa-lock text-amber-500"></i> 自動データ永続化 (localStorage)
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-20 px-4 bg-gradient-to-t from-slate-950 to-slate-900 text-center">
+        <div class="max-w-3xl mx-auto">
+            <h2 class="text-3xl font-bold mb-6">毎日の仕入れオーバーによる赤字を今すぐ防ぐ</h2>
+            <p class="text-slate-300 mb-8">
+                ブラウザ上で即座に使える買い切りWebツール。月額費用一切なし。一度の導入で永続的にご利用いただけます。
+            </p>
+            <a href="https://buy.stripe.com/4gM9AT43Z2ze5mmgg5eQM0R" class="inline-block bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold px-10 py-5 rounded-xl shadow-xl shadow-amber-500/20 transition transform hover:-translate-y-0.5 text-lg">
+                <i class="fa-solid fa-bolt mr-2"></i> 完全版を手に入れる（1,480円）
+            </a>
+            <div class="mt-4 text-xs text-slate-400">※安全な決済システム（Stripe）による即時決済。決済完了後、即座にツール画面へアクセスできます。</div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-8 px-4 bg-slate-950 border-t border-slate-800 text-center text-xs text-slate-400">
+        <div class="max-w-6xl mx-auto space-y-2">
+            <p>特定商取引法に基づく表記は決済画面（Stripe）にてご確認いただけます。</p>
+            <p>&copy; 2026 Venture Factory. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Pure calculation logic
+        function calculateRecipe(soupQty, soupCost, yieldRate, bowlQty, subCost, price) {
+            const sQty = Math.max(0, Number(soupQty) || 0);
+            const sCost = Math.max(0, Number(soupCost) || 0);
+            const yRate = Math.min(100, Math.max(1, Number(yieldRate) || 100)) / 100;
+            const bQty = Math.max(0, Number(bowlQty) || 0);
+            const suCost = Math.max(0, Number(subCost) || 0);
+            const pPrice = Math.max(0, Number(price) || 0);
+
+            // Effective yield soup qty
+            const effectiveSoupQty = sQty * yRate;
+            const soupUnitCost = effectiveSoupQty > 0 ? (sCost / effectiveSoupQty) * bQty : 0;
+            const totalCost = soupUnitCost + suCost;
+            const profit = pPrice - totalCost;
+            const rate = pPrice > 0 ? (totalCost / pPrice) * 100 : 0;
+
+            return {
+                soupUnitCost: Math.round(soupUnitCost * 10) / 10,
+                totalCost: Math.round(totalCost * 10) / 10,
+                profit: Math.round(profit * 10) / 10,
+                rate: Math.round(rate * 10) / 10
+            };
+        }
+
+        function updateDemo() {
+            const q = document.getElementById('demo-soup-qty').value;
+            const c = document.getElementById('demo-soup-cost').value;
+            const y = document.getElementById('demo-yield').value;
+            const b = document.getElementById('demo-bowl-qty').value;
+            const sub = document.getElementById('demo-sub-cost').value;
+            const p = document.getElementById('demo-price').value;
+
+            const res = calculateRecipe(q, c, y, b, sub, p);
+
+            document.getElementById('demo-res-soup').textContent = res.soupUnitCost + '円';
+            document.getElementById('demo-res-total').textContent = res.totalCost + '円';
+            document.getElementById('demo-res-profit').textContent = res.profit + '円';
+            document.getElementById('demo-res-rate').textContent = res.rate + '%';
+        }
+
+        ['demo-soup-qty', 'demo-soup-cost', 'demo-yield', 'demo-bowl-qty', 'demo-sub-cost', 'demo-price'].forEach(id => {
+            document.getElementById(id).addEventListener('input', updateDemo);
+        });
+
+        document.getElementById('demo-sample-btn').addEventListener('click', () => {
+            document.getElementById('demo-soup-qty').value = 10000;
+            document.getElementById('demo-soup-cost').value = 6800;
+            document.getElementById('demo-yield').value = 80;
+            document.getElementById('demo-bowl-qty').value = 350;
+            document.getElementById('demo-sub-cost').value = 210;
+            document.getElementById('demo-price').value = 900;
+            updateDemo();
+        });
+
+        document.querySelectorAll('.demo-lock-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+            });
+        });
+
+        updateDemo();
+    </script>
+</body>
+</html>
