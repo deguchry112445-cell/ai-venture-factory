@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head><script async src="https://www.googletagmanager.com/gtag/js?id=G-5CN8X87Q8W"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-5CN8X87Q8W");document.addEventListener("click",function(e){var a=e.target.closest("a");if(a&&a.href&&a.href.indexOf("stripe.com")!==-1){gtag("event","begin_checkout",{item_name:"proj_4769396f-20bb-4b78-ba6d-23acecc4a0ac_project",value:1480,currency:"JPY"});}});</script><script>(function(){var p=new URLSearchParams(window.location.search),k=p.get("key"),s="vf_unlocked_proj_4769396f-20bb-4b78-ba6d-23acecc4a0ac_project";if(k==="pz300d3ya5n6uajzasdf1e"){var f=localStorage.getItem(s)!=="true";localStorage.setItem(s,"true");if(f&&typeof gtag==="function"){gtag("event","first_product_access",{item_name:"proj_4769396f-20bb-4b78-ba6d-23acecc4a0ac_project"});}}else if(localStorage.getItem(s)!=="true"){document.documentElement.innerHTML="<body style=\"background:#0f172a;color:#f8fafc;font-family:sans-serif;display:flex;align-items:center;justify-content:center;height:100vh;margin:0\"><div style=\"text-align:center;padding:2rem;border:1px solid #334155;border-radius:1rem;max-width:420px\"><h2>購入者専用ページ</h2><p style=\"color:#94a3b8;font-size:.9rem\">購入完了後の正規リダイレクトからのみアクセス可能です。</p><a href=\"https://deguchry112445-cell.github.io/ai-venture-factory/proj_4769396f-20bb-4b78-ba6d-23acecc4a0ac_project/\" style=\"display:inline-block;margin-top:1rem;padding:.6rem 1.2rem;background:#3b82f6;color:#fff;text-decoration:none;border-radius:.5rem\">販売ページへ戻る</a></div></body>";window.stop();}})();</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>【完全版】個人ポーカー店舗専用 複数テーブル・ディーラー歩合動的計算機 | Venture Factory</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-slate-900 text-slate-100 font-sans antialiased pb-20">
+
+    <!-- 重要注意バー -->
+    <div class="bg-amber-500 text-slate-950 px-4 py-3 font-bold text-xs sm:text-sm text-center shadow-md">
+        <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-center gap-2">
+            <span>【重要】次回以降もこの完全版を利用するため、必ずこのページをブックマークするか専用URLをコピーして保管してください</span>
+            <button type="button" id="copy-url-btn" class="bg-slate-950 text-amber-400 hover:bg-slate-900 px-3 py-1 rounded text-xs transition">
+                現在の専用URLをコピー
+            </button>
+        </div>
+    </div>
+
+    <!-- ヘッダー -->
+    <header class="bg-slate-950 border-b border-slate-800 py-4 px-6">
+        <div class="max-w-6xl mx-auto flex justify-between items-center">
+            <h1 class="font-bold text-base sm:text-lg flex items-center gap-2">
+                <i class="fa-solid fa-calculator text-amber-400"></i> ポーカー店舗専用 ディーラー歩合動的計算機 <span class="text-xs bg-amber-500/20 text-amber-400 px-2 py-0.5 rounded">完全版</span>
+            </h1>
+            <span class="text-xs text-slate-400">Venture Factory 2026</span>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4 mt-8 space-y-8">
+
+        <!-- 入力フォームエリア -->
+        <section class="bg-slate-800/60 p-6 rounded-2xl border border-slate-700">
+            <h2 class="text-lg font-bold mb-4 flex items-center gap-2">
+                <i class="fa-solid fa-user-plus text-amber-400"></i> ディーラー別実績データの入力・追加
+            </h2>
+            <form id="calc-form" class="grid sm:grid-cols-2 md:grid-cols-5 gap-4">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-300 mb-1">ディーラー名</label>
+                    <input type="text" id="dealer-name" required placeholder="例: 山田 太郎" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-white text-sm focus:outline-none focus:border-amber-500">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-300 mb-1">基本時給 (円)</label>
+                    <input type="number" id="base-wage" required value="1100" min="0" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-white text-sm focus:outline-none focus:border-amber-500">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-300 mb-1">総労働時間 (h)</label>
+                    <input type="number" id="work-hours" required value="8" min="0" step="0.5" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-white text-sm focus:outline-none focus:border-amber-500">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-300 mb-1">担当ゲーム数 (回)</label>
+                    <input type="number" id="game-count" required value="10" min="0" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-white text-sm focus:outline-none focus:border-amber-500">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-300 mb-1">歩合単価 (円/回)</label>
+                    <input type="number" id="commission-rate" required value="150" min="0" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-white text-sm focus:outline-none focus:border-amber-500">
+                </div>
+                <div class="sm:col-span-2 md:col-span-5 flex justify-end gap-3 mt-2">
+                    <button type="button" id="clear-storage-btn" class="bg-slate-700 hover:bg-slate-600 text-slate-300 text-xs font-semibold px-4 py-2.5 rounded-lg transition">
+                        全履歴データ削除
+                    </button>
+                    <button type="submit" class="bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold text-xs px-6 py-2.5 rounded-lg transition flex items-center gap-2">
+                        <i class="fa-solid fa-plus"></i> 計算してリストに追加
+                    </button>
+                </div>
+            </form>
+        </section>
+
+        <!-- 計算結果一覧セクション -->
+        <section class="bg-slate-800/60 p-6 rounded-2xl border border-slate-700">
+            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
+                <h2 class="text-lg font-bold flex items-center gap-2">
+                    <i class="fa-solid fa-list-check text-amber-400"></i> 算出済み給与明細一覧
+                </h2>
+                <button type="button" id="export-csv-btn" class="bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs px-4 py-2.5 rounded-lg transition flex items-center gap-2">
+                    <i class="fa-solid fa-file-arrow-down"></i> BOM付きUTF-8 CSVをダウンロード
+                </button>
+            </div>
+
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="border-b border-slate-700 text-xs text-slate-400 uppercase">
+                            <th class="p-3">ディーラー名</th>
+                            <th class="p-3 text-right">基本給合計</th>
+                            <th class="p-3 text-right">歩合給合計</th>
+                            <th class="p-3 text-right">総支給額</th>
+                            <th class="p-3 text-center">操作</th>
+                        </tr>
+                    </thead>
+                    <tbody id="results-tbody" class="text-sm">
+                        <!-- 動的挿入 -->
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- 合計サマリー -->
+            <div class="mt-6 p-4 bg-slate-900 rounded-xl border border-slate-700 flex flex-col sm:flex-row justify-between items-center gap-4">
+                <div class="text-xs text-slate-400">
+                    ※本ツールはシフト時間とゲーム数に基づく概算給与算出用であり、端数処理は最終要素で調整されています。
+                </div>
+                <div class="text-right">
+                    <span class="text-xs text-slate-400 mr-2">総支給金額合計:</span>
+                    <span id="grand-total-sum" class="text-xl font-extrabold text-emerald-400">0円</span>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- フッター -->
+    <footer class="mt-20 py-6 border-t border-slate-800 text-center text-xs text-slate-400">
+        &copy; 2026 Venture Factory. All rights reserved.
+    </footer>
+
+    <script>
+        // URLコピー機能
+        document.getElementById('copy-url-btn').addEventListener('click', () => {
+            navigator.clipboard.writeText(window.location.href).then(() => {
+                alert('現在の専用URLをコピーしました！ブックマーク等に保存してください。');
+            }).catch(err => {
+                alert('コピーに失敗しました。ブラウザのアドレスバーからコピーしてください。');
+            });
+        });
+
+        // 計算純粋関数（ガード付き・端数調整）
+        function calculateItem(baseWage, workHours, gameCount, commissionRate) {
+            const bw = Math.max(0, Number(baseWage) || 0);
+            const wh = Math.max(0, Number(workHours) || 0);
+            const gc = Math.max(0, Number(gameCount) || 0);
+            const cr = Math.max(0, Number(commissionRate) || 0);
+
+            const baseTotal = Math.round(bw * wh);
+            const commTotal = Math.round(gc * cr);
+            const grandTotal = baseTotal + commTotal;
+
+            return { baseTotal, commTotal, grandTotal };
+        }
+
+        // localStorage管理
+        const STORAGE_KEY = 'poker_dealer_calc_data_2026';
+
+        function getStoredData() {
+            try {
+                const data = localStorage.getItem(STORAGE_KEY);
+                return data ? JSON.parse(data) : [];
+            } catch (e) {
+                return [];
+            }
+        }
+
+        function saveStoredData(data) {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+        }
+
+        // レンダリング関数（XSS防止のためtextContent使用）
+        function renderTable() {
+            const items = getStoredData();
+            const tbody = document.getElementById('results-tbody');
+            tbody.innerHTML = '';
+
+            if (items.length === 0) {
+                const tr = document.createElement('tr');
+                const td = document.createElement('td');
+                td.colSpan = 5;
+                td.className = 'p-6 text-center text-slate-500';
+                td.textContent = '登録されたデータはありません。上記のフォームから追加してください。';
+                tr.appendChild(td);
+                tbody.appendChild(tr);
+                document.getElementById('grand-total-sum').textContent = '0円';
+                return;
+            }
+
+            let totalSum = 0;
+
+            items.forEach((item, index) => {
+                totalSum += item.grandTotal;
+
+                const tr = document.createElement('tr');
+                tr.className = 'border-b border-slate-800 hover:bg-slate-800/40';
+
+                const tdName = document.createElement('td');
+                tdName.className = 'p-3 font-medium';
+                tdName.textContent = item.name;
+                tr.appendChild(tdName);
+
+                const tdBase = document.createElement('td');
+                tdBase.className = 'p-3 text-right text-slate-300';
+                tdBase.textContent = item.baseTotal.toLocaleString() + '円';
+                tr.appendChild(tdBase);
+
+                const tdComm = document.createElement('td');
+                tdComm.className = 'p-3 text-right text-amber-400';
+                tdComm.textContent = item.commTotal.toLocaleString() + '円';
+                tr.appendChild(tdComm);
+
+                const tdGrand = document.createElement('td');
+                tdGrand.className = 'p-3 text-right font-bold text-emerald-400';
+                tdGrand.textContent = item.grandTotal.toLocaleString() + '円';
+                tr.appendChild(tdGrand);
+
+                const tdAction = document.createElement('td');
+                tdAction.className = 'p-3 text-center';
+                
+                const delBtn = document.createElement('button');
+                delBtn.type = 'button';
+                delBtn.className = 'text-slate-500 hover:text-red-400 text-xs px-2 py-1 transition';
+                delBtn.innerHTML = '<i class="fa-solid fa-trash"></i>';
+                delBtn.addEventListener('click', () => {
+                    removeItem(index);
+                });
+                tdAction.appendChild(delBtn);
+                tr.appendChild(tdAction);
+
+                tbody.appendChild(tr);
+            });
+
+            document.getElementById('grand-total-sum').textContent = totalSum.toLocaleString() + '円';
+        }
+
+        function addItem(e) {
+            e.preventDefault();
+            const name = document.getElementById('dealer-name').value.trim();
+            const baseWage = document.getElementById('base-wage').value;
+            const workHours = document.getElementById('work-hours').value;
+            const gameCount = document.getElementById('game-count').value;
+            const commissionRate = document.getElementById('commission-rate').value;
+
+            const res = calculateItem(baseWage, workHours, gameCount, commissionRate);
+
+            const items = getStoredData();
+            items.push({
+                name,
+                baseTotal: res.baseTotal,
+                commTotal: res.commTotal,
+                grandTotal: res.grandTotal
+            });
+
+            saveStoredData(items);
+            renderTable();
+
+            document.getElementById('calc-form').reset();
+            document.getElementById('base-wage').value = 1100;
+            document.getElementById('work-hours').value = 8;
+            document.getElementById('game-count').value = 10;
+            document.getElementById('commission-rate').value = 150;
+        }
+
+        function removeItem(index) {
+            const items = getStoredData();
+            items.splice(index, 1);
+            saveStoredData(items);
+            renderTable();
+        }
+
+        document.getElementById('calc-form').addEventListener('submit', addItem);
+
+        document.getElementById('clear-storage-btn').addEventListener('click', () => {
+            if (confirm('保存されているすべての履歴データを削除しますか？')) {
+                localStorage.removeItem(STORAGE_KEY);
+                renderTable();
+            }
+        });
+
+        // BOM付きUTF-8 CSVダウンロード
+        document.getElementById('export-csv-btn').addEventListener('click', () => {
+            const items = getStoredData();
+            if (items.length === 0) {
+                alert('出力するデータがありません。');
+                return;
+            }
+
+            let csv = '\uFEFF"ディーラー名","基本給合計","歩合給合計","総支給額"\r\n';
+            items.forEach(item => {
+                csv += `"${item.name}",${item.baseTotal},${item.commTotal},${item.grandTotal}\r\n`;
+            });
+
+            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `poker_dealer_salary_${new Date().toISOString().slice(0,10)}.csv`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        });
+
+        // 初期描画
+        renderTable();
+    </script>
+</body>
+</html>
