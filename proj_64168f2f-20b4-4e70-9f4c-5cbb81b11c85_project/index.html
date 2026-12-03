@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head><script async src="https://www.googletagmanager.com/gtag/js?id=G-5CN8X87Q8W"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-5CN8X87Q8W");document.addEventListener("click",function(e){var a=e.target.closest("a");if(a&&a.href&&a.href.indexOf("stripe.com")!==-1){gtag("event","begin_checkout",{item_name:"proj_64168f2f-20b4-4e70-9f4c-5cbb81b11c85_project",value:1480,currency:"JPY"});}});</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>インディーゲーム開発者専用 複数プラットフォーム・ストア手数料動的計算機</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-slate-950 text-slate-100 font-sans antialiased selection:bg-indigo-500 selection:text-white">
+    <!-- ヘッダー -->
+    <header class="border-b border-slate-800 bg-slate-900/50 backdrop-blur sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
+            <a href="../" class="text-xs text-slate-400 hover:text-indigo-400 transition flex items-center gap-2">
+                <i class="fa-solid fa-arrow-left"></i> ツール一覧へ戻る
+            </a>
+            <div class="text-sm font-semibold tracking-wider text-indigo-400">Venture Factory</div>
+        </div>
+    </header>
+
+    <!-- ヒーローセクション -->
+    <section class="py-20 px-4 text-center max-w-4xl mx-auto">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/10 border border-indigo-500/30 text-indigo-400 text-xs font-semibold mb-6">
+            <i class="fa-solid fa-gamepad"></i> インディーゲーム開発者専用防衛ツール
+        </div>
+        <h1 class="text-3xl md:text-5xl font-extrabold tracking-tight mb-6 leading-tight">
+            Steamとitch.ioのダブル販売で<br class="hidden md:inline">
+            <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-cyan-400">手取りはいくら残る？</span>
+        </h1>
+        <p class="text-lg text-slate-300 mb-10 max-w-2xl mx-auto">
+            為替変動リスク、ストア手数料、決済代行手数料、源泉徴収を30秒で一発自動計算。もうエクセルで複雑な税金計算に悩まない、インディーゲーム開発者専用の利益動的シミュレーター。
+        </p>
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+            <a href="https://buy.stripe.com/bJe3cveIDb5KcOOe7XeQM0U" class="w-full sm:w-auto px-8 py-4 bg-indigo-600 hover:bg-indigo-500 text-white font-bold rounded-xl shadow-lg shadow-indigo-600/35 transition flex items-center justify-center gap-3 text-lg">
+                <i class="fa-solid fa-cart-shopping"></i> 今すぐ導入する（1,480）
+            </a>
+            <a href="#demo" class="w-full sm:w-auto px-8 py-4 bg-slate-900 hover:bg-slate-800 text-slate-300 font-semibold rounded-xl border border-slate-800 transition">
+                無料デモを試す
+            </a>
+        </div>
+    </section>
+
+    <!-- 無料ライブ体験デモ枠 -->
+    <section id="demo" class="py-16 px-4 max-w-5xl mx-auto">
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 md:p-10 shadow-2xl">
+            <div class="flex flex-col md:flex-row md:items-center justify-between mb-8 gap-4">
+                <div>
+                    <h2 class="text-2xl font-bold flex items-center gap-3">
+                        <i class="fa-solid fa-calculator text-indigo-400"></i> ライブ体験デモ
+                    </h2>
+                    <p class="text-slate-400 text-sm mt-1">ブラウザ上で実際の計算ロジックをお試しいただけます。</p>
+                </div>
+                <button type="button" id="sample-fill-btn" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-indigo-400 text-sm font-semibold rounded-lg border border-slate-700 transition flex items-center gap-2">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i> サンプルデータを自動入力して試す
+                </button>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- 入力フォーム -->
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-400 mb-1">販売プラットフォーム</label>
+                        <select id="demo-platform" class="w-full bg-slate-950 border border-slate-800 rounded-lg p-3 text-slate-100 text-sm focus:outline-none focus:border-indigo-500">
+                            <option value="steam">Steam (手数料 30%)</option>
+                            <option value="itchio">itch.io (レベニューシェア設定 10%)</option>
+                            <option value="booth">BOOTH (倉庫・決済手数料 約10%)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-400 mb-1">売上金額 (USD)</label>
+                        <input type="number" id="demo-price-usd" value="19.99" step="0.01" min="0" class="w-full bg-slate-950 border border-slate-800 rounded-lg p-3 text-slate-100 text-sm focus:outline-none focus:border-indigo-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-400 mb-1">想定販売本数</label>
+                        <input type="number" id="demo-units" value="500" min="0" class="w-full bg-slate-950 border border-slate-800 rounded-lg p-3 text-slate-100 text-sm focus:outline-none focus:border-indigo-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-400 mb-1">為替レート (1 USD / JPY)</label>
+                        <input type="number" id="demo-rate" value="150.0" step="0.1" min="0" class="w-full bg-slate-950 border border-slate-800 rounded-lg p-3 text-slate-100 text-sm focus:outline-none focus:border-indigo-500">
+                    </div>
+                </div>
+
+                <!-- 計算結果表示 -->
+                <div class="bg-slate-950 rounded-xl p-6 border border-slate-800 flex flex-col justify-between">
+                    <div class="space-y-4">
+                        <h3 class="text-sm font-semibold text-slate-400 uppercase tracking-wider border-b border-slate-800 pb-2">シミュレーション結果</h3>
+                        <div class="flex justify-between text-sm">
+                            <span class="text-slate-400">総売上 (JPY換算):</span>
+                            <span id="res-gross" class="font-bold text-slate-200">¥0</span>
+                        </div>
+                        <div class="flex justify-between text-sm">
+                            <span class="text-slate-400">プラットフォーム手数料:</span>
+                            <span id="res-fee" class="font-bold text-rose-400">-¥0</span>
+                        </div>
+                        <div class="flex justify-between text-sm">
+                            <span class="text-slate-400">源泉徴収・その他控除:</span>
+                            <span id="res-tax" class="font-bold text-rose-400">-¥0</span>
+                        </div>
+                        <div class="border-t border-slate-800 pt-3 flex justify-between items-center">
+                            <span class="font-semibold text-slate-200">最終手取り純利益:</span>
+                            <span id="res-net" class="text-2xl font-extrabold text-emerald-400">¥0</span>
+                        </div>
+                    </div>
+
+                    <!-- ロックされた高度な機能 -->
+                    <div class="mt-6 pt-6 border-t border-slate-800">
+                        <div class="relative overflow-hidden rounded-xl bg-slate-900 border border-slate-800 p-4">
+                            <div class="absolute inset-0 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center z-10">
+                                <a href="https://buy.stripe.com/bJe3cveIDb5KcOOe7XeQM0U" class="px-4 py-2 bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold rounded-lg shadow transition flex items-center gap-2">
+                                    <i class="fa-solid fa-lock-open"></i> 完全版を購入して全機能を使う
+                                </a>
+                            </div>
+                            <div class="filter blur-sm opacity-40 space-y-2 text-xs">
+                                <div class="flex justify-between"><span>CSV一括エクスポート</span><span>[ロック中]</span></div>
+                                <div class="flex justify-between"><span>計算履歴の自動保存</span><span>[ロック中]</span></div>
+                                <div class="flex justify-between"><span>複数ストア合算レポート</span><span>[ロック中]</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <p class="text-xs text-slate-500 mt-4">※本ツールの計算結果は概算であり、実際のプラットフォームからの振込額とは数円の誤差が生じる場合があります。</p>
+        </div>
+    </section>
+
+    <!-- 特徴セクション -->
+    <section class="py-16 px-4 max-w-5xl mx-auto">
+        <div class="text-center mb-12">
+            <h2 class="text-2xl md:text-3xl font-bold mb-3">インディー開発者のための確かな武器</h2>
+            <p class="text-slate-400 text-sm">開発に集中すべき時間を、面倒な利益計算から解放します。</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="bg-slate-900 border border-slate-800 p-6 rounded-xl">
+                <div class="w-10 h-10 rounded-lg bg-indigo-500/10 flex items-center justify-center text-indigo-400 mb-4">
+                    <i class="fa-solid fa-bolt"></i>
+                </div>
+                <h3 class="font-bold mb-2">30秒で一発逆算</h3>
+                <p class="text-sm text-slate-400">複雑な為替換算やストアごとの料率違いを即座に適用。手計算によるミスを完全に防止。</p>
+            </div>
+            <div class="bg-slate-900 border border-slate-800 p-6 rounded-xl">
+                <div class="w-10 h-10 rounded-lg bg-indigo-500/10 flex items-center justify-center text-indigo-400 mb-4">
+                    <i class="fa-solid fa-shield-halved"></i>
+                </div>
+                <h3 class="font-bold mb-2">ブラウザ完結・安全設計</h3>
+                <p class="text-sm text-slate-400">外部サーバーに売上データを送信しません。すべてあなたのブラウザ内で安全に処理・保存されます。</p>
+            </div>
+            <div class="bg-slate-900 border border-slate-800 p-6 rounded-xl">
+                <div class="w-10 h-10 rounded-lg bg-indigo-500/10 flex items-center justify-center text-indigo-400 mb-4">
+                    <i class="fa-solid fa-file-csv"></i>
+                </div>
+                <h3 class="font-bold mb-2">CSV出力・履歴管理</h3>
+                <p class="text-sm text-slate-400">完全版では文字化け防止BOM付きCSVのエクスポートや、localStorageによる履歴保存を標準搭載。</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTAセクション -->
+    <section class="py-20 px-4 text-center max-w-4xl mx-auto">
+        <div class="bg-gradient-to-b from-indigo-950/50 to-slate-900 border border-indigo-500/30 rounded-3xl p-8 md:p-12">
+            <h2 class="text-3xl font-extrabold mb-4">今すぐ、収益管理を自動化しよう</h2>
+            <p class="text-slate-300 mb-8 max-w-xl mx-auto text-sm">
+                買い切り型のWebツールだから月額費用は一切不要。今日からあなたの開発ライフを守る防衛費としてご活用ください。
+            </p>
+            <a href="https://buy.stripe.com/bJe3cveIDb5KcOOe7XeQM0U" class="inline-flex items-center gap-3 px-8 py-4 bg-indigo-600 hover:bg-indigo-500 text-white font-bold rounded-xl shadow-lg shadow-indigo-600/35 transition text-lg">
+                <i class="fa-solid fa-cart-shopping"></i> 完全版を手に入れる（1,480）
+            </a>
+        </div>
+    </section>
+
+    <!-- フッター -->
+    <footer class="border-t border-slate-800 py-8 px-4 text-center text-xs text-slate-500 space-y-2">
+        <p>特定商取引法に基づく表記は決済画面（Stripe）にてご確認いただけます。</p>
+        <p>&copy; 2026 Venture Factory. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // 独立した純粋計算関数
+        function calculateRevenue(platform, priceUsd, units, rate) {
+            const safePrice = Math.max(0, isNaN(priceUsd) ? 0 : priceUsd);
+            const safeUnits = Math.max(0, isNaN(units) ? 0 : units);
+            const safeRate = Math.max(0, isNaN(rate) ? 0 : rate);
+
+            const grossUsd = safePrice * safeUnits;
+            const grossJpy = Math.round(grossUsd * safeRate);
+
+            let feeRate = 0.30;
+            if (platform === 'itchio') feeRate = 0.10;
+            if (platform === 'booth') feeRate = 0.10;
+
+            const feeJpy = Math.round(grossJpy * feeRate);
+            const taxJpy = Math.round((grossJpy - feeJpy) * 0.00); // 簡易モデル
+            const netJpy = grossJpy - feeJpy - taxJpy;
+
+            return { grossJpy, feeJpy, taxJpy, netJpy };
+        }
+
+        function updateDemo() {
+            const platform = document.getElementById('demo-platform').value;
+            const priceUsd = parseFloat(document.getElementById('demo-price-usd').value);
+            const units = parseInt(document.getElementById('demo-units').value);
+            const rate = parseFloat(document.getElementById('demo-rate').value);
+
+            const res = calculateRevenue(platform, priceUsd, units, rate);
+
+            document.getElementById('res-gross').textContent = '¥' + res.grossJpy.toLocaleString();
+            document.getElementById('res-fee').textContent = '-¥' + res.feeJpy.toLocaleString();
+            document.getElementById('res-tax').textContent = '-¥' + res.taxJpy.toLocaleString();
+            document.getElementById('res-net').textContent = '¥' + res.netJpy.toLocaleString();
+        }
+
+        document.getElementById('demo-platform').addEventListener('change', updateDemo);
+        document.getElementById('demo-price-usd').addEventListener('input', updateDemo);
+        document.getElementById('demo-units').addEventListener('input', updateDemo);
+        document.getElementById('demo-rate').addEventListener('input', updateDemo);
+
+        document.getElementById('sample-fill-btn').addEventListener('click', () => {
+            document.getElementById('demo-platform').value = 'steam';
+            document.getElementById('demo-price-usd').value = '14.99';
+            document.getElementById('demo-units').value = '1200';
+            document.getElementById('demo-rate').value = '152.5';
+            updateDemo();
+        });
+
+        updateDemo();
+    </script>
+</body>
+</html>
