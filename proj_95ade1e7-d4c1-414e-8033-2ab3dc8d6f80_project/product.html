@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head><script async src="https://www.googletagmanager.com/gtag/js?id=G-5CN8X87Q8W"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-5CN8X87Q8W");document.addEventListener("click",function(e){var a=e.target.closest("a");if(a&&a.href&&a.href.indexOf("stripe.com")!==-1){gtag("event","begin_checkout",{item_name:"proj_95ade1e7-d4c1-414e-8033-2ab3dc8d6f80_project",value:1480,currency:"JPY"});}});</script><script>(function(){var p=new URLSearchParams(window.location.search),k=p.get("key"),s="vf_unlocked_proj_95ade1e7-d4c1-414e-8033-2ab3dc8d6f80_project";if(k==="7wlkjyp9dswxsr2pyt8v8"){var f=localStorage.getItem(s)!=="true";localStorage.setItem(s,"true");if(f&&typeof gtag==="function"){gtag("event","first_product_access",{item_name:"proj_95ade1e7-d4c1-414e-8033-2ab3dc8d6f80_project"});}}else if(localStorage.getItem(s)!=="true"){document.documentElement.innerHTML="<body style=\"background:#0f172a;color:#f8fafc;font-family:sans-serif;display:flex;align-items:center;justify-content:center;height:100vh;margin:0\"><div style=\"text-align:center;padding:2rem;border:1px solid #334155;border-radius:1rem;max-width:420px\"><h2>購入者専用ページ</h2><p style=\"color:#94a3b8;font-size:.9rem\">購入完了後の正規リダイレクトからのみアクセス可能です。</p><a href=\"https://deguchry112445-cell.github.io/ai-venture-factory/proj_95ade1e7-d4c1-414e-8033-2ab3dc8d6f80_project/\" style=\"display:inline-block;margin-top:1rem;padding:.6rem 1.2rem;background:#3b82f6;color:#fff;text-decoration:none;border-radius:.5rem\">販売ページへ戻る</a></div></body>";window.stop();}})();</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>【完全版】複数スタジオ・時間帯別電気代動的計算機</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased">
+    <!-- 注意バー -->
+    <div class="bg-amber-500 text-slate-950 px-4 py-3 text-xs md:text-sm font-bold text-center">
+        <div class="max-w-6xl mx-auto flex flex-col sm:flex-row justify-center items-center gap-2">
+            <span>【重要】次回以降もこの完全版を利用するため、必ずこのページをブックマークするか専用URLをコピーして保管してください</span>
+            <button id="copy-url-btn" class="bg-slate-950 text-white px-3 py-1 rounded text-xs hover:bg-slate-800 transition">
+                現在の専用URLをコピー
+            </button>
+        </div>
+    </div>
+
+    <!-- ヘッダー -->
+    <header class="bg-slate-900 text-white py-6 px-6">
+        <div class="max-w-6xl mx-auto flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <div class="bg-indigo-600 p-2 rounded-lg text-white">
+                    <i class="fa-solid fa-calculator"></i>
+                </div>
+                <div>
+                    <h1 class="text-lg font-bold">電気代動的計算機 <span class="text-xs bg-indigo-500/30 text-indigo-300 px-2 py-0.5 rounded ml-2">完全版</span></h1>
+                    <p class="text-xs text-slate-400">Personal Trainer Studio Cost Allocator</p>
+                </div>
+            </div>
+            <span class="text-xs text-slate-400">Venture Factory 2026</span>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-6 py-10">
+        <!-- 前提条件・制限事項 -->
+        <div class="bg-blue-50 border border-blue-200 p-4 rounded-xl mb-8 text-xs text-blue-900">
+            <div class="font-bold mb-1"><i class="fa-solid fa-circle-info mr-1"></i> 計算の前提条件・制限事項</div>
+            <p>※本ツールは総利用時間に対する比率を用いた按分計算を行います。端数処理には最大剰余法を用い、配分後の合計金額が元の総額と100%一致することを保証しています。外部API通信は行わず、すべてのデータはブラウザ内に安全に保存されます。</p>
+        </div>
+
+        <div class="grid lg:grid-cols-3 gap-8">
+            <!-- 入力フォームエリア -->
+            <div class="lg:col-span-1 bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+                <h2 class="font-bold text-base mb-4 text-slate-900 flex items-center gap-2">
+                    <i class="fa-solid fa-sliders text-indigo-600"></i> 計算パラメータ入力
+                </h2>
+                
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">スタジオ名・識別ID</label>
+                        <input type="text" id="input-studio" value="新宿スタジオA" class="w-full border border-slate-300 rounded-lg p-2 text-sm outline-none focus:ring-2 focus:ring-indigo-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">総電気代・経費総額 (円)</label>
+                        <input type="number" id="input-total-cost" value="8500" class="w-full border border-slate-300 rounded-lg p-2 text-sm outline-none focus:ring-2 focus:ring-indigo-500">
+                    </div>
+
+                    <div class="border-t border-slate-200 pt-4">
+                        <label class="block text-xs font-bold text-slate-700 mb-1">クライアント名</label>
+                        <input type="text" id="input-client-name" value="佐藤様" class="w-full border border-slate-300 rounded-lg p-2 text-sm outline-none focus:ring-2 focus:ring-indigo-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">利用時間 (分)</label>
+                        <input type="number" id="input-client-min" value="90" class="w-full border border-slate-300 rounded-lg p-2 text-sm outline-none focus:ring-2 focus:ring-indigo-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">セッション単価 (分あたり円)</label>
+                        <input type="number" id="input-client-rate" value="15" class="w-full border border-slate-300 rounded-lg p-2 text-sm outline-none focus:ring-2 focus:ring-indigo-500">
+                    </div>
+
+                    <button id="add-client-btn" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2.5 rounded-xl transition text-sm">
+                        <i class="fa-solid fa-plus mr-1"></i> リストに追加
+                    </button>
+                </div>
+            </div>
+
+            <!-- 一覧・計算結果エリア -->
+            <div class="lg:col-span-2 space-y-6">
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+                    <div class="flex justify-between items-center mb-4">
+                        <h2 class="font-bold text-base text-slate-900">
+                            <i class="fa-solid fa-list-check text-indigo-600 mr-2"></i>登録クライアント一覧 & 按分結果
+                        </h2>
+                        <div class="flex gap-2">
+                            <button id="clear-all-btn" class="text-xs text-red-600 hover:underline">
+                                すべてクリア
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse text-sm">
+                            <thead>
+                                <tr class="border-b border-slate-200 text-xs text-slate-500">
+                                    <th class="py-2 px-3">スタジオ</th>
+                                    <th class="py-2 px-3">クライアント</th>
+                                    <th class="py-2 px-3">時間(分)</th>
+                                    <th class="py-2 px-3">基本セッション料</th>
+                                    <th class="py-2 px-3">按分電気代</th>
+                                    <th class="py-2 px-3">請求合計</th>
+                                    <th class="py-2 px-3 text-right">操作</th>
+                                </tr>
+                            </thead>
+                            <tbody id="client-table-body">
+                                <!-- 動的生成 -->
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="mt-6 flex flex-col sm:flex-row justify-between items-center bg-slate-50 p-4 rounded-xl border border-slate-200 gap-4">
+                        <div class="text-xs text-slate-600">
+                            総電気代: <span id="summary-total-cost" class="font-bold text-slate-900">0円</span> /
+                            総時間: <span id="summary-total-min" class="font-bold text-slate-900">0分</span>
+                        </div>
+                        <button id="download-csv-btn" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs px-4 py-2.5 rounded-lg transition flex items-center gap-2">
+                            <i class="fa-solid fa-download"></i> CSVダウンロード (BOM付UTF-8)
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- フッター -->
+    <footer class="bg-slate-900 text-slate-400 py-8 px-6 text-center text-xs mt-20">
+        <div class="max-w-6xl mx-auto">
+            <p>&copy; 2026 Venture Factory. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // 純粋な計算・按分ロジック（最大剰余法による端数調整）
+        function calculateAllocation(totalCost, items) {
+            const totalMin = items.reduce((sum, item) => sum + item.minutes, 0);
+            if (totalMin <= 0 || items.length === 0) {
+                return items.map(item => ({
+                    ...item,
+                    allocatedCost: 0,
+                    sessionFee: item.minutes * item.rate,
+                    totalAmount: item.minutes * item.rate
+                }));
+            }
+
+            let allocatedSum = 0;
+            const mapped = items.map(item => {
+                const exactShare = totalCost * (item.minutes / totalMin);
+                const floored = Math.floor(exactShare);
+                allocatedSum += floored;
+                return {
+                    ...item,
+                    exactShare,
+                    allocatedCost: floored,
+                    remainder: exactShare - floored
+                };
+            });
+
+            let diff = totalCost - allocatedSum;
+            // 剰余の大きい順に1円ずつ配分
+            mapped.sort((a, b) => b.remainder - a.remainder);
+            for (let i = 0; i < diff; i++) {
+                mapped[i % mapped.length].allocatedCost += 1;
+            }
+
+            // 元の順序に戻す、かつ各種金額を算出
+            return mapped.map(item => {
+                const sessionFee = item.minutes * item.rate;
+                const totalAmount = sessionFee + item.allocatedCost;
+                return {
+                    ...item,
+                    sessionFee,
+                    totalAmount
+                };
+            });
+        }
+
+        // 状態管理
+        let state = JSON.parse(localStorage.getItem('trainer_calc_data')) || [
+            { id: 1, studio: '新宿スタジオA', name: '佐藤様', minutes: 90, rate: 15 },
+            { id: 2, studio: '新宿スタジオA', name: '鈴木様', minutes: 60, rate: 15 },
+            { id: 3, studio: '新宿スタジオA', name: '高橋様', minutes: 120, rate: 15 }
+        ];
+
+        function saveState() {
+            localStorage.setItem('trainer_calc_data', JSON.stringify(state));
+        }
+
+        function render() {
+            const totalCost = parseFloat(document.getElementById('input-total-cost').value) || 0;
+            const processed = calculateAllocation(totalCost, state);
+
+            const tbody = document.getElementById('client-table-body');
+            tbody.textContent = '';
+
+            let totalMinSum = 0;
+
+            processed.forEach(item => {
+                totalMinSum += item.minutes;
+
+                const tr = document.createElement('tr');
+                tr.className = 'border-b border-slate-100 text-xs hover:bg-slate-50';
+
+                const tdStudio = document.createElement('td');
+                tdStudio.className = 'py-3 px-3';
+                tdStudio.textContent = item.studio;
+
+                const tdName = document.createElement('td');
+                tdName.className = 'py-3 px-3 font-bold';
+                tdName.textContent = item.name;
+
+                const tdMin = document.createElement('td');
+                tdMin.className = 'py-3 px-3';
+                tdMin.textContent = item.minutes + '分';
+
+                const tdFee = document.createElement('td');
+                tdFee.className = 'py-3 px-3';
+                tdFee.textContent = item.sessionFee.toLocaleString() + '円';
+
+                const tdAlloc = document.createElement('td');
+                tdAlloc.className = 'py-3 px-3 text-indigo-600 font-bold';
+                tdAlloc.textContent = '+' + item.allocatedCost.toLocaleString() + '円';
+
+                const tdTotal = document.createElement('td');
+                tdTotal.className = 'py-3 px-3 font-extrabold text-slate-900';
+                tdTotal.textContent = item.totalAmount.toLocaleString() + '円';
+
+                const tdAction = document.createElement('td');
+                tdAction.className = 'py-3 px-3 text-right';
+                const delBtn = document.createElement('button');
+                delBtn.className = 'text-red-500 hover:text-red-700';
+                delBtn.innerHTML = '<i class="fa-solid fa-trash"></i>';
+                delBtn.addEventListener('click', () => {
+                    state = state.filter(s => s.id !== item.id);
+                    saveState();
+                    render();
+                });
+                tdAction.appendChild(delBtn);
+
+                tr.appendChild(tdStudio);
+                tr.appendChild(tdName);
+                tr.appendChild(tdMin);
+                tr.appendChild(tdFee);
+                tr.appendChild(tdAlloc);
+                tr.appendChild(tdTotal);
+                tr.appendChild(tdAction);
+
+                tbody.appendChild(tr);
+            });
+
+            document.getElementById('summary-total-cost').textContent = totalCost.toLocaleString() + '円';
+            document.getElementById('summary-total-min').textContent = totalMinSum + '分';
+        }
+
+        // イベントリスナー
+        document.getElementById('copy-url-btn').addEventListener('click', () => {
+            navigator.clipboard.writeText(window.location.href).then(() => {
+                alert('専用URLをコピーしました！ブックマーク等に保存してください。');
+            });
+        });
+
+        document.getElementById('add-client-btn').addEventListener('click', () => {
+            const studio = document.getElementById('input-studio').value.trim();
+            const name = document.getElementById('input-client-name').value.trim();
+            const minutes = parseFloat(document.getElementById('input-client-min').value);
+            const rate = parseFloat(document.getElementById('input-client-rate').value);
+
+            if (!name || isNaN(minutes) || minutes <= 0 || isNaN(rate) || rate < 0) {
+                alert('正しい値を入力してください');
+                return;
+            }
+
+            state.push({
+                id: Date.now(),
+                studio: studio || '共通スタジオ',
+                name,
+                minutes,
+                rate
+            });
+
+            saveState();
+            render();
+        });
+
+        document.getElementById('clear-all-btn').addEventListener('click', () => {
+            if (confirm('すべてのデータをクリアしますか？')) {
+                state = [];
+                saveState();
+                render();
+            }
+        });
+
+        document.getElementById('input-total-cost').addEventListener('input', render);
+
+        // CSVダウンロード
+        document.getElementById('download-csv-btn').addEventListener('click', () => {
+            const totalCost = parseFloat(document.getElementById('input-total-cost').value) || 0;
+            const processed = calculateAllocation(totalCost, state);
+
+            let csv = '\uFEFFスタジオ,クライアント名,利用時間(分),セッション単価,基本セッション料,按分電気代,請求合計\n';
+            processed.forEach(item => {
+                csv += `"${item.studio}","${item.name}",${item.minutes},${item.rate},${item.sessionFee},${item.allocatedCost},${item.totalAmount}\n`;
+            });
+
+            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `electric_cost_allocation_${new Date().toISOString().slice(0,10)}.csv`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+        });
+
+        // 初期描画
+        render();
+    </script>
+</body>
+</html>
