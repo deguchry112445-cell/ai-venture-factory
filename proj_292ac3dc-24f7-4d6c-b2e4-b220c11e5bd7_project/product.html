@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head><script async src="https://www.googletagmanager.com/gtag/js?id=G-5CN8X87Q8W"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-5CN8X87Q8W");document.addEventListener("click",function(e){var a=e.target.closest("a");if(a&&a.href&&a.href.indexOf("stripe.com")!==-1){gtag("event","begin_checkout",{item_name:"proj_292ac3dc-24f7-4d6c-b2e4-b220c11e5bd7_project",value:1480,currency:"JPY"});}});</script><script>(function(){var p=new URLSearchParams(window.location.search),k=p.get("key"),s="vf_unlocked_proj_292ac3dc-24f7-4d6c-b2e4-b220c11e5bd7_project";if(k==="awlcp6zfsu84butw10h8xj"){var f=localStorage.getItem(s)!=="true";localStorage.setItem(s,"true");if(f&&typeof gtag==="function"){gtag("event","first_product_access",{item_name:"proj_292ac3dc-24f7-4d6c-b2e4-b220c11e5bd7_project"});}}else if(localStorage.getItem(s)!=="true"){document.documentElement.innerHTML="<body style=\"background:#0f172a;color:#f8fafc;font-family:sans-serif;display:flex;align-items:center;justify-content:center;height:100vh;margin:0\"><div style=\"text-align:center;padding:2rem;border:1px solid #334155;border-radius:1rem;max-width:420px\"><h2>購入者専用ページ</h2><p style=\"color:#94a3b8;font-size:.9rem\">購入完了後の正規リダイレクトからのみアクセス可能です。</p><a href=\"https://deguchry112445-cell.github.io/ai-venture-factory/proj_292ac3dc-24f7-4d6c-b2e4-b220c11e5bd7_project/\" style=\"display:inline-block;margin-top:1rem;padding:.6rem 1.2rem;background:#3b82f6;color:#fff;text-decoration:none;border-radius:.5rem\">販売ページへ戻る</a></div></body>";window.stop();}})();</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>【完全版】個人キッチンカー専用 複数出店料・売上連動歩合計算機</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased">
+    <!-- 注意バー -->
+    <div class="bg-amber-500 text-slate-900 px-4 py-3 text-xs md:text-sm font-medium text-center flex flex-col sm:flex-row justify-center items-center gap-2">
+        <span>【重要】次回以降もこの完全版を利用するため、必ずこのページをブックマークするか専用URLをコピーして保管してください。</span>
+        <button id="copy-url-btn" class="bg-slate-900 text-white px-3 py-1 rounded text-xs hover:bg-slate-800 transition">
+            現在の専用URLをコピー
+        </button>
+    </div>
+
+    <!-- ヘッダー -->
+    <header class="bg-white border-b border-slate-200 py-4 px-6 flex justify-between items-center">
+        <div class="font-bold text-slate-900 flex items-center gap-2">
+            <i class="fa-solid fa-truck-fast text-orange-500"></i> Venture Factory <span class="text-xs bg-orange-100 text-orange-700 px-2 py-0.5 rounded">完全版</span>
+        </div>
+        <button id="export-csv-btn" class="bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold px-4 py-2 rounded-lg transition flex items-center gap-2">
+            <i class="fa-solid fa-download"></i> CSV出力（BOM付UTF-8）
+        </button>
+    </header>
+
+    <!-- メインコンテンツ -->
+    <main class="max-w-5xl mx-auto p-6 space-y-8">
+        <!-- 入力フォームカード -->
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
+            <h2 class="text-lg font-bold text-slate-900 mb-4"><i class="fa-solid fa-plus-circle text-orange-500 mr-2"></i>出店データの追加・計算</h2>
+            <form id="calc-form" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-5 gap-4">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-600 mb-1">出店先名称</label>
+                    <input type="text" id="input-name" placeholder="例: 〇〇公園イベント" required class="w-full border border-slate-300 rounded-lg p-2 text-sm focus:ring-2 focus:ring-orange-500 focus:outline-none">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-600 mb-1">総売上 (円)</label>
+                    <input type="number" id="input-sales" placeholder="0" min="0" required class="w-full border border-slate-300 rounded-lg p-2 text-sm focus:ring-2 focus:ring-orange-500 focus:outline-none">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-600 mb-1">固定費 (円)</label>
+                    <input type="number" id="input-fixed" placeholder="0" min="0" required class="w-full border border-slate-300 rounded-lg p-2 text-sm focus:ring-2 focus:ring-orange-500 focus:outline-none">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-600 mb-1">歩合率 (%)</label>
+                    <input type="number" id="input-rate" placeholder="0" min="0" max="100" step="0.1" required class="w-full border border-slate-300 rounded-lg p-2 text-sm focus:ring-2 focus:ring-orange-500 focus:outline-none">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-600 mb-1">最低保証額 (円)</label>
+                    <input type="number" id="input-min" placeholder="0" min="0" required class="w-full border border-slate-300 rounded-lg p-2 text-sm focus:ring-2 focus:ring-orange-500 focus:outline-none">
+                </div>
+                <div class="sm:col-span-2 md:col-span-5 flex justify-end">
+                    <button type="submit" class="bg-orange-500 hover:bg-orange-600 text-white font-bold text-sm px-6 py-2.5 rounded-lg transition shadow">
+                        計算してリストに追加
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <!-- 合計サマリー -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
+                <div class="text-xs text-slate-500 mb-1">総売上合計</div>
+                <div id="summary-sales" class="text-2xl font-bold text-slate-800">0 円</div>
+            </div>
+            <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
+                <div class="text-xs text-slate-500 mb-1">支払出店料合計</div>
+                <div id="summary-fee" class="text-2xl font-bold text-slate-800">0 円</div>
+            </div>
+            <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
+                <div class="text-xs text-slate-500 mb-1">手取り額合計</div>
+                <div id="summary-net" class="text-2xl font-bold text-orange-600">0 円</div>
+            </div>
+        </div>
+
+        <!-- 一覧テーブル -->
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+            <div class="p-4 border-b border-slate-200 flex justify-between items-center">
+                <h3 class="font-bold text-slate-900">出店履歴一覧</h3>
+                <button id="clear-all-btn" class="text-xs text-red-500 hover:text-red-700 transition">
+                    <i class="fa-solid fa-trash mr-1"></i> すべてクリア
+                </button>
+            </div>
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse text-sm">
+                    <thead>
+                        <tr class="bg-slate-100 text-slate-600 text-xs">
+                            <th class="p-3">出店先名称</th>
+                            <th class="p-3 text-right">売上</th>
+                            <th class="p-3 text-right">固定費</th>
+                            <th class="p-3 text-right">歩合 (%)</th>
+                            <th class="p-3 text-right">最低保証</th>
+                            <th class="p-3 text-right">出店料</th>
+                            <th class="p-3 text-right">手取り</th>
+                            <th class="p-3 text-center">操作</th>
+                        </tr>
+                    </thead>
+                    <tbody id="records-tbody">
+                        <!-- 動的に追加 -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <!-- フッター -->
+    <footer class="bg-white border-t border-slate-200 py-8 px-6 text-center text-xs text-slate-500 mt-12">
+        <p class="mb-2">※本ツールは複数契約の出店料を自動算出するものであり、正確な金額は各主催者の請求書と突合してください。</p>
+        <p>&copy; 2026 Venture Factory. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // 独立した純粋な計算関数
+        function calculateFee(sales, fixedFee, commissionRate, minGuarantee) {
+            const s = Math.max(0, Number(sales) || 0);
+            const f = Math.max(0, Number(fixedFee) || 0);
+            const r = Math.max(0, Number(commissionRate) || 0);
+            const m = Math.max(0, Number(minGuarantee) || 0);
+
+            const commission = Math.round(s * (r / 100));
+            let totalFee = f + commission;
+            if (totalFee < m) {
+                totalFee = m;
+            }
+            if (totalFee > s) {
+                totalFee = s;
+            }
+            const net = s - totalFee;
+            return { fee: totalFee, net: net };
+        }
+
+        // アプリケーション状態管理
+        let records = [];
+
+        function saveToLocalStorage() {
+            localStorage.setItem('vf_kitchen_records', JSON.stringify(records));
+        }
+
+        function loadFromLocalStorage() {
+            const data = localStorage.getItem('vf_kitchen_records');
+            if (data) {
+                try {
+                    records = JSON.parse(data);
+                } catch (e) {
+                    records = [];
+                }
+            }
+        }
+
+        function renderTable() {
+            const tbody = document.getElementById('records-tbody');
+            tbody.innerHTML = '';
+
+            let totalSales = 0;
+            let totalFee = 0;
+            let totalNet = 0;
+
+            if (records.length === 0) {
+                const tr = document.createElement('tr');
+                const td = document.createElement('td');
+                td.colSpan = 8;
+                td.className = 'p-6 text-center text-slate-400 text-xs';
+                td.textContent = 'データがありません。上のフォームから追加してください。';
+                tr.appendChild(td);
+                tbody.appendChild(tr);
+            } else {
+                records.forEach((record, index) => {
+                    const res = calculateFee(record.sales, record.fixed, record.rate, record.min);
+                    totalSales += record.sales;
+                    totalFee += res.fee;
+                    totalNet += res.net;
+
+                    const tr = document.createElement('tr');
+                    tr.className = 'border-b border-slate-100 hover:bg-slate-50 transition';
+
+                    const tdName = document.createElement('td');
+                    tdName.className = 'p-3 font-medium text-slate-800';
+                    tdName.textContent = record.name;
+                    tr.appendChild(tdName);
+
+                    const tdSales = document.createElement('td');
+                    tdSales.className = 'p-3 text-right text-slate-600';
+                    tdSales.textContent = record.sales.toLocaleString() + '円';
+                    tr.appendChild(tdSales);
+
+                    const tdFixed = document.createElement('td');
+                    tdFixed.className = 'p-3 text-right text-slate-600';
+                    tdFixed.textContent = record.fixed.toLocaleString() + '円';
+                    tr.appendChild(tdFixed);
+
+                    const tdRate = document.createElement('td');
+                    tdRate.className = 'p-3 text-right text-slate-600';
+                    tdRate.textContent = record.rate + '%';
+                    tr.appendChild(tdRate);
+
+                    const tdMin = document.createElement('td');
+                    tdMin.className = 'p-3 text-right text-slate-600';
+                    tdMin.textContent = record.min.toLocaleString() + '円';
+                    tr.appendChild(tdMin);
+
+                    const tdFee = document.createElement('td');
+                    tdFee.className = 'p-3 text-right font-semibold text-slate-800';
+                    tdFee.textContent = res.fee.toLocaleString() + '円';
+                    tr.appendChild(tdFee);
+
+                    const tdNet = document.createElement('td');
+                    tdNet.className = 'p-3 text-right font-semibold text-orange-600';
+                    tdNet.textContent = res.net.toLocaleString() + '円';
+                    tr.appendChild(tdNet);
+
+                    const tdAction = document.createElement('td');
+                    tdAction.className = 'p-3 text-center';
+                    const deleteBtn = document.createElement('button');
+                    deleteBtn.className = 'text-slate-400 hover:text-red-500 transition';
+                    deleteBtn.innerHTML = '<i class="fa-solid fa-trash"></i>';
+                    deleteBtn.addEventListener('click', () => {
+                        records.splice(index, 1);
+                        saveToLocalStorage();
+                        renderTable();
+                    });
+                    tdAction.appendChild(deleteBtn);
+                    tr.appendChild(tdAction);
+
+                    tbody.appendChild(tr);
+                });
+            }
+
+            document.getElementById('summary-sales').textContent = totalSales.toLocaleString() + ' 円';
+            document.getElementById('summary-fee').textContent = totalFee.toLocaleString() + ' 円';
+            document.getElementById('summary-net').textContent = totalNet.toLocaleString() + ' 円';
+        }
+
+        // フォーム送信ハンドラー
+        document.getElementById('calc-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('input-name').value.trim();
+            const sales = parseFloat(document.getElementById('input-sales').value) || 0;
+            const fixed = parseFloat(document.getElementById('input-fixed').value) || 0;
+            const rate = parseFloat(document.getElementById('input-rate').value) || 0;
+            const min = parseFloat(document.getElementById('input-min').value) || 0;
+
+            if (!name) return;
+
+            records.push({ name, sales, fixed, rate, min });
+            saveToLocalStorage();
+            renderTable();
+
+            document.getElementById('calc-form').reset();
+            document.getElementById('input-name').focus();
+        });
+
+        // すべてクリア
+        document.getElementById('clear-all-btn').addEventListener('click', () => {
+            if (confirm('すべての履歴データをクリアしますか？')) {
+                records = [];
+                saveToLocalStorage();
+                renderTable();
+            }
+        });
+
+        // CSV出力（BOM付UTF-8）
+        document.getElementById('export-csv-btn').addEventListener('click', () => {
+            if (records.length === 0) {
+                alert('出力するデータがありません。');
+                return;
+            }
+            let csv = '\uFEFF出店先名称,売上,固定費,歩合率(%),最低保証額,算出出店料,手取り額\r\n';
+            records.forEach(r => {
+                const res = calculateFee(r.sales, r.fixed, r.rate, r.min);
+                csv += `"${r.name}",${r.sales},${r.fixed},${r.rate},${r.min},${res.fee},${res.net}\r\n`;
+            });
+
+            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `kitchen_car_calculation_${new Date().toISOString().slice(0,10)}.csv`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        });
+
+        // URLコピー
+        document.getElementById('copy-url-btn').addEventListener('click', () => {
+            navigator.clipboard.writeText(window.location.href).then(() => {
+                alert('専用URLをクリップボードにコピーしました！');
+            }).catch(() => {
+                alert('コピーに失敗しました。アドレスバーから手動でコピーしてください。');
+            });
+        });
+
+        // 初期化実行
+        loadFromLocalStorage();
+        renderTable();
+    </script>
+</body>
+</html>
