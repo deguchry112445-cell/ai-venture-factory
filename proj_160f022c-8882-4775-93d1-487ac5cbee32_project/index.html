@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head><script async src="https://www.googletagmanager.com/gtag/js?id=G-5CN8X87Q8W"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-5CN8X87Q8W");document.addEventListener("click",function(e){var a=e.target.closest("a");if(a&&a.href&&a.href.indexOf("stripe.com")!==-1){gtag("event","begin_checkout",{item_name:"proj_160f022c-8882-4775-93d1-487ac5cbee32_project",value:1480,currency:"JPY"});}});</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>個人ライブハウス専用 複数ドリンク代・歩合動的計算機 | Venture Factory</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-slate-950 text-slate-100 font-sans antialiased selection:bg-indigo-500 selection:text-white">
+    
+    <!-- ヘッダー -->
+    <header class="bg-slate-900 border-b border-slate-800 py-4 px-6">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <a href="../" class="text-xs text-slate-400 hover:text-white transition-colors flex items-center gap-1">
+                <i class="fa-solid fa-arrow-left"></i> ツール一覧へ戻る
+            </a>
+            <span class="text-xs font-semibold tracking-wider text-indigo-400 uppercase">Venture Factory</span>
+        </div>
+    </header>
+
+    <!-- ヒーローセクション -->
+    <section class="py-16 md:py-24 px-6 text-center max-w-4xl mx-auto">
+        <div class="inline-block bg-indigo-950 text-indigo-300 px-4 py-1.5 rounded-full text-xs font-medium mb-6 border border-indigo-800">
+            <i class="fa-solid fa-bolt mr-1"></i> 深夜の精算トラブルをゼロに
+        </div>
+        <h1 class="text-3xl md:text-5xl font-extrabold tracking-tight mb-6 leading-tight">
+            深夜のライブ終わり、泥酔客や出演者と<br class="hidden md:inline"><span class="text-indigo-400">電卓を叩いていませんか？</span>
+        </h1>
+        <p class="text-slate-300 text-base md:text-lg mb-10 max-w-2xl mx-auto leading-relaxed">
+            売上・ドリンク代・ノルマ未達の相殺を3秒で自動計算。そのままLINEやメールで送れる精算書を生成するライブハウス専用のブラウザ計算機。
+        </p>
+        <div class="flex flex-col sm:flex-row justify-center gap-4">
+            <a href="#https://buy.stripe.com/9B67sL7gbddS7uu7JzeQM0Y" class="bg-indigo-600 hover:bg-indigo-500 text-white font-bold px-8 py-4 rounded-xl shadow-lg shadow-indigo-600/30 transition-all text-lg">
+                今すぐ導入する（1,480円）
+            </a>
+            <a href="#demo" class="bg-slate-900 hover:bg-slate-800 text-slate-200 font-medium px-8 py-4 rounded-xl border border-slate-700 transition-all text-lg">
+                無料デモを試す
+            </a>
+        </div>
+    </section>
+
+    <!-- 無料ライブ体験デモ枠 -->
+    <section id="demo" class="py-16 px-6 max-w-5xl mx-auto">
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 md:p-10 shadow-2xl">
+            <div class="text-center mb-8">
+                <span class="text-xs bg-emerald-950 text-emerald-400 px-3 py-1 rounded-md border border-emerald-800 font-semibold">無料ライブ体験デモ枠</span>
+                <h2 class="text-2xl font-bold mt-3">ブラウザ計算シミュレーター</h2>
+                <p class="text-slate-400 text-sm mt-1">実際の計算ロジックを今すぐブラウザ上でご体験いただけます。</p>
+            </div>
+
+            <!-- サンプル自動入力ボタン -->
+            <div class="mb-6 text-center">
+                <button type="button" id="sample-fill-btn" class="bg-slate-800 hover:bg-slate-700 text-indigo-300 border border-indigo-900/50 text-xs font-semibold px-4 py-2 rounded-lg transition-all">
+                    <i class="fa-solid fa-wand-magic-sparkles mr-1"></i> サンプルデータを自動入力して試す
+                </button>
+            </div>
+
+            <!-- 入力フォームエリア -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-400 mb-1">出演者名 / バンド名</label>
+                        <input type="text" id="demo-artist" value="THE BEAT" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-4 py-2.5 text-sm text-white focus:outline-none focus:border-indigo-500">
+                    </div>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-400 mb-1">動員数 (人)</label>
+                            <input type="number" id="demo-count" value="15" min="0" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-4 py-2.5 text-sm text-white focus:outline-none focus:border-indigo-500">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-400 mb-1">チケット単価 (円)</label>
+                            <input type="number" id="demo-price" value="3000" min="0" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-4 py-2.5 text-sm text-white focus:outline-none focus:border-indigo-500">
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-400 mb-1">ノルマ枚数</label>
+                            <input type="number" id="demo-quota" value="20" min="0" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-4 py-2.5 text-sm text-white focus:outline-none focus:border-indigo-500">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-400 mb-1">ドリンク代 (1杯500円)</label>
+                            <input type="number" id="demo-drinks" value="12" min="0" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-4 py-2.5 text-sm text-white focus:outline-none focus:border-indigo-500">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-400 mb-1">ドリンクバック率 (%)</label>
+                        <input type="number" id="demo-rate" value="60" min="0" max="100" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-4 py-2.5 text-sm text-white focus:outline-none focus:border-indigo-500">
+                    </div>
+                </div>
+
+                <!-- 計算結果プレビュー -->
+                <div class="bg-slate-950 border border-slate-800 rounded-xl p-6 flex flex-col justify-between">
+                    <div>
+                        <h3 class="text-sm font-semibold text-indigo-400 mb-4 border-b border-slate-800 pb-2"><i class="fa-solid fa-calculator mr-1"></i> 計算結果プレビュー</h3>
+                        <div class="space-y-3 text-sm">
+                            <div class="flex justify-between">
+                                <span class="text-slate-400">チケット総売上:</span>
+                                <span id="res-gross" class="font-mono font-bold">0円</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-slate-400">ノルマ未達不足分(相殺):</span>
+                                <span id="res-shortage" class="font-mono font-bold text-rose-400">0円</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-slate-400">ドリンクバック総額:</span>
+                                <span id="res-dback" class="font-mono font-bold text-emerald-400">0円</span>
+                            </div>
+                            <div class="border-t border-slate-800 pt-3 flex justify-between text-base">
+                                <span class="text-white font-bold">最終お支払い(受取)金額:</span>
+                                <span id="res-net" class="font-mono font-bold text-indigo-400">0円</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-6">
+                        <div class="text-xs bg-slate-900 p-3 rounded-lg border border-slate-800 text-slate-400 font-mono" id="res-text">
+                            精算書テキストがここにプレビューされます...
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ロックされた機能群 -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4 border-t border-slate-800">
+                <a href="#https://buy.stripe.com/9B67sL7gbddS7uu7JzeQM0Y" class="locked-btn bg-slate-950 hover:bg-slate-900 border border-slate-800 p-4 rounded-xl text-center transition-all block">
+                    <div class="text-slate-500 mb-1"><i class="fa-solid fa-lock text-indigo-400"><b></b></i></div>
+                    <div class="text-sm font-semibold text-slate-300">CSV出力機能</div>
+                    <div class="text-xs text-slate-500 mt-1">完全版で即時利用可能</div>
+                </a>
+                <a href="#https://buy.stripe.com/9B67sL7gbddS7uu7JzeQM0Y" class="locked-btn bg-slate-950 hover:bg-slate-900 border border-slate-800 p-4 rounded-xl text-center transition-all block">
+                    <div class="text-slate-500 mb-1"><i class="fa-solid fa-lock text-indigo-400"></i></div>
+                    <div class="text-sm font-semibold text-slate-300">履歴保存・一覧管理</div>
+                    <div class="text-xs text-slate-500 mt-1">完全版で即時利用可能</div>
+                </a>
+                <a href="#https://buy.stripe.com/9B67sL7gbddS7uu7JzeQM0Y" class="locked-btn bg-slate-950 hover:bg-slate-900 border border-slate-800 p-4 rounded-xl text-center transition-all block">
+                    <div class="text-slate-500 mb-1"><i class="fa-solid fa-lock text-indigo-400"></i></div>
+                    <div class="text-sm font-semibold text-slate-300">一括処理・複数バンド計算</div>
+                    <div class="text-xs text-slate-500 mt-1">完全版で即時利用可能</div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 特徴セクション -->
+    <section class="py-16 px-6 max-w-5xl mx-auto">
+        <div class="text-center mb-16">
+            <h2 class="text-3xl font-bold">なぜ、この計算機なのか？</h2>
+            <p class="text-slate-400 mt-2">個人ライブハウスの運営現場に特化した3つの設計思想</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div class="bg-slate-900 p-6 rounded-2xl border border-slate-800">
+                <div class="w-12 h-12 bg-indigo-950 rounded-xl flex items-center justify-center text-indigo-400 mb-4 text-xl border border-indigo-800">
+                    <i class="fa-solid fa-bolt"></i>
+                </div>
+                <h3 class="text-lg font-bold mb-2">3秒で完了する高速計算</h3>
+                <p class="text-slate-400 text-sm leading-relaxed">
+                    複雑なノルマ未達計算やドリンクバックの歩合率（50%〜80%）をブラウザ上で瞬時に処理。深夜の電卓叩きから解放されます。
+                </p>
+            </div>
+            <div class="bg-slate-900 p-6 rounded-2xl border border-slate-800">
+                <div class="w-12 h-12 bg-indigo-950 rounded-xl flex items-center justify-center text-indigo-400 mb-4 text-xl border border-indigo-800">
+                    <i class="fa-solid fa-file-invoice"></i>
+                </div>
+                <h3 class="text-lg font-bold mb-2">LINE・メール送信テキスト生成</h3>
+                <p class="text-slate-400 text-sm leading-relaxed">
+                    計算結果はワンクリックでテキスト化。出演者への精算報告をそのままスマホのLINEやメールに貼り付けて送信できます。
+                </p>
+            </div>
+            <div class="bg-slate-900 p-6 rounded-2xl border border-slate-800">
+                <div class="w-12 h-12 bg-indigo-950 rounded-xl flex items-center justify-center text-indigo-400 mb-4 text-xl border border-indigo-800">
+                    <i class="fa-solid fa-laptop-code"></i>
+                </div>
+                <h3 class="text-lg font-bold mb-2">インストール不要の買い切り型</h3>
+                <p class="text-slate-400 text-sm leading-relaxed">
+                    面倒な初期設定や外部スプレッドシートの共有設定は一切不要。ブラウザで動く完全版Webツールをそのまま永続利用できます。
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTAセクション -->
+    <section class="py-20 px-6 text-center max-w-4xl mx-auto">
+        <div class="bg-gradient-to-b from-indigo-950/50 to-slate-9ork border border-indigo-900/50 rounded-3xl p-8 md:p-14">
+            <h2 class="text-3xl font-bold mb-4">今夜の精算から、ミスのないスマートな運営を。</h2>
+            <p class="text-slate-300 mb-8 max-w-xl mx-auto">
+                ブラウザ上で即座に使える買い切りWebツール（データ自動保存・CSV出力機能付き）。追加費用なしでずっと使えます。
+            </p>
+            <a href="#https://buy.stripe.com/9B67sL7gbddS7uu7JzeQM0Y" class="bg-indigo-600 hover:bg-indigo-500 text-white font-bold px-10 py-5 rounded-xl shadow-xl shadow-indigo-600/30 transition-all text-xl inline-block">
+                今すぐ手に入れる（1,480円）
+            </a>
+        </div>
+    </section>
+
+    <!-- フッター -->
+    <footer class="bg-slate-900 border-t border-slate-800 py-8 px-6 text-center text-xs text-slate-500 space-y-2">
+        <p>特定商取引法に基づく表記は決済画面（Stripe）にてご確認いただけます。</p>
+        <p>&copy; 2026 Venture Factory. All rights reserved.</p>
+    </footer>
+
+    <!-- デモ用JavaScript -->
+    <script>
+        function calculateLive(data) {
+            const count = Math.max(0, Number(data.count) || 0);
+            const price = Math.max(0, Number(data.price) || 0);
+            const quota = Math.max(0, Number(data.quota) || 0);
+            const drinks = Math.max(0, Number(data.drinks) || 0);
+            const rate = Math.min(100, Math.max(0, Number(data.rate) || 0));
+
+            const gross = count * price;
+            const quotaGross = quota * price;
+            
+            // ノルマ未達による相殺（チケット売上がノルマに満たない場合、差額が発生するなどの簡易モデル）
+            let shortage = 0;
+            if (count < quota) {
+                shortage = (quota - count) * price;
+            }
+
+            // ドリンク売上（1杯500円固定計算）
+            const drinkTotal = drinks * 500;
+            const drinkBack = Math.floor(drinkTotal * (rate / 100));
+
+            // 最終精算額（チケット売上 - ノルマ不足分補填等 + ドリンクバック等 のライブハウス清算モデル）
+            const net = gross + drinkBack - shortage;
+
+            return {
+                gross,
+                shortage,
+                drinkBack,
+                net,
+                text: `【${data.artist || '出演者'} 様 精算書】\n動員: ${count}人 (ノルマ${quota}人)\nチケット売上: ￥${gross.toLocaleString()}\nノルマ差額調整: -￥${shortage.toLocaleString()}\nドリンクバック: +￥${drinkBack.toLocaleString()}\n-------------------\n差引お支払い額: ￥${net.toLocaleString()}`
+            };
+        }
+
+        function updateDemo() {
+            const data = {
+                artist: document.getElementById('demo-artist').value,
+                count: document.getElementById('demo-count').value,
+                price: document.getElementById('demo-price').value,
+                quota: document.getElementById('demo-quota').value,
+                drinks: document.getElementById('demo-drinks').value,
+                rate: document.getElementById('demo-rate').value
+            };
+
+            const result = calculateLive(data);
+
+            document.getElementById('res-gross').textContent = '￥' + result.gross.toLocaleString();
+            document.getElementById('res-shortage').textContent = '-￥' + result.shortage.toLocaleString();
+            document.getElementById('res-dback').textContent = '+￥' + result.drinkBack.toLocaleString();
+            document.getElementById('res-net').textContent = '￥' + result.net.toLocaleString();
+            document.getElementById('res-text').textContent = result.text;
+        }
+
+        ['demo-artist', 'demo-count', 'demo-price', 'demo-quota', 'demo-drinks', 'demo-rate'].forEach(id => {
+            document.getElementById(id).addEventListener('input', updateDemo);
+        });
+
+        document.getElementById('sample-fill-btn').addEventListener('click', () => {
+            document.getElementById('demo-artist').value = 'UNDERGROUND CODE';
+            document.getElementById('demo-count').value = '12';
+            document.getElementById('demo-price').value = '3500';
+            document.getElementById('demo-quota').value = '15';
+            document.getElementById('demo-drinks').value = '18';
+            document.getElementById('demo-rate').value = '70';
+            updateDemo();
+        });
+
+        updateDemo();
+    </script>
+</body>
+</html>
