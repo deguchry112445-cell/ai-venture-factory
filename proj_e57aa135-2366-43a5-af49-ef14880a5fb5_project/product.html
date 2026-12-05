@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head><script async src="https://www.googletagmanager.com/gtag/js?id=G-5CN8X87Q8W"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-5CN8X87Q8W");document.addEventListener("click",function(e){var a=e.target.closest("a");if(a&&a.href&&a.href.indexOf("stripe.com")!==-1){gtag("event","begin_checkout",{item_name:"proj_e57aa135-2366-43a5-af49-ef14880a5fb5_project",value:1480,currency:"JPY"});}});</script><script>(function(){var p=new URLSearchParams(window.location.search),k=p.get("key"),s="vf_unlocked_proj_e57aa135-2366-43a5-af49-ef14880a5fb5_project";if(k==="b9h1mu2bmto9y70qx44r9l"){var f=localStorage.getItem(s)!=="true";localStorage.setItem(s,"true");if(f&&typeof gtag==="function"){gtag("event","first_product_access",{item_name:"proj_e57aa135-2366-43a5-af49-ef14880a5fb5_project"});}}else if(localStorage.getItem(s)!=="true"){document.documentElement.innerHTML="<body style=\"background:#0f172a;color:#f8fafc;font-family:sans-serif;display:flex;align-items:center;justify-content:center;height:100vh;margin:0\"><div style=\"text-align:center;padding:2rem;border:1px solid #334155;border-radius:1rem;max-width:420px\"><h2>購入者専用ページ</h2><p style=\"color:#94a3b8;font-size:.9rem\">購入完了後の正規リダイレクトからのみアクセス可能です。</p><a href=\"https://deguchry112445-cell.github.io/ai-venture-factory/proj_e57aa135-2366-43a5-af49-ef14880a5fb5_project/\" style=\"display:inline-block;margin-top:1rem;padding:.6rem 1.2rem;background:#3b82f6;color:#fff;text-decoration:none;border-radius:.5rem\">販売ページへ戻る</a></div></body>";window.stop();}})();</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>【完全版】個人トリマー専用 複数店舗・移動交通費動的按分計算機 | Venture Factory</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased">
+    <!-- 重要告知バー -->
+    <div class="bg-amber-500 text-slate-900 px-4 py-3 text-xs sm:text-sm font-bold shadow-md">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-2">
+            <p><i class="fa-solid fa-triangle-exclamation mr-1"></i> 【重要】次回以降もこの完全版を利用するため、必ずこのページをブックマークするか専用URLをコピーして保管してください。</p>
+            <button id="copy-url-btn" class="px-3 py-1.5 bg-white text-amber-900 rounded-lg shadow-sm hover:bg-amber-50 transition text-xs font-semibold flex items-center gap-1">
+                <i class="fa-solid fa-copy"></i> 現在の専用URLをコピー
+            </button>
+        </div>
+    </div>
+
+    <!-- ヘッダー -->
+    <header class="bg-white border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+                <span class="text-xs font-semibold px-2.5 py-1 bg-indigo-600 text-white rounded-full">完全版</span>
+                <h1 class="text-base font-bold text-slate-800">個人トリマー専用 交通費動的按分計算機</h1>
+            </div>
+            <span class="text-xs text-slate-500">Venture Factory</span>
+        </div>
+    </header>
+
+    <!-- メインコンテンツ -->
+    <main class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <!-- 設定 & 入力エリア -->
+        <div class="grid lg:grid-cols-3 gap-8">
+            <!-- 左側：入力フォーム -->
+            <div class="lg:col-span-2 space-y-6">
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+                    <div class="flex justify-between items-center mb-4">
+                        <h2 class="font-bold text-slate-900 text-lg flex items-center gap-2">
+                            <i class="fa-solid fa-sliders text-indigo-600"></i> 経費・訪問先データ入力
+                        </h2>
+                        <button id="add-row-btn" class="px-3 py-1.5 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-semibold rounded-lg transition">
+                            <i class="fa-solid fa-plus mr-1"></i> 訪問先を追加
+                        </button>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="block text-xs font-bold text-slate-700 mb-1">今月の移動費総額（ガソリン代・高速代・交通費合計）</label>
+                        <div class="relative">
+                            <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-slate-400 text-sm">¥</span>
+                            <input type="number" id="total-cost-input" value="45000" class="w-full pl-8 pr-4 py-2 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-indigo-500">
+                        </div>
+                    </div>
+
+                    <div class="space-y-3">
+                        <label class="block text-xs font-bold text-slate-700">訪問先・サロン一覧（按分ウェイト / 距離×回数など）</label>
+                        <div id="items-container" class="space-y-2">
+                            <!-- 動的挿入 -->
+                        </div>
+                    </div>
+
+                    <div class="mt-6 flex gap-3">
+                        <button id="calculate-btn" class="flex-1 py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl shadow-md transition">
+                            <i class="fa-solid fa-calculator mr-1"></i> 計算を実行する
+                        </button>
+                        <button id="save-history-btn" class="px-4 py-3 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm rounded-xl transition" title="ブラウザに履歴を保存">
+                            <i class="fa-solid fa-floppy-disk mr-1"></i> 履歴保存
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 右側：結果 & CSV出力エリア -->
+            <div class="space-y-6">
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+                    <h2 class="font-bold text-slate-900 text-lg mb-4 flex items-center gap-2">
+                        <i class="fa-solid fa-file-invoice-dollar text-indigo-600"></i> 按分計算結果
+                    </h2>
+                    <div id="result-summary" class="space-y-3 mb-6">
+                        <!-- 結果サマリー -->
+                    </div>
+                    <button id="export-csv-btn" class="w-full py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm rounded-xl shadow-md transition flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-file-arrow-down"></i> CSV出力（BOM付UTF-8）
+                    </button>
+                </div>
+
+                <!-- 保存履歴 -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+                    <div class="flex justify-between items-center mb-4">
+                        <h3 class="font-bold text-slate-800 text-sm flex items-center gap-1">
+                            <i class="fa-solid fa-clock-rotate-left text-slate-500"></i> 計算履歴一覧
+                        </h3>
+                        <button id="clear-history-btn" class="text-xs text-rose-600 hover:underline">履歴クリア</button>
+                    </div>
+                    <div id="history-list" class="space-y-2 max-h-48 overflow-y-auto text-xs text-slate-600">
+                        <!-- 履歴リスト -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 利用上の注意 -->
+        <div class="mt-8 p-4 bg-slate-100 rounded-xl text-xs text-slate-500">
+            <p class="font-bold mb-1">※計算の前提条件・制限事項</p>
+            <p>本ツールは入力された総費用およびウェイト（距離や回数など）に基づき、最大剰余法を用いて正確に按分計算を行います。個別ルートの最適化や外部マップAPIによる自動距離取得機能は含みません。計算結果はブラウザのLocalStorageに自動保存されます。</p>
+        </div>
+    </main>
+
+    <!-- フッター -->
+    <footer class="bg-white border-t border-slate-200 py-8 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-xs text-slate-500">
+            <p>&copy; 2026 Venture Factory. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // 独立した純粋関数による計算ロジック（最大剰余法対応）
+        function calculateApportionment(totalCost, items) {
+            const parsedTotal = Math.max(0, parseFloat(totalCost) || 0);
+            const validItems = items.map(item => ({
+                id: item.id || Math.random(),
+                name: item.name || '未設定',
+                weight: Math.max(0, parseFloat(item.weight) || 0)
+            }));
+
+            const totalWeight = validItems.reduce((sum, item) => sum + item.weight, 0);
+
+            if (totalWeight <= 0 || parsedTotal <= 0) {
+                return validItems.map(item => ({ ...item, allocated: 0, percentage: '0.0' }));
+            }
+
+            let allocatedSum = 0;
+            const calculated = validItems.map(item => {
+                const exact = (parsedTotal * item.weight) / totalWeight;
+                const floorVal = Math.floor(exact);
+                allocatedSum += floorVal;
+                return {
+                    ...item,
+                    allocated: floorVal,
+                    remainder: exact - floorVal,
+                    percentage: ((item.weight / totalWeight) * 100).toFixed(1)
+                };
+            });
+
+            let diff = Math.round(parsedTotal - allocatedSum);
+            calculated.sort((a, b) => b.remainder - a.remainder);
+
+            for (let i = 0; i < Math.abs(diff); i++) {
+                if (diff > 0) {
+                    calculated[i % calculated.length].allocated += 1;
+                } else if (diff < 0 && calculated[i % calculated.length].allocated > 0) {
+                    calculated[i % calculated.length].allocated -= 1;
+                }
+            }
+
+            return calculated;
+        }
+
+        // アプリケーション状態管理
+        let state = {
+            totalCost: 45000,
+            items: [
+                { id: 1, name: '出張Aサロン (往復15km×4回)', weight: 60 },
+                { id: 2, name: '出張Bサロン (往復22km×3回)', weight: 66 },
+                { id: 3, name: '顧客C様邸 (往復10km×5回)', weight: 50 }
+            ],
+            results: []
+        };
+
+        // DOM要素
+        const totalCostInput = document.getElementById('total-cost-input');
+        const itemsContainer = document.getElementById('items-container');
+        const addRowBtn = document.getElementById('add-row-btn');
+        const calculateBtn = document.getElementById('calculate-btn');
+        const resultSummary = document.getElementById('result-summary');
+        const exportCsvBtn = document.getElementById('export-csv-btn');
+        const saveHistoryBtn = document.getElementById('save-history-btn');
+        const historyList = document.getElementById('history-list');
+        const clearHistoryBtn = document.getElementById('clear-history-btn');
+        const copyUrlBtn = document.getElementById('copy-url-btn');
+
+        function renderItems() {
+            itemsContainer.innerHTML = '';
+            state.items.forEach((item, index) => {
+                const div = document.createElement('div');
+                div.className = 'flex gap-2 items-center';
+                div.innerHTML = `
+                    <input type="text" value="${item.name}" class="flex-1 px-3 py-2 border border-slate-300 rounded-lg text-xs item-name" data-index="${index}" placeholder="訪問先名">
+                    <input type="number" value="${item.weight}" class="w-28 px-3 py-2 border border-slate-300 rounded-lg text-xs item-weight" data-index="${index}" placeholder="按分ウェイト">
+                    <button class="p-2 text-slate-400 hover:text-rose-600 transition delete-item" data-index="${index}">
+                        <i class="fa-solid fa-trash-can text-xs"></i>
+                    </button>
+                `;
+                itemsContainer.appendChild(div);
+            });
+
+            // イベント紐付け
+            itemsContainer.querySelectorAll('.item-name').forEach(input => {
+                input.addEventListener('input', e => {
+                    state.items[e.target.dataset.index].name = e.target.value;
+                });
+            });
+            itemsContainer.querySelectorAll('.item-weight').forEach(input => {
+                input.addEventListener('input', e => {
+                    state.items[e.target.dataset.index].weight = parseFloat(e.target.value) || 0;
+                });
+            });
+            itemsContainer.querySelectorAll('.delete-item').forEach(btn => {
+                btn.addEventListener('click', e => {
+                    const idx = parseInt(e.currentTarget.dataset.index);
+                    state.items.splice(idx, 1);
+                    renderItems();
+                    runCalculation();
+                });
+            });
+        }
+
+        function runCalculation() {
+            state.totalCost = parseFloat(totalCostInput.value) || 0;
+            state.results = calculateApportionment(state.totalCost, state.items);
+            renderResults();
+        }
+
+        function renderResults() {
+            resultSummary.innerHTML = '';
+            if (state.results.length === 0) {
+                resultSummary.innerHTML = '<p class="text-xs text-slate-500">データがありません</p>';
+                return;
+            }
+
+            state.results.forEach(res => {
+                const div = document.createElement('div');
+                div.className = 'p-3 bg-slate-50 rounded-xl border border-slate-200 flex justify-between items-center';
+                
+                const left = document.createElement('div');
+                const title = document.createElement('p');
+                title.className = 'font-bold text-xs text-slate-800';
+                title.textContent = res.name;
+                
+                const sub = document.createElement('p');
+                sub.className = 'text-[10px] text-slate-500';
+                sub.textContent = `按分比率: ${res.percentage}%`;
+                
+                left.appendChild(title);
+                left.appendChild(sub);
+
+                const right = document.createElement('div');
+                right.className = 'text-sm font-extrabold text-indigo-600';
+                right.textContent = `${res.allocated.toLocaleString()} 円`;
+
+                div.appendChild(left);
+                div.appendChild(right);
+                resultSummary.appendChild(div);
+            });
+        }
+
+        // CSV出力（BOM付きUTF-8）
+        function exportCSV() {
+            if (state.results.length === 0) return;
+            let csv = '\uFEFF訪問先名,按分比率(%),按分金額(円)\n';
+            state.results.forEach(r => {
+                csv += `"${r.name.replace(/"/g, '""')}",${r.percentage},${r.allocated}\n`;
+            });
+
+            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `交通費按分明細_${new Date().toISOString().slice(0, 10)}.csv`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+
+        // LocalStorage 履歴管理
+        function saveHistory() {
+            const history = JSON.parse(localStorage.getItem('groomer_calc_history') || '[]');
+            history.unshift({
+                date: new Date().toLocaleString(),
+                total: state.totalCost,
+                results: state.results
+            });
+            if (history.length > 10) history.pop();
+            localStorage.setItem('groomer_calc_history', JSON.stringify(history));
+            loadHistory();
+            alert('計算結果を履歴に保存しました。');
+        }
+
+        function loadHistory() {
+            const history = JSON.parse(localStorage.getItem('groomer_calc_history') || '[]');
+            historyList.innerHTML = '';
+            if (history.length === 0) {
+                historyList.innerHTML = '<p class="text-xs text-slate-400">保存された履歴はありません</p>';
+                return;
+            }
+            history.forEach((h, i) => {
+                const div = document.createElement('div');
+                div.className = 'p-2 bg-slate-50 rounded border border-slate-200 flex justify-between items-center';
+                div.innerHTML = `<span>${h.date} (総額: ¥${h.total.toLocaleString()})</span>`;
+                historyList.appendChild(div);
+            });
+        }
+
+        // イベントリスナー設定
+        addRowBtn.addEventListener('click', () => {
+            state.items.push({ id: Date.now(), name: '新規訪問先', weight: 10 });
+            renderItems();
+            runCalculation();
+        });
+
+        calculateBtn.addEventListener('click', runCalculation);
+totalCostInput.addEventListener('input', runCalculation);
+exportCsvBtn.addEventListener('click', exportCSV);
+saveHistoryBtn.addEventListener('click', saveHistory);
+clearHistoryBtn.addEventListener('click', () => {
+    localStorage.removeItem('groomer_calc_history');
+    loadHistory();
+});
+
+copyUrlBtn.addEventListener('click', () => {
+    navigator.clipboard.writeText(window.location.href).then(() => {
+        alert('専用URLをコピーしました！ブックマーク等に保存してください。');
+    });
+});
+
+// 初期化
+renderItems();
+runCalculation();
+loadHistory();
+    </script>
+</body>
+</html>
