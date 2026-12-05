@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head><script async src="https://www.googletagmanager.com/gtag/js?id=G-5CN8X87Q8W"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-5CN8X87Q8W");document.addEventListener("click",function(e){var a=e.target.closest("a");if(a&&a.href&&a.href.indexOf("stripe.com")!==-1){gtag("event","begin_checkout",{item_name:"proj_38fbc3b4-2538-479a-ab90-a31f66d2b02f_project",value:1480,currency:"JPY"});}});</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>個人サウナ専用 薪・電気・水道動的按分計算機 | Venture Factory</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-slate-900 text-slate-100 font-sans antialiased">
+    <!-- ヘッダー -->
+    <header class="bg-slate-900/80 backdrop-blur border-b border-slate-800 sticky top-0 z-50 px-6 py-4 flex justify-between items-center">
+        <a href="../" class="text-sm text-slate-400 hover:text-white transition flex items-center gap-2">
+            <i class="fa-solid fa-arrow-left"></i> ツール一覧へ戻る
+        </a>
+        <div class="font-bold tracking-wider text-amber-500">Venture Factory</div>
+    </header>
+
+    <!-- ヒーローセクション -->
+    <section class="max-w-4xl mx-auto px-6 py-16 text-center">
+        <div class="inline-block bg-amber-500/10 border border-amber-500/30 text-amber-400 text-xs font-semibold px-3 py-1 rounded-full mb-6">
+            <i class="fa-solid fa-fire-flame-curved mr-1">></i> 開業1〜3年目の個人サウナ・貸切家族風呂経営者必見
+        </div>
+        <h1 class="text-3xl md:text-5xl font-extrabold tracking-tight mb-6 leading-tight">
+            共同経営の電気・水道・薪代の按分で<br class="hidden md:inline">
+            <span class="text-amber-400">不毛な揉め事</span>を起こしていませんか？
+        </h1>
+        <p class="text-lg text-slate-300 max-w-2xl mx-auto mb-10">
+            サウナ特有の高温稼働や利用枠ごとの変動費を、数値を入力するだけで3秒で完全自動按分。手計算のミスと共同経営者間の不信感をゼロにする専用Webツール。
+        </p>
+        <div class="flex flex-col sm:flex-row justify-center gap-4">
+            <a href="#__DEMO__" class="bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold px-8 py-4 rounded-xl transition shadow-lg shadow-amber-500/20 text-lg">
+                <i class="fa-solid fa-bolt mr-2"></i> 無料ライブ体験デモを試す
+            </a>
+        </div>
+    </section> 
+
+    <!-- 課題と解決 -->
+    <section class="max-w-4xl mx-auto px-6 py-12 border-t border-slate-800">
+        <h2 class="text-2xl font-bold text-center mb-10">こんな課題を抱えていませんか？</h2>
+        <div class="grid md:grid-cols-3 gap-6">
+            <div class="bg-slate-800/50 p-6 rounded-xl border border-slate-700/50">
+                <div class="text-red-400 text-xl mb-3"><i class="fa-solid fa-triangle-exclamation"></i></div>
+                <h3 class="font-bold mb-2">手計算によるヒューマンエラー</h3>
+                <p class="text-sm text-slate-400">Excelの数式が複雑化し、誰が計算しても微妙にズレが生じ、お互いに不信感が募る。</p>
+            </div>
+            <div class="bg-slate-800/50 p-6 rounded-xl border border-slate-700/50">
+                <div class="text-red-400 text-xl mb-3"><i class="fa-solid fa-scale-unbalanced"></i></div>
+                <h3 class="font-bold mb-2">利用頻度の不公平感</h3>
+                <p class="text-sm text-slate-400">サウナの温度設定や薪の使用量、利用時間の差が按分に反映されず、喧嘩の原因になる。</p>
+            </div>
+            <div class="bg-slate-800/50 p-6 rounded-xl border border-slate-700/50">
+                <div class="text-red-400 text-xl mb-3"><i class="fa-solid fa-comments-dollar"></i></div>
+                <h3 class="font-bold mb-2">毎月のコスト精算の心理的負担</h3>
+                <p class="text-sm text-slate-400">月末の請求書を見るたびに「どちらが多く使ったか」の議論になり、本来のビジネスに集中できない。</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 無料ライブ体験デモ枠 -->
+    <section id="__DEMO__" class="max-w-4xl mx-auto px-6 py-12">
+        <div class="bg-slate-800 border border-amber-500/30 rounded-2xl p-6 md:p-8 shadow-2xl">
+            <div class="flex justify-between items-center mb-6">
+                <div>
+                    <span class="bg-amber-500/20 text-amber-300 text-xs font-semibold px-2.5 py-1 rounded">無料ライブ体験デモ</span>
+                    <h3 class="text-xl font-bold mt-2">動的按分計算シミュレーター</h3>
+                </div>
+                <button type="button" id="sample-btn" class="bg-slate-700 hover:bg-slate-600 text-xs px-3 py-2 rounded-lg transition">
+                    <i class="fa-solid fa-wand-magic-sparkles mr-1"></i> サンプルデータを自動入力
+                </button>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-6 mb-6">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-400 mb-1">電気・ガス・水道・薪の総額 (円)</label>
+                    <input type="number" id="demo-total-cost" value="50000" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-4 py-2 text-white focus:outline-none focus:border-amber-500">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-400 mb-1">共同経営者Aの利用時間/枠数 (h)</label>
+                    <input type="number" id="demo-share-a" value="30" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-4 py-2 text-white focus:outline-none focus:border-amber-500">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-400 mb-1">共同経営者Bの利用時間/枠数 (h)</label>
+                    <input type="number" id="demo-share-b" value="20" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-4 py-2 text-white focus:outline-none focus:border-amber-500">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-400 mb-1">調整係数（サウナ温度・負荷率）</label>
+                    <input type="number" step="0.1" id="demo-factor" value="1.2" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-4 py-2 text-white focus:outline-none focus:border-amber-500">
+                </div>
+            </div>
+
+            <div class="bg-slate-900/80 rounded-xl p-4 border border-slate-700/50 mb-6">
+                <div class="text-xs text-slate-400 mb-2">計算結果プレビュー（最大剰余法による端数完全一致保証）</div>
+                <div class="grid grid-cols-2 gap-4 text-center">
+                    <div class="bg-slate-800 p-3 rounded-lg">
+                        <div class="text-xs text-slate-400">経営者Aの負担額</div>
+                        <div id="demo-res-a" class="text-xl font-bold text-amber-400">0円</div>
+                    </div>
+                    <div class="bg-slate-800 p-3 rounded-lg">
+                        <div class="text-xs text-slate-400">経営者Bの負担額</div>
+                        <div id="demo-res-b" class="text-xl font-bold text-amber-400">0円</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex flex-wrap gap-3 items-center justify-between pt-4 border-t border-slate-700">
+                <div class="text-xs text-slate-400">
+                    <i class="fa-solid fa-lock text-amber-500 mr-1"></i> CSV出力・履歴保存・一括処理は完全版でご利用いただけます
+                </div>
+                <a href="#__PRICING__" class="bg-slate-700 hover:bg-slate-600 text-xs px-4 py-2 rounded-lg transition">
+                    完全版の機能を見る <i class="fa-solid fa-arrow-down ml-1"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 価格とCTAセクション -->
+    <section id="__PRICING__" class="max-w-xl mx-auto px-6 py-12 text-center">
+        <div class="bg-slate-800 border-2 border-amber-500 rounded-3xl p-8 shadow-2xl relative overflow-hidden">
+            <div class="absolute top-0 right-0 bg-amber-500 text-slate-950 font-bold text-xs px-4 py-1.5 rounded-bl-xl">
+                買い切り型
+            </div>
+            <h3 class="text-2xl font-bold mb-4">完全版 Webツール ライセンス</h3>
+            <p class="text-slate-400 text-sm mb-6">月額費用なし。一度のご購入で、ブラウザ完結の高度な按分計算・データ保存・CSVエクスポート機能が永久に使えます。</p>
+            <div class="text-4xl font-extrabold text-white mb-6">
+                1,480円 <span class="text-xs font-normal text-slate-400">（税込）</span>
+            </div>
+            <ul class="text-left text-sm text-slate-300 space-y-3 mb-8 max-w-xs mx-auto">
+                <li><i class="fa-solid fa-check text-amber-400 mr-2"></i> ブラウザ完結（サーバー保存なしで安全）</li>
+                <li><i class="fa-solid fa-check text-amber-400 mr-2"></i> 1円のズレも出ない最大剰余法アルゴリズム</li>
+                <li><i class="fa-solid fa-check text-amber-400 mr-2"></i> ブラウザ自動保存（localStorage）</li>
+                <li><i class="fa-solid fa-check text-amber-400 mr-2"></i> BOM付きUTF-8 CSVエクスポート</li>
+            </ul>
+            <a href="https://buy.stripe.com/fZucN57gbc9O6qqbZPeQM10" class="block w-full bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold py-4 rounded-xl transition shadow-lg shadow-amber-500/20 text-lg">
+                <i class="fa-solid fa-cart-shopping mr-2"></i> 今すぐ完全版を手に入れる
+            </a>
+            <p class="text-xs text-slate-500 mt-4">※本ツールは総容積ベースの概算であり個別形状の配置は考慮しません</p>
+        </div>
+    </section>
+
+    <!-- フッター -->
+    <footer class="max-w-4xl mx-auto px-6 py-12 text-center text-xs text-slate-500 border-t border-slate-800">
+        <p class="mb-2">特定商取引法に基づく表記は決済画面（Stripe）にてご確認いただけます。</p>
+        <p>&copy; 2026 Venture Factory. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // 独立した純粋な計算関数（最大剰余法）
+        function calculateApportionment(totalCost, weights) {
+            if (isNaN(totalCost) || totalCost <= 0 || !Array.isArray(weights) || weights.length === 0) {
+                return weights.map(() => 0);
+            }
+            const sumWeight = weights.reduce((acc, val) => acc + (val > 0 ? val : 0), 0);
+            if (sumWeight <= 0) {
+                return weights.map(() => 0);
+            }
+            
+            let allocated = weights.map(w => {
+                const validW = w > 0 ? w : 0;
+                const exact = (totalCost * validW) / sumWeight;
+                const floorVal = Math.floor(exact);
+                return {
+                    floor: floorVal,
+                    remainder: exact - floorVal
+                };
+            });
+
+            let currentSum = allocated.reduce((acc, item) => acc + item.floor, 0);
+            let diff = Math.round(totalCost - currentSum);
+
+            // 剰余が大きい順に1円ずつ配分
+            let indices = allocated.map((item, idx) => idx);
+            indices.sort((i, j) => allocated[j].remainder - allocated[i].remainder);
+
+            let result = allocated.map(item => item.floor);
+            for (let i = 0; i < diff && i < indices.length; i++) {
+                result[indices[i]] += 1;
+            }
+            return result;
+        }
+
+        // デモのライブ計算処理
+        function updateDemo() {
+            const total = parseFloat(document.getElementById('demo-total-cost').value) || 0;
+            const a = parseFloat(document.getElementById('demo-share-a').value) || 0;
+            const b = parseFloat(document.getElementById('demo-share-b').value) || 0;
+            const factor = parseFloat(document.getElementById('demo-factor').value) || 1;
+
+            const weightA = a * factor;
+            const weightB = b * factor;
+
+            const results = calculateApportionment(total, [weightA, weightB]);
+
+            document.getElementById('demo-res-a').textContent = results[0].toLocaleString() + '円';
+            document.getElementById('demo-res-b').textContent = results[1].toLocaleString() + '円';
+        }
+
+        document.getElementById('demo-total-cost').addEventListener('input', updateDemo);
+        document.getElementById('demo-share-a').addEventListener('input', updateDemo);
+        document.getElementById('demo-share-b').addEventListener('input', updateDemo);
+        document.getElementById('demo-factor').addEventListener('input', updateDemo);
+
+        document.getElementById('sample-btn').addEventListener('click', () => {
+            document.getElementById('demo-total-cost').value = 65000;
+            document.getElementById('demo-share-a').value = 35;
+            document.getElementById('demo-share-b').value = 25;
+            document.getElementById('demo-factor').value = 1.1;
+            updateDemo();
+        });
+
+        updateDemo();
+    </script>
+</body>
+</html>
