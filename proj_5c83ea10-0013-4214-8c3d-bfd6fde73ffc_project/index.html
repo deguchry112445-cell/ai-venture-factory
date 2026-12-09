@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head><script async src="https://www.googletagmanager.com/gtag/js?id=G-5CN8X87Q8W"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-5CN8X87Q8W");document.addEventListener("click",function(e){var a=e.target.closest("a");if(a&&a.href&&a.href.indexOf("stripe.com")!==-1){gtag("event","begin_checkout",{item_name:"proj_5c83ea10-0013-4214-8c3d-bfd6fde73ffc_project",value:1480,currency:"JPY"});}});</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>個人サウナ専用 貸切枠別・電気・水道代動的按分計算機</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-slate-900 text-slate-100 font-sans antialiased selection:bg-amber-500 selection:text-slate-900">
+    
+    <!-- ヘッダー -->
+    <header class="bg-slate-900/80 backdrop-blur border-b border-slate-800 sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
+            <a href="../" class="text-xs text-slate-400 hover:text-slate-200 transition flex items-center gap-2">
+                <i class="fas fa-arrow-left"></i> ツール一覧へ戻る
+            </a>
+            <span class="text-xs font-mono tracking-widest uppercase text-amber-400 font-semibold">Venture Factory</span>
+        </div>
+    </header>
+
+    <!-- ヒーローセクション -->
+    <section class="py-20 px-4 max-w-4xl mx-auto text-center">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/20 text-amber-400 text-xs font-semibold mb-6">
+            <i class="fas fa-shield-alt"></i> 開業1〜3年目の共同経営者必見
+        </div>
+        <h1 class="text-3xl md:text-5xl font-extrabold tracking-tight mb-6 leading-tight">
+            もう光熱費の按分で揉めない。<br class="hidden md:inline">
+            貸切サウナの電気・水道代を<span class="text-amber-400">3秒で公平に割り出す</span>動的計算ツール
+        </h1>
+        <p class="text-slate-400 text-lg mb-10 max-w-2xl mx-auto">
+            時間帯・室温・稼働率の係数を反映し、感情的対立を生む手作業の計算ミスを完全に防ぐ。外部API不要でブラウザ上で即座に完結するプロ仕様の按分システム。
+        </p>
+        <div class="flex flex-col sm:flex-row justify-center items-center gap-4">
+            <a href="https://buy.stripe.com/eVqfZhasn2ze6qq3tjeQM14" class="w-full sm:w-auto px-8 py-4 bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold rounded-xl shadow-lg shadow-amber-500/20 transition flex items-center justify-center gap-3 text-lg">
+                <i class="fas fa-bolt"></i> 今すぐ導入する（1,480円）
+            </a>
+            <span class="text-xs text-slate-500">買い切り型 / 追加費用なし</span>
+        </div>
+    </section>
+
+    <!-- ライブ体験デモ枠 -->
+    <section id="demo" class="py-16 px-4 max-w-4xl mx-auto">
+        <div class="bg-slate-800/50 border border-slate-700/80 rounded-2xl p-6 md:p-8 backdrop-blur">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8 pb-6 border-b border-slate-700">
+                <div>
+                    <span class="text-xs font-mono uppercase tracking-wider text-amber-400 font-semibold">Interactive Demo</span>
+                    <h2 class="text-xl font-bold mt-1">無料ライブ体験デモ</h2>
+                    <p class="text-slate-400 text-sm mt-1">実際の計算ロジックを今すぐブラウザでお試しいただけます。</p>
+                </div>
+                <button type="button" id="load-sample" class="px-4 py-2 bg-slate-700 hover:bg-slate-600 text-slate-200 text-xs font-semibold rounded-lg transition flex items-center gap-2 self-start md:self-auto">
+                    <i class="fas fa-magic text-amber-400"></i> サンプルデータを自動入力して試す
+                </button>
+            </div>
+
+            <form id="demo-form" class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                <div>
+                    <label class="block text-xs font-medium text-slate-300 mb-2">今月の電気代総額 (円)</label>
+                    <input type="number" id="demo-electricity" value="45000" min="0" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-4 py-3 text-slate-100 focus:outline-none focus:border-amber-500 transition">
+                </div>
+                <div>
+                    <label class="block text-xs font-medium text-slate-300 mb-2">今月の水道代総額 (円)</label>
+                    <input type="number" id="demo-water" value="15000" min="0" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-4 py-3 text-slate-100 focus:outline-none focus:border-amber-500 transition">
+                </div>
+                <div>
+                    <label class="block text-xs font-medium text-slate-300 mb-2">A枠 利用時間合計 (時間)</label>
+                    <input type="number" id="demo-hours-a" value="120" min="0" step="0.5" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-4 py-3 text-slate-100 focus:outline-none focus:border-amber-500 transition">
+                </div>
+                <div>
+                    <label class="block text-xs font-medium text-slate-300 mb-2">B枠 利用時間合計 (時間)</label>
+                    <input type="number" id="demo-hours-b" value="90" min="0" step="0.5" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-4 py-3 text-slate-100 focus:outline-none focus:border-amber-500 transition">
+                </div>
+            </form>
+
+            <!-- デモ結果表示 -->
+            <div class="bg-slate-900 rounded-xl p-6 border border-slate-800">
+                <h3 class="text-sm font-semibold text-slate-300 mb-4 flex items-center gap-2">
+                    <i class="fas fa-calculator text-amber-400"></i> 計算結果プレビュー（最大剰余法による端数自動調整済）
+                </h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="p-4 bg-slate-800/60 rounded-lg border border-slate-700/50">
+                        <span class="text-xs text-slate-400 uppercase tracking-wider">A枠 負担額</span>
+                        <div id="demo-result-a" class="text-2xl font-bold text-amber-400 mt-1">- 円</div>
+                        <div id="demo-detail-a" class="text-xs text-slate-500 mt-2">電気: -円 / 水道: -円</div>
+                    </div>
+                    <div class="p-4 bg-slate-800/60 rounded-lg border border-slate-700/50">
+                        <span class="text-xs text-slate-400 uppercase tracking-wider">B枠 負担額</span>
+                        <div id="demo-result-b" class="text-2xl font-bold text-amber-400 mt-1">- 円</div>
+                        <div id="demo-detail-b" class="text-xs text-slate-500 mt-2">電気: -円 / 水道: -円</div>
+                    </div>
+                </div>
+                <p class="text-[11px] text-slate-500 mt-4">
+                    ※本ツールは入力された時間ウェイトと温度・時間係数に基づき按分します。個別形状や突発的なアイドリング電力は考慮されません。
+                </p>
+            </div>
+
+            <!-- ロックされた拡張機能 -->
+            <div class="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <a href="https://buy.stripe.com/eVqfZhasn2ze6qq3tjeQM14" class="p-3 bg-slate-800/80 border border-slate-700 hover:border-amber-500/50 rounded-xl text-center transition group">
+                    <div class="text-xs text-slate-400 group-hover:text-amber-400 flex items-center justify-center gap-2">
+                        <i class="fas fa-lock text-amber-400"></i> CSV一括出力機能
+                    </div>
+                </a>
+                <a href="https://buy.stripe.com/eVqfZhasn2ze6qq3tjeQM14" class="p-3 bg-slate-800/80 border border-slate-700 hover:border-amber-500/50 rounded-xl text-center transition group">
+                    <div class="text-xs text-slate-400 group-hover:text-amber-400 flex items-center justify-center gap-2">
+                        <i class="fas fa-lock text-amber-400"></i> 履歴自動保存・管理
+                    </div>
+                </a>
+                <a href="https://buy.stripe.com/eVqfZhasn2ze6qq3tjeQM14" class="p-3 bg-slate-800/80 border border-slate-700 hover:border-amber-500/50 rounded-xl text-center transition group">
+                    <div class="text-xs text-slate-400 group-hover:text-amber-400 flex items-center justify-center gap-2">
+                        <i class="fas fa-lock text-amber-400"></i> 複数枠（3枠以上）対応
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 特徴セクション -->
+    <section class="py-16 px-4 max-w-5xl mx-auto">
+        <div class="text-center mb-12">
+            <h2 class="text-2xl md:text-3xl font-bold">共同経営の「お金の不満」をゼロに</h2>
+            <p class="text-slate-400 text-sm mt-2">エクセルや手計算に戻れなくなる3つの理由</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div class="bg-slate-800/30 border border-slate-800 p-6 rounded-2xl">
+                <div class="w-12 h-12 bg-amber-500/10 rounded-xl flex items-center justify-center text-amber-400 text-xl mb-4">
+                    <i class="fas fa-bolt"></i>
+                </div>
+                <h3 class="font-bold text-lg mb-2">3秒で完了する高速計算</h3>
+                <p class="text-slate-400 text-sm">
+                    毎月請求書の数字を入力するだけで、複雑な時間・温度係数を加味した按分金額を瞬時に算出。計算ミスのストレスから解放されます。
+                </p>
+            </div>
+            <div class="bg-slate-800/30 border border-slate-800 p-6 rounded-2xl">
+                <div class="w-12 h-12 bg-amber-500/10 rounded-xl flex items-center justify-center text-amber-400 text-xl mb-4">
+                    <i class="fas fa-balance-scale"></i>
+                </div>
+                <h3 class="font-bold text-lg mb-2">最大剰余法で1円のズレもなし</h3>
+                <p class="text-slate-400 text-sm">
+                    按分計算で頻発する「合計金額と各枠の足し算の不一致」を最大剰余法により自動補正。お互いに納得感のある公平性を担保します。
+                </p>
+            </div>
+            <div class="bg-slate-800/30 border border-slate-800 p-6 rounded-2xl">
+                <div class="w-12 h-12 bg-amber-500/10 rounded-xl flex items-center justify-center text-amber-400 text-xl mb-4">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <h3 class="font-bold text-lg mb-2">完全買い切り・データ安全</h3>
+                <p class="text-slate-400 text-sm">
+                    外部サーバーへデータを送信しないクライアントサイド完結型。プライバシーを完全に守りながら永続的に利用可能です。
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTAセクション -->
+    <section class="py-20 px-4 max-w-4xl mx-auto text-center">
+        <div class="bg-gradient-to-b from-slate-800 to-slate-900 border border-slate-700 rounded-3xl p-8 md:p-12 shadow-2xl">
+            <h2 class="text-2xl md:text-4xl font-bold mb-4">人間関係のトラブルを防ぐ「防衛費」として</h2>
+            <p class="text-slate-400 text-base mb-8 max-w-xl mx-auto">
+                弁護士費用や精神的消耗を考慮すれば、1,480円の投資で得られる安心感の価値は計り知れません。今すぐ導入してクリーンな経営を。
+            </p>
+            <a href="https://buy.stripe.com/eVqfZhasn2ze6qq3tjeQM14" class="inline-flex items-center justify-center gap-3 px-8 py-4 bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold rounded-xl shadow-lg shadow-amber-500/20 transition text-lg w-full sm:w-auto">
+                <i class="fas fa-bolt"></i> 完全版Webツールを購入する（1,480円）
+            </a>
+        </div>
+    </section>
+
+    <!-- フッター -->
+    <footer class="border-t border-slate-800 py-8 px-4 text-center text-xs text-slate-500">
+        <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p>&copy; 2026 Venture Factory. All rights reserved.</p>
+            <p>特定商取引法に基づく表記は決済画面（Stripe）にてご確認いただけます。</p>
+        </div>
+    </footer>
+
+    <script>
+        // 純粋関数による計算ロジック（最大剰余法対応）
+        function calculateAllocation(totalElec, totalWater, hoursA, hoursB, tempFactorA, tempFactorB) {
+            // ガード処理
+            totalElec = Math.max(0, Number(totalElec) || 0);
+            totalWater = Math.max(0, Number(totalWater) || 0);
+            hoursA = Math.max(0, Number(hoursA) || 0);
+            hoursB = Math.max(0, Number(hoursB) || 0);
+            tempFactorA = Math.max(0.1, Number(tempFactorA) || 1);
+            tempFactorB = Math.max(0.1, Number(tempFactorB) || 1);
+
+            const weightA = hoursA * tempFactorA;
+            const weightB = hoursB * tempFactorB;
+            const totalWeight = weightA + weightB;
+
+            if (totalWeight <= 0) {
+                return {
+                    a: { elec: 0, water: 0, total: 0 },
+                    b: { elec: 0, water: 0, total: 0 }
+                };
+            }
+
+            const ratioA = weightA / totalWeight;
+
+            // 電気代按分（最大剰余法）
+            const rawElecA = totalElec * ratioA;
+            const floorElecA = Math.floor(rawElecA);
+            const floorElecB = Math.floor(totalElec - rawElecA);
+            const remElec = totalElec - (floorElecA + floorElecB);
+            const elecA = floorElecA + (rawElecA - floorElecA >= 0.5 ? remElec : 0);
+            const elecB = totalElec - elecA;
+
+            // 水道代按分（最大剰余法）
+            const rawWaterA = totalWater * ratioA;
+            const floorWaterA = Math.floor(rawWaterA);
+            const floorWaterB = Math.floor(totalWater - rawWaterA);
+            const remWater = totalWater - (floorWaterA + floorWaterB);
+            const waterA = floorWaterA + (rawWaterA - floorWaterA >= 0.5 ? remWater : 0);
+            const waterB = totalWater - waterA;
+
+            return {
+                a: { elec: elecA, water: waterA, total: elecA + waterA },
+                b: { elec: elecB, water: waterB, total: elecB + waterB }
+            };
+        }
+
+        function updateDemo() {
+            const elec = document.getElementById('demo-electricity').value;
+            const water = document.getElementById('demo-water').value;
+            const hoursA = document.getElementById('demo-hours-a').value;
+            const hoursB = document.getElementById('demo-hours-b').value;
+
+            const res = calculateAllocation(elec, water, hoursA, hoursB, 1.1, 1.0);
+
+            document.getElementById('demo-result-a').textContent = res.a.total.toLocaleString() + ' 円';
+            document.getElementById('demo-detail-a').textContent = `電気: ${res.a.elec.toLocaleString()}円 / 水道: ${res.a.water.toLocaleString()}円`;
+
+            document.getElementById('demo-result-b').textContent = res.b.total.toLocaleString() + ' 円';
+            document.getElementById('demo-detail-b').textContent = `電気: ${res.b.elec.toLocaleString()}円 / 水道: ${res.b.water.toLocaleString()}円`;
+        }
+
+        document.getElementById('demo-form').addEventListener('input', updateDemo);
+        
+        document.getElementById('load-sample').addEventListener('click', () => {
+            document.getElementById('demo-electricity').value = 52000;
+            document.getElementById('demo-water').value = 18000;
+            document.getElementById('demo-hours-a').value = 140;
+            document.getElementById('demo-hours-b').value = 100;
+            updateDemo();
+        });
+
+        // 初回実行
+        updateDemo();
+    </script>
+</body>
+</html>
