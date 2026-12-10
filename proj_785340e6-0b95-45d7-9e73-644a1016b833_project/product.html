@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head><script async src="https://www.googletagmanager.com/gtag/js?id=G-5CN8X87Q8W"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-5CN8X87Q8W");document.addEventListener("click",function(e){var a=e.target.closest("a");if(a&&a.href&&a.href.indexOf("stripe.com")!==-1){gtag("event","begin_checkout",{item_name:"proj_785340e6-0b95-45d7-9e73-644a1016b833_project",value:1480,currency:"JPY"});}});</script><script>(function(){var p=new URLSearchParams(window.location.search),k=p.get("key"),s="vf_unlocked_proj_785340e6-0b95-45d7-9e73-644a1016b833_project";if(k==="qqabjhb4fbm5yrxm99nfs"){var f=localStorage.getItem(s)!=="true";localStorage.setItem(s,"true");if(f&&typeof gtag==="function"){gtag("event","first_product_access",{item_name:"proj_785340e6-0b95-45d7-9e73-644a1016b833_project"});}}else if(localStorage.getItem(s)!=="true"){document.documentElement.innerHTML="<body style=\"background:#0f172a;color:#f8fafc;font-family:sans-serif;display:flex;align-items:center;justify-content:center;height:100vh;margin:0\"><div style=\"text-align:center;padding:2rem;border:1px solid #334155;border-radius:1rem;max-width:420px\"><h2>購入者専用ページ</h2><p style=\"color:#94a3b8;font-size:.9rem\">購入完了後の正規リダイレクトからのみアクセス可能です。</p><a href=\"https://deguchry112445-cell.github.io/ai-venture-factory/proj_785340e6-0b95-45d7-9e73-644a1016b833_project/\" style=\"display:inline-block;margin-top:1rem;padding:.6rem 1.2rem;background:#3b82f6;color:#fff;text-decoration:none;border-radius:.5rem\">販売ページへ戻る</a></div></body>";window.stop();}})();</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>個人シェア書店専用 棚代・売上歩合動的計算機 (完全版) | Venture Factory</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col">
+
+    <!-- ブックマーク・URL注意バー -->
+    <div class="bg-amber-500 text-slate-900 px-4 py-3 text-center text-xs md:text-sm font-bold shadow-md sticky top-0 z-50 flex flex-col sm:flex-row items-center justify-center gap-3">
+        <span>【重要】次回以降もこの完全版を利用するため、必ずこのページをブックマークするか専用URLをコピーして保管してください</span>
+        <button id="copy-url-btn" class="bg-slate-900 text-white hover:bg-slate-800 px-3 py-1 rounded text-xs transition flex items-center gap-1 shadow">
+            <i class="fa-solid fa-copy"></i> 現在の専用URLをコピー
+        </button>
+    </div>
+
+    <!-- ヘッダー -->
+    <header class="bg-white border-b border-slate-200">
+        <div class="max-w-6xl mx-auto px-4 py-4 flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 bg-emerald-600 text-white rounded-xl flex items-center justify-center font-bold text-lg">
+                    <i class="fa-solid fa-book-open"></i>
+                </div>
+                <div>
+                    <h1 class="font-bold text-slate-900 text-base md:text-lg">個人シェア書店専用 棚代・売上歩合動的計算機</h1>
+                    <p class="text-xs text-slate-500">Venture Factory 完全版プロダクト</p>
+                </div>
+            </div>
+            <span class="text-xs font-semibold bg-emerald-100 text-emerald-800 px-3 py-1 rounded-full">ライセンス認証済み</span>
+        </div>
+    </header>
+
+    <!-- メインコンテンツ -->
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-8 space-y-8">
+
+        <!-- 注意事項・前提条件カード -->
+        <div class="bg-blue-50 border border-blue-200 rounded-xl p-4 text-xs md:text-sm text-blue-900 flex gap-3">
+            <i class="fa-solid fa-circle-info text-blue-600 text-lg shrink-0 mt-0.5"></i>
+            <div>
+                <span class="font-bold block mb-1">【ご利用上の前提条件・制限事項】</span>
+                本ツールはブラウザのLocalStorageを利用して棚主データを自動保存します。入力された数値は外部サーバーへ一切送信されません。金額計算において端数が発生した場合は切り捨て処理を行い、最終精算時に誤差が出ないよう設計されています。
+            </div>
+        </div>
+
+        <!-- 操作パネル -->
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
+            <div class="flex justify-between items-center mb-6 flex-wrap gap-4">
+                <h2 class="font-bold text-lg text-slate-800 flex items-center gap-2">
+                    <i class="fa-solid fa-sliders text-emerald-600"></i> 棚主データ・一括計算マネージャー
+                </h2>
+                <div class="flex gap-2 flex-wrap">
+                    <button id="add-row-btn" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-4 py-2.5 rounded-lg transition flex items-center gap-1 shadow">
+                        <i class="fa-solid fa-plus"></i> 棚主を追加
+                    </button>
+                    <button id="export-csv-btn" class="bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold px-4 py-2.5 rounded-lg transition flex items-center gap-1 shadow">
+                        <i class="fa-solid fa-file-arrow-down"></i> CSV出力 (BOM付)
+                    </button>
+                    <button id="reset-data-btn" class="bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs font-bold px-3 py-2.5 rounded-lg transition">
+                        <i class="fa-solid fa-rotate-right"></i> 初期化
+                    </button>
+                </div>
+            </div>
+
+            <!-- 入力テーブル -->
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="bg-slate-100 text-slate-600 text-xs font-bold border-b border-slate-200">
+                            <th class="p-3 rounded-l-lg">棚番号</th>
+                            <th class="p-3">棚主名</th>
+                            <th class="p-3">月額棚代 (円)</th>
+                            <th class="p-3">当月売上総額 (円)</th>
+                            <th class="p-3">販売手数料率 (%)</th>
+                            <th class="p-3">棚主受取額</th>
+                            <th class="p-3">店舗取り分</th>
+                            <th class="p-3 rounded-r-lg text-center">操作</th>
+                        </tr>
+                    </thead>
+                    <tbody id="shelf-tbody" class="text-sm">
+                        <!-- 動的にJavaScriptで生成 -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- サマリー・集計結果カード -->
+        <div class="grid md:grid-cols-4 gap-4">
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+                <div class="text-xs font-bold text-slate-500 mb-1">登録棚数合計</div>
+                <div id="summary-count" class="text-2xl font-extrabold text-slate-800">0 棚</div>
+            </div>
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+                <div class="text-xs font-bold text-slate-500 mb-1">当月売上総額</div>
+                <div id="summary-total-sales" class="text-2xl font-extrabold text-blue-600">0 円</div>
+            </div>
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+                <div class="text-xs font-bold text-slate-500 mb-1">棚主受取総額</div>
+                <div id="summary-total-owner" class="text-2xl font-extrabold text-emerald-600">0 円</div>
+            </div>
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+                <div class="text-xs font-bold text-slate-500 mb-1">店舗総売上 (棚代+手数料)</div>
+                <div id="summary-total-store" class="text-2xl font-extrabold text-slate-900">0 円</div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- フッター -->
+    <footer class="bg-white border-t border-slate-200 mt-12 py-8 px-4 text-xs text-center text-slate-500">
+        <p>© 2026 Venture Factory. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // 独立した純粋な計算ロジック関数
+        function calculateShelfRow(fee, sales, rate) {
+            const f = Math.max(0, Number(fee) || 0);
+            const s = Math.max(0, Number(sales) || 0);
+            const r = Math.max(0, Math.min(100, Number(rate) || 0));
+
+            const storeCommission = Math.floor(s * (r / 100));
+            const ownerSalesShare = s - storeCommission;
+            const ownerTotalReceive = f + ownerSalesShare;
+            const storeTotalRevenue = f + storeCommission;
+
+            return {
+                storeCommission,
+                ownerSalesShare,
+                ownerTotalReceive,
+                storeTotalRevenue
+            };
+        }
+
+        // 初期データ
+        const defaultShelves = [
+            { id: '1', shelfNo: 'A-01', ownerName: '佐藤 健一', fee: 3000, sales: 12500, rate: 20 },
+            { id: '2', shelfNo: 'A-02', ownerName: '鈴木 美咲', fee: 3500, sales: 24000, rate: 15 },
+            { id: '3', shelfNo: 'B-01', ownerName: '高橋 昭', fee: 2500, sales: 8000, rate: 20 }
+        ];
+
+        let shelves = [];
+
+        function loadData() {
+            const saved = localStorage.getItem('vf_share_store_shelves');
+            if (saved) {
+                try {
+                    shelves = JSON.parse(saved);
+                } catch(e) {
+                    shelves = defaultShelves;
+                }
+            } else {
+                shelves = defaultShelves;
+            }
+        }
+
+        function saveData() {
+            localStorage.setItem('vf_share_store_shelves', JSON.stringify(shelves));
+        }
+
+        const tbody = document.getElementById('shelf-tbody');
+        const summaryCount = document.getElementById('summary-count');
+        const summaryTotalSales = document.getElementById('summary-total-sales');
+        const summaryTotalOwner = document.getElementById('summary-total-owner');
+        const summaryTotalStore = document.getElementById('summary-total-store');
+
+        function renderTable() {
+            tbody.innerHTML = '';
+            let totalSalesSum = 0;
+            let totalOwnerSum = 0;
+            let totalStoreSum = 0;
+
+            shelves.forEach((item, index) => {
+                const calc = calculateShelfRow(item.fee, item.sales, item.rate);
+                totalSalesSum += Number(item.sales) || 0;
+                totalOwnerSum += calc.ownerTotalReceive;
+                totalStoreSum += calc.storeTotalRevenue;
+
+                const tr = document.createElement('tr');
+                tr.className = 'border-b border-slate-100 hover:bg-slate-50 transition';
+
+                // 棚番号
+                const tdNo = document.createElement('td');
+                tdNo.className = 'p-3';
+                const inputNo = document.createElement('input');
+                inputNo.type = 'text';
+                inputNo.value = item.shelfNo;
+                inputNo.className = 'w-20 border border-slate-300 rounded px-2 py-1 text-xs font-bold';
+                inputNo.addEventListener('input', (e) => {
+                    shelves[index].shelfNo = e.target.value;
+                    saveData();
+                });
+                tdNo.appendChild(inputNo);
+
+                // 棚主名
+                const tdName = document.createElement('td');
+                tdName.className = 'p-3';
+                const inputName = document.createElement('input');
+                inputName.type = 'text';
+                inputName.value = item.ownerName;
+                inputName.className = 'w-28 border border-slate-300 rounded px-2 py-1 text-xs';
+                inputName.addEventListener('input', (e) => {
+                    shelves[index].ownerName = e.target.value;
+                    saveData();
+                });
+                tdName.appendChild(inputName);
+
+                // 月額棚代
+                const tdFee = document.createElement('td');
+                tdFee.className = 'p-3';
+                const inputFee = document.createElement('input');
+                inputFee.type = 'number';
+                inputFee.value = item.fee;
+                inputFee.className = 'w-24 border border-slate-300 rounded px-2 py-1 text-xs';
+                inputFee.addEventListener('input', (e) => {
+                    shelves[index].fee = e.target.value;
+                    saveData();
+                    renderTable();
+                });
+                tdFee.appendChild(inputFee);
+
+                // 当月売上総額
+                const tdSales = document.createElement('td');
+                tdSales.className = 'p-3';
+                const inputSales = document.createElement('input');
+                inputSales.type = 'number';
+                inputSales.value = item.sales;
+                inputSales.className = 'w-28 border border-slate-300 rounded px-2 py-1 text-xs';
+                inputSales.addEventListener('input', (e) => {
+                    shelves[index].sales = e.target.value;
+                    saveData();
+                    renderTable();
+                });
+                tdSales.appendChild(inputSales);
+
+                // 販売手数料率
+                const tdRate = document.createElement('td');
+                tdRate.className = 'p-3';
+                const inputRate = document.createElement('input');
+                inputRate.type = 'number';
+                inputRate.value = item.rate;
+                inputRate.className = 'w-16 border border-slate-300 rounded px-2 py-1 text-xs';
+                inputRate.addEventListener('input', (e) => {
+                    shelves[index].rate = e.target.value;
+                    saveData();
+                    renderTable();
+                });
+                tdRate.appendChild(inputRate);
+
+                // 棚主受取額（計算結果）
+                const tdOwnerRes = document.createElement('td');
+                tdOwnerRes.className = 'p-3 font-bold text-emerald-600';
+                tdOwnerRes.textContent = calc.ownerTotalReceive.toLocaleString() + ' 円';
+
+                // 店舗取り分（計算結果）
+                const tdStoreRes = document.createElement('td');
+                tdStoreRes.className = 'p-3 font-bold text-slate-800';
+                tdStoreRes.textContent = calc.storeTotalRevenue.toLocaleString() + ' 円';
+
+                // 削除ボタン
+                const tdAction = document.createElement('td');
+                tdAction.className = 'p-3 text-center';
+                const deleteBtn = document.createElement('button');
+                deleteBtn.className = 'text-red-500 hover:text-red-700 p-1 rounded transition';
+                deleteBtn.innerHTML = '<i class="fa-solid fa-trash-can"></i>';
+                deleteBtn.addEventListener('click', () => {
+                    shelves.splice(index, 1);
+                    saveData();
+                    renderTable();
+                });
+                tdAction.appendChild(deleteBtn);
+
+                tr.appendChild(tdNo);
+                tr.appendChild(tdName);
+                tr.appendChild(tdFee);
+                tr.appendChild(tdSales);
+                tr.appendChild(tdRate);
+                tr.appendChild(tdOwnerRes);
+                tr.appendChild(tdStoreRes);
+                tr.appendChild(tdAction);
+
+                tbody.appendChild(tr);
+            });
+
+            summaryCount.textContent = shelves.length + ' 棚';
+            summaryTotalSales.textContent = totalSalesSum.toLocaleString() + ' 円';
+            summaryTotalOwner.textContent = totalOwnerSum.toLocaleString() + ' 円';
+            summaryTotalStore.textContent = totalStoreSum.toLocaleString() + ' 円';
+        }
+
+        // 棚主追加ボタン
+        document.getElementById('add-row-btn').addEventListener('click', () => {
+            shelves.push({
+                id: Date.now().toString(),
+                shelfNo: 'C-01',
+                ownerName: '新規棚主',
+                fee: 3000,
+                sales: 10000,
+                rate: 20
+            });
+            saveData();
+            renderTable();
+        });
+
+        // 初期化ボタン
+        document.getElementById('reset-data-btn').addEventListener('click', () => {
+            if (confirm('データを初期状態に戻しますか？')) {
+                shelves = JSON.parse(JSON.stringify(defaultShelves));
+                saveData();
+                renderTable();
+            }
+        });
+
+        // URLコピー機能
+        document.getElementById('copy-url-btn').addEventListener('click', () => {
+            navigator.clipboard.writeText(window.location.href).then(() => {
+                alert('現在の専用URLをクリップボードにコピーしました！');
+            }).catch(() => {
+                alert('URLのコピーに失敗しました。ブラウザのアドレスバーからコピーしてください。');
+            });
+        });
+
+        // CSV出力機能 (BOM付きUTF-8)
+        document.getElementById('export-csv-btn').addEventListener('click', () => {
+            let csvContent = "\uFEFF棚番号,棚主名,月額棚代,当月売上総額,販売手数料率(%),棚主受取額,店舗取り分\n";
+            shelves.forEach(item => {
+                const calc = calculateShelfRow(item.fee, item.sales, item.rate);
+                csvContent += `"${item.shelfNo}","${item.ownerName}",${item.fee},${item.sales},${item.rate},${calc.ownerTotalReceive},${calc.storeTotalRevenue}\n`;
+            });
+
+            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `share_store_report_${new Date().toISOString().slice(0,10)}.csv`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        });
+
+        // 初期ロード実行
+        loadData();
+        renderTable();
+    </script>
+</body>
+</html>
