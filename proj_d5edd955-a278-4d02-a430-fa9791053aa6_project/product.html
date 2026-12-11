@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head><script async src="https://www.googletagmanager.com/gtag/js?id=G-5CN8X87Q8W"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-5CN8X87Q8W");document.addEventListener("click",function(e){var a=e.target.closest("a");if(a&&a.href&&a.href.indexOf("stripe.com")!==-1){gtag("event","begin_checkout",{item_name:"proj_d5edd955-a278-4d02-a430-fa9791053aa6_project",value:1480,currency:"JPY"});}});</script><script>(function(){var p=new URLSearchParams(window.location.search),k=p.get("key"),s="vf_unlocked_proj_d5edd955-a278-4d02-a430-fa9791053aa6_project";if(k==="5j6r508wjon0f3hbtj5xc7"){var f=localStorage.getItem(s)!=="true";localStorage.setItem(s,"true");if(f&&typeof gtag==="function"){gtag("event","first_product_access",{item_name:"proj_d5edd955-a278-4d02-a430-fa9791053aa6_project"});}}else if(localStorage.getItem(s)!=="true"){document.documentElement.innerHTML="<body style=\"background:#0f172a;color:#f8fafc;font-family:sans-serif;display:flex;align-items:center;justify-content:center;height:100vh;margin:0\"><div style=\"text-align:center;padding:2rem;border:1px solid #334155;border-radius:1rem;max-width:420px\"><h2>購入者専用ページ</h2><p style=\"color:#94a3b8;font-size:.9rem\">購入完了後の正規リダイレクトからのみアクセス可能です。</p><a href=\"https://deguchry112445-cell.github.io/ai-venture-factory/proj_d5edd955-a278-4d02-a430-fa9791053aa6_project/\" style=\"display:inline-block;margin-top:1rem;padding:.6rem 1.2rem;background:#3b82f6;color:#fff;text-decoration:none;border-radius:.5rem\">販売ページへ戻る</a></div></body>";window.stop();}})();</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>個人麻雀店専用 卓代・ゲーム代動的按分計算機【完全版】 | Venture Factory</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-slate-900 text-slate-100 font-sans antialiased selection:bg-emerald-500 selection:text-slate-900">
+
+    <!-- 重要警告バー -->
+    <div class="bg-emerald-600 text-slate-950 font-bold px-4 py-2.5 text-xs text-center sticky top-0 z-50 shadow-md flex flex-col sm:flex-row items-center justify-center gap-3">
+        <span>【重要】次回以降もこの完全版を利用するため、必ずこのページをブックマークするか専用URLをコピーして保管してください。</span>
+        <button id="copy-url-btn" class="bg-slate-950 text-emerald-400 hover:bg-slate-900 px-3 py-1 rounded text-xs transition">
+            <i class="fa-solid fa-copy mr-1"></i> 現在の専用URLをコピー
+        </button>
+    </div>
+
+    <header class="bg-slate-900/80 border-b border-slate-800 py-4">
+        <div class="max-w-6xl mx-auto px-4 flex items-center justify-between">
+            <h1 class="text-lg font-extrabold flex items-center gap-2">
+                <i class="fa-solid fa-calculator text-emerald-400"></i> 卓代・ゲーム代動的按分計算機 <span class="text-xs px-2 py-0.5 bg-emerald-500/20 text-emerald-400 rounded">完全版</span>
+            </h1>
+            <div class="text-xs text-slate-400">
+Venture Factory
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4 py-8 space-y-8">
+
+        <!-- 入力コントロールパネル -->
+        <div class="grid lg:grid-cols-3 gap-6">
+            <div class="bg-slate-800 border border-slate-700 rounded-2xl p-6 lg:col-span-1 space-y-4">
+                <h2 class="font-bold text-base mb-2 flex items-center gap-2">
+                    <i class="fa-solid fa-sliders text-emerald-400"></i> 基本料金設定
+                </h2>
+                <div>
+                    <label class="block text-xs text-slate-400 mb-1">総ベース料金（卓代など総額・円）</label>
+                    <input type="number" id="input-base-fee" value="12000" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-100 focus:outline-none focus:border-emerald-500">
+                </div>
+                <div>
+                    <label class="block text-xs text-slate-400 mb-1">共通追加費用（全額または別途按分対象外・円）</label>
+                    <input type="number" id="input-common-extra" value="0" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-100 focus:outline-none focus:border-emerald-500">
+                </div>
+                <div class="pt-2">
+                    <button id="save-settings-btn" class="w-full py-2 bg-slate-700 hover:bg-slate-600 text-xs font-semibold rounded-lg text-slate-200 transition">
+                        設定をブラウザに保存
+                    </button>
+                </div>
+            </div>
+
+            <!-- 参加者管理フォーム -->
+            <div class="bg-slate-800 border border-slate-700 rounded-2xl p-6 lg:col-span-2 space-y-4">
+                <div class="flex justify-between items-center">
+                    <h2 class="font-bold text-base flex items-center gap-2">
+                        <i class="fa-solid fa-users text-emerald-400"></i> 参加者リスト
+                    </h2>
+                    <button id="add-row-btn" class="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold rounded-lg transition">
+                        <i class="fa-solid fa-plus mr-1"></i> 参加者を追加
+                    </button>
+                </div>
+
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse text-sm">
+                        <thead>
+                            <tr class="border-b border-slate-700 text-slate-400 text-xs">
+                                <th class="py-2 px-2">名前 / 識別</th>
+                                <th class="py-2 px-2">滞在時間 (分)</th>
+                                <th class="py-2 px-2">個別追加 (円)</th>
+                                <th class="py-2 px-2 text-right">操作</th>
+                            </tr>
+                        </thead>
+                        <tbody id="participants-tbody">
+                            <!-- JSで動的生成 -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="flex justify-end gap-3 pt-4 border-t border-slate-700">
+                    <button id="clear-all-btn" class="px-4 py-2 bg-slate-700 hover:bg-slate-600 text-xs font-medium rounded-lg text-slate-300 transition">
+                        すべてクリア
+                    </button>
+                    <button id="calc-exec-btn" class="px-6 py-2 bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-sm font-bold rounded-lg transition shadow-lg shadow-emerald-500/20">
+                        按分計算を実行する
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 計算結果表示エリア -->
+        <div class="bg-slate-800 border border-slate-700 rounded-2xl p-6 space-y-4">
+            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+                <div>
+                    <h2 class="font-bold text-lg flex items-center gap-2">
+                        <i class="fa-solid fa-file-invoice-dollar text-emerald-400"></i> 精算按分結果一覧
+                    </h2>
+                    <p class="text-xs text-slate-400">※最大剰余法により端数のズレ（1円未満の切り捨てによる合計不一致）を完全に防止しています。</p>
+                </div>
+                <div class="flex gap-2">
+                    <button id="export-csv-btn" class="px-4 py-2 bg-slate-700 hover:bg-slate-600 text-xs font-bold rounded-lg text-emerald-400 transition flex items-center gap-1.5">
+                        <i class="fa-solid fa-file-arrow-down"></i> CSVダウンロード
+                    </button>
+                    <button id="save-history-btn" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold rounded-lg transition flex items-center gap-1.5">
+                        <i class="fa-solid fa-clock-rotate-left"></i> 履歴に保存
+                    </button>
+                </div>
+            </div>
+
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse text-sm">
+                    <thead>
+                        <tr class="border-b border-slate-700 text-slate-400 text-xs">
+                            <th class="py-3 px-3">参加者名</th>
+                            <th class="py-3 px-3">滞在時間</th>
+                            <th class="py-3 px-3">卓代按分額</th>
+                            <th class="py-3 px-3">個別追加費</th>
+                            <th class="py-3 px-3 text-right font-bold text-slate-200">ご請求合計</th>
+                        </tr>
+                    </thead>
+                    <tbody id="results-tbody">
+                        <tr>
+                            <td colspan="5" class="py-6 text-center text-slate-500 text-xs">「按分計算を実行する」を押すと結果が表示されます。</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div id="summary-box" class="bg-slate-900 border border-slate-700 rounded-xl p-4 flex flex-col sm:flex-row justify-between items-center text-sm hidden">
+                <div id="summary-text" class="text-slate-300 font-medium">
+                    総額: 0円
+                </div>
+                <div class="text-emerald-400 font-bold text-xs">
+                    ✅ 合計金額完全一致保証
+                </div>
+            </div>
+        </div>
+
+        <!-- 過去の計算履歴 -->
+        <div class="bg-slate-800 border border-slate-700 rounded-2xl p-6 space-y-4">
+            <div class="flex justify-between items-center">
+                <h2 class="font-bold text-base flex items-center gap-2">
+                    <i class="fa-solid history text-emerald-400"></i> 保存された精算履歴 (LocalStorage)
+                </h2>
+                <button id="clear-history-btn" class="text-xs text-slate-400 hover:text-red-400 transition">
+                    履歴をすべて削除
+                </button>
+            </div>
+            <div id="history-container" class="space-y-3">
+                <p class="text-xs text-slate-500">保存された履歴はありません。</p>
+            </div>
+        </div>
+
+    </main>
+
+    <footer class="bg-slate-950 py-12 border-t border-slate-800 text-xs text-slate-500 text-center">
+        <div class="max-w-6xl mx-auto px-4 space-y-2">
+            <p>※本ツールはセット麻雀の精算補助を目的としており、最終的な金銭授受の確認は店舗オーナー様ご自身の責任で行ってください。</p>
+            <p>&copy; 2026 Venture Factory. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- アプリケーションロジック -->
+    <script>
+        // ユーティリティ・計算純粋関数
+        function calculateProportional(baseFee, extraFee, participants) {
+            const totalGeneral = baseFee;
+            const validParticipants = participants.filter(p => p.time > 0);
+            const totalTime = validParticipants.reduce((sum, p) => sum + p.time, 0);
+            
+            if (totalTime <= 0 || validParticipants.length === 0) {
+                throw new Error("有効な滞在時間が入力されている参加者がいません。");
+            }
+
+            let allocatedBaseRaw = validParticipants.map(p => ({
+                ...p,
+                rawShare: (totalGeneral * p.time) / totalTime,
+                baseShare: Math.floor((totalGeneral * p.time) / totalTime)
+            }));
+
+            let currentSum = allocatedBaseRaw.reduce((sum, p) => sum + p.baseShare, 0);
+            let remainder = totalGeneral - currentSum;
+
+            // 最大剰余法
+            allocatedBaseRaw.sort((a, b) => (b.rawShare - b.baseShare) - (a.rawShare - a.baseShare));
+            for (let i = 0; i < remainder; i++) {
+                allocatedBaseRaw[i].baseShare += 1;
+            }
+
+            return allocatedBaseRaw.map(p => ({
+                id: p.id,
+                name: p.name,
+                time: p.time,
+                baseFee: p.baseShare,
+                extraFee: p.extra,
+                total: p.baseShare + p.extra
+            }));
+        }
+
+        // 状態管理
+        let participants = [
+            { id: 1, name: 'Aさん', time: 240, extra: 500 },
+            { id: 2, name: 'Bさん', time: 240, extra: 0 },
+            { id: 3, name: 'Cさん', time: 180, extra: 300 },
+            { id: 4, name: 'Dさん', time: 120, extra: 0 }
+        ];
+        let lastCalculatedResult = null;
+
+        // DOM要素
+        const tbody = document.getElementById('participants-tbody');
+        const resultsTbody = document.getElementById('results-tbody');
+        const summaryBox = document.getElementById('summary-box');
+        const summaryText = document.getElementById('summary-text');
+
+        function renderParticipants() {
+            tbody.innerHTML = '';
+            participants.forEach((p, index) => {
+                const tr = document.createElement('tr');
+                tr.className = 'border-b border-slate-700/50';
+
+                const tdName = document.createElement('td');
+                tdName.className = 'py-2 px-2';
+                const inputName = document.createElement('input');
+                inputName.type = 'text';
+                inputName.value = p.name;
+                inputName.className = 'w-full bg-slate-900 border border-slate-700 rounded px-2 py-1 text-sm text-slate-100 focus:outline-none focus:border-emerald-500';
+                inputName.addEventListener('input', (e) => { participants[index].name = e.target.value; });
+                tdName.appendChild(inputName);
+
+                const tdTime = document.createElement('td');
+                tdTime.className = 'py-2 px-2';
+                const inputTime = document.createElement('input');
+                inputTime.type = 'number';
+                inputTime.value = p.time;
+                inputTime.className = 'w-full bg-slate-900 border border-slate-700 rounded px-2 py-1 text-sm text-slate-100 focus:outline-none focus:border-emerald-500';
+                inputTime.addEventListener('input', (e) => { participants[index].time = parseFloat(e.target.value) || 0; });
+                tdTime.appendChild(inputTime);
+
+                const tdExtra = document.createElement('td');
+                tdExtra.className = 'py-2 px-2';
+                const inputExtra = document.createElement('input');
+                inputExtra.type = 'number';
+                inputExtra.value = p.extra;
+                inputExtra.className = 'w-full bg-slate-900 border border-slate-700 rounded px-2 py-1 text-sm text-slate-100 focus:outline-none focus:border-emerald-500';
+                inputExtra.addEventListener('input', (e) => { participants[index].extra = parseFloat(e.target.value) || 0; });
+                tdExtra.appendChild(inputExtra);
+
+                const tdAction = document.createElement('td');
+                tdAction.className = 'py-2 px-2 text-right';
+                const deleteBtn = document.createElement('button');
+                deleteBtn.className = 'text-slate-500 hover:text-red-400 p-1 transition';
+                deleteBtn.innerHTML = '<i class="fa-solid fa-trash"></i>';
+                deleteBtn.addEventListener('click', () => {
+                    participants.splice(index, 1);
+                    renderParticipants();
+                });
+                tdAction.appendChild(deleteBtn);
+
+                tr.appendChild(tdName);
+                tr.appendChild(tdTime);
+                tr.appendChild(tdExtra);
+                tr.appendChild(tdAction);
+                tbody.appendChild(tr);
+            });
+        }
+
+        document.getElementById('add-row-btn').addEventListener('click', () => {
+            participants.push({ id: Date.now(), name: `参加者${participants.length + 1}`, time: 180, extra: 0 });
+            renderParticipants();
+        });
+
+        document.getElementById('clear-all-btn').addEventListener('click', () => {
+            if (confirm('参加者リストをすべてクリアしますか？')) {
+                participants = [];
+                renderParticipants();
+            }
+        });
+
+        document.getElementById('calc-exec-btn').addEventListener('click', () => {
+            const baseFee = parseFloat(document.getElementById('input-base-fee').value) || 0;
+            const extraFee = parseFloat(document.getElementById('input-common-extra').value) || 0;
+
+            resultsTbody.innerHTML = '';
+            try {
+                const results = calculateProportional(baseFee, extraFee, participants);
+                lastCalculatedResult = results;
+
+                let grandTotal = 0;
+                results.forEach(r => {
+                    grandTotal += r.total;
+                    const tr = document.createElement('tr');
+                    tr.className = 'border-b border-slate-700/50';
+
+                    const td1 = document.createElement('td'); td1.className = 'py-3 px-3 font-medium'; td1.textContent = r.name;
+                    const td2 = document.createElement('td'); td2.className = 'py-3 px-3 text-slate-400'; td2.textContent = `${r.time} 分`;
+                    const td3 = document.createElement('td'); td3.className = 'py-3 px-3'; td3.textContent = `${r.baseFee.toLocaleString()} 円`;
+                    const td4 = document.createElement('td'); td4.className = 'py-3 px-3'; td4.textContent = `${r.extraFee.toLocaleString()} 円`;
+                    const td5 = document.createElement('td'); td5.className = 'py-3 px-3 text-right font-bold text-emerald-400'; td5.textContent = `${r.total.toLocaleString()} 円`;
+
+                    tr.appendChild(td1);
+                    tr.appendChild(td2);
+                    tr.appendChild(td3);
+                    tr.appendChild(td4);
+                    tr.appendChild(td5);
+                    resultsTbody.appendChild(tr);
+                });
+
+                summaryBox.classList.remove('hidden');
+                summaryText.textContent = `ベース総額: ${baseFee.toLocaleString()}円 / 参加者総負担額合計: ${grandTotal.toLocaleString()}円`;
+
+            } catch (e) {
+                const tr = document.createElement('tr');
+                const td = document.createElement('td');
+                td.colSpan = 5;
+                td.className = 'py-4 text-center text-red-400 text-xs';
+                td.textContent = '計算エラー: ' + e.message;
+                tr.appendChild(td);
+                resultsTbody.appendChild(tr);
+                summaryBox.classList.add('hidden');
+            }
+        });
+
+        // CSVダウンロード (BOM付きUTF-8)
+        document.getElementById('export-csv-btn').addEventListener('click', () => {
+            if (!lastCalculatedResult) {
+                alert('先に計算を実行してください。');
+                return;
+            }
+            let csv = '\uFEFF名前,滞在時間(分),卓代按分額(円),個別追加費(円),請求合計(円)\n';
+            lastCalculatedResult.forEach(r => {
+                csv += `"${r.name}",${r.time},${r.baseFee},${r.extraFee},${r.total}\n`;
+            });
+            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `mahjong_seisan_${new Date().toISOString().slice(0,10)}.csv`;
+            a.click();
+            URL.revokeObjectURL(url);
+        });
+
+        // LocalStorage 履歴保存
+        document.getElementById('save-history-btn').addEventListener('click', () => {
+            if (!lastCalculatedResult) {
+                alert('保存する計算結果がありません。');
+                return;
+            }
+            const history = JSON.parse(localStorage.getItem('mahjong_calc_history') || '[]');
+            history.unshift({
+                date: new Date().toLocaleString(),
+                results: lastCalculatedResult
+            });
+            if (history.length > 10) history.pop();
+            localStorage.setItem('mahjong_calc_history', JSON.stringify(history));
+            renderHistory();
+            alert('計算結果を履歴に保存しました。');
+        });
+
+        function renderHistory() {
+            const container = document.getElementById('history-container');
+            const history = JSON.parse(localStorage.getItem('mahjong_calc_history') || '[]');
+            if (history.length === 0) {
+                container.innerHTML = '<p class="text-xs text-slate-500">保存された履歴はありません。</p>';
+                return;
+            }
+            container.innerHTML = '';
+            history.forEach((h, idx) => {
+                const div = document.createElement('div');
+                div.className = 'bg-slate-900 border border-slate-700/60 rounded-xl p-3 text-xs flex justify-between items-center';
+                
+                const totalSum = h.results.reduce((s, r) => s + r.total, 0);
+                const info = document.createElement('div');
+                info.textContent = `${h.date} - 参加者数: ${h.results.length}名 / 総額: ${totalSum.toLocaleString()}円`;
+                
+                const btnContainer = document.createElement('div');
+                const loadBtn = document.createElement('button');
+                loadBtn.className = 'px-2.5 py-1 bg-slate-800 hover:bg-slate-700 text-emerald-400 rounded transition mr-2';
+                loadBtn.textContent = '読込';
+                loadBtn.addEventListener('click', () => {
+                    participants = h.results.map(r => ({ id: Math.random(), name: r.name, time: r.time, extra: r.extraFee }));
+                    renderParticipants();
+                    alert('履歴のデータを入力欄に読み込みました。');
+                });
+                btnContainer.appendChild(loadBtn);
+
+                div.appendChild(info);
+                div.appendChild(btnContainer);
+                container.appendChild(div);
+            });
+        }
+
+        document.getElementById('clear-history-btn').addEventListener('click', () => {
+            if (confirm('すべての履歴を削除しますか？')) {
+                localStorage.removeItem('mahjong_calc_history');
+                renderHistory();
+            }
+        });
+
+        // URLコピー機能
+        document.getElementById('copy-url-btn').addEventListener('click', () => {
+            navigator.clipboard.writeText(window.location.href).then(() => {
+                alert('現在の専用URLをクリップボードにコピーしました！次回以降アクセスする際にご利用ください。');
+            });
+        });
+
+        // 初期レンダリング
+        renderParticipants();
+        renderHistory();
+    </script>
+</body>
+</html>
