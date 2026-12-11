@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head><script async src="https://www.googletagmanager.com/gtag/js?id=G-5CN8X87Q8W"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-5CN8X87Q8W");document.addEventListener("click",function(e){var a=e.target.closest("a");if(a&&a.href&&a.href.indexOf("stripe.com")!==-1){gtag("event","begin_checkout",{item_name:"proj_2dba6e62-bfcb-4112-a4dc-9e102c1ba00a_project",value:1480,currency:"JPY"});}});</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>個人サウナ専用 貸切枠別・薪燃料費動的計算機</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-slate-950 text-slate-100 font-sans antialiased selection:bg-amber-500 selection:text-slate-950">
+    <!-- ヘッダー -->
+    <header class="border-b border-slate-800 bg-slate-950/80 backdrop-blur sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <a href="../" class="text-xs text-slate-400 hover:text-amber-400 transition flex items-center gap-2">
+                <i class="fa-solid fa-arrow-left"></i> ツール一覧へ戻る
+            </a>
+            <span class="text-xs font-semibold uppercase tracking-widest text-amber-500 bg-amber-500/10 px-3 py-1 rounded-full border border-amber-500/20">TRK-A / Venture Factory</span>
+        </div>
+    </header>
+
+    <!-- ヒーローセクション -->
+    <section class="relative overflow-hidden pt-16 pb-24">
+        <div class="absolute inset-0 bg-[radial-gradient(ellipse_80%_80%_at_50%_-20%,rgba(245,158,11,0.15),rgba(255,255,255,0))]"></div>
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+            <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-slate-900 border border-slate-800 text-amber-400 text-xs font-medium mb-6">
+                <i class="fa-solid fa-triangle-exclamation"></i> 開業1〜3年目の共同経営者の「薪代トラブル」を防ぐ防衛ツール
+            </div>
+            <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight text-white mb-6 leading-tight">
+                薪の重さと利用時間を入れるだけ。<br>
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 to-orange-500">サウナ共同経営の薪代トラブルを3秒でゼロにする</span>按分計算機
+            </h1>
+            <p class="text-lg sm:text-xl text-slate-400 mb-10 max-w-2xl mx-auto">
+                乾燥度・仕入れ単価・利用時間に応じた複雑な燃料費按分をブラウザ完結で完全自動化。Excel計算ミスや不信感を一刀両断します。
+            </p>
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="https://buy.stripe.com/7sY14ncAvehW2aa9RHeQM18" class="w-full sm:w-auto px-8 py-4 bg-gradient-to-r from-amber-500 to-orange-600 text-slate-950 font-bold rounded-xl shadow-lg shadow-amber-500/25 hover:opacity-90 transition flex items-center justify-center gap-3 text-lg">
+                    <i class="fa-solid fa-bolt"></i> 今すぐ導入する (1,480円)
+                </a>
+                <a href="#demo" class="w-full sm:w-auto px-8 py-4 bg-slate-900 border border-slate-800 text-slate-300 font-semibold rounded-xl hover:bg-slate-800 transition flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-play"></i> 無料デモを試す
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 無料ライブ体験デモ枠 -->
+    <section id="demo" class="py-16 bg-slate-900/50 border-y border-slate-800">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-10">
+                <h2 class="text-2xl sm:text-3xl font-bold text-white mb-3">無料ライブ体験デモ</h2>
+                <p class="text-slate-400 text-sm">登録不要。実際の計算ロジックと端数調整（最大剰余法）の精度を今すぐお試しください。</p>
+            </div>
+
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 sm:p-8 shadow-2xl">
+                <div class="flex justify-end mb-6">
+                    <button id="demo-sample-btn" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-amber-400 text-xs font-semibold rounded-lg border border-slate-700 transition flex items-center gap-2">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i> サンプルデータを自動入力して試す
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
+                    <div>
+                        <label class="block text-xs font-medium text-slate-400 mb-1">薪総重量 (kg)</label>
+                        <input type="number" id="demo-weight" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-4 py-2.5 text-white text-sm focus:outline-none focus:border-amber-500" value="50">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-slate-400 mb-1">薪総仕入値 (円)</label>
+                        <input type="number" id="demo-total-cost" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-4 py-2.5 text-white text-sm focus:outline-none focus:border-amber-500" value="15000">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-slate-400 mb-1">乾燥度補正係数 (%)</label>
+                        <input type="number" id="demo-dry-rate" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-4 py-2.5 text-white text-sm focus:outline-none focus:border-amber-500" value="100">
+                    </div>
+                </div>
+
+                <div class="border-t border-slate-800 pt-6 mb-6">
+                    <h3 class="text-sm font-semibold text-slate-300 mb-4">貸切枠・利用者別データ</h3>
+                    <div id="demo-slots-container" class="space-y-3">
+                        <!-- 動的挿入 -->
+                    </div>
+                    <button id="demo-add-slot" class="mt-4 text-xs text-amber-400 hover:text-amber-300 font-semibold flex items-center gap-1">
+                        <i class="fa-solid fa-plus"></i> 枠を追加する
+                    </button>
+                </div>
+
+                <div class="bg-slate-950 rounded-xl p-5 border border-slate-800 mb-6">
+                    <div class="flex justify-between items-center mb-2">
+                        <span class="text-sm text-slate-400">計算結果サマリー</span>
+                        <span id="demo-calc-status" class="text-xs text-emerald-400 font-medium"><i class="fa-solid fa-check-circle"></i> 合計一致保証</span>
+                    </div>
+                    <div id="demo-results" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <!-- 結果出力 -->
+                    </div>
+                </div>
+
+                <!-- ロックされた機能群 -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4 border-t border-slate-800">
+                    <button onclick="location.href='https://buy.stripe.com/7sY14ncAvehW2aa9RHeQM18'" class="p-3 bg-slate-950/60 border border-dashed border-slate-700 rounded-xl text-slate-400 text-xs font-medium hover:border-amber-500 hover:text-amber-400 transition flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-lock text-amber-500"></i> CSV出力 (完全版限定)
+                    </button>
+                    <button onclick="location.href='https://buy.stripe.com/7sY14ncAvehW2aa9RHeQM18'" class="p-3 bg-slate-950/60 border border-dashed border-slate-700 rounded-xl text-slate-400 text-xs font-medium hover:border-amber-500 hover:text-amber-400 transition flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-lock text-amber-500"></i> 履歴保存 (完全版限定)
+                    </button>
+                    <button onclick="location.href='https://buy.stripe.com/7sY14ncAvehW2aa9RHeQM18'" class="p-3 bg-slate-950/60 border border-dashed border-slate-700 rounded-xl text-slate-400 text-xs font-medium hover:border-amber-500 hover:text-amber-400 transition flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-lock text-amber-500"></i> 一括処理 (完全版限定)
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 特徴とメリット -->
+    <section class="py-20">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-bold text-white mb-4">なぜ、共同経営者にこのツールが必要なのか？</h2>
+                <p class="text-slate-400">Excelでの手計算やどんぶり勘定が招くリスクを完全に排除します。</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-slate-900/60 border border-slate-800 rounded-2xl p-6">
+                    <div class="w-12 h-12 bg-amber-500/10 rounded-xl flex items-center justify-center text-amber-400 text-xl mb-4 border border-amber-500/20">
+                        <i class="fa-solid fa-scale-balanced"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">1円のズレも生まない公平按分</h3>
+                    <p class="text-sm text-slate-400">最大剰余法アルゴリズムを搭載。利用時間や消費量に基づく複雑な按分計算でも、合計金額との差異を100%防止し、不信感を生まません。</p>
+                </div>
+                <div class="bg-slate-900/60 border border-slate-800 rounded-2xl p-6">
+                    <div class="w-12 h-12 bg-amber-500/10 rounded-xl flex items-center justify-center text-amber-400 text-xl mb-4 border border-amber-500/20">
+                        <i class="fa-solid fa-bolt"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">計算時間わずか3秒</h3>
+                    <p class="text-sm text-slate-400">毎月の月末締め業務でエクセルの数式エラーに悩む必要はゼロ。数値を入力した瞬間に明細が即座に確定します。</p>
+                </div>
+                <div class="bg-slate-900/60 border border-slate-800 rounded-2xl p-6">
+                    <div class="w-12 h-12 bg-amber-500/10 rounded-xl flex items-center justify-center text-amber-400 text-xl mb-4 border border-amber-500/20">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">完全ブラウザ完結の安心設計</h3>
+                    <p class="text-sm text-slate-400">サーバーに経営データを一切送信しません。入力データはあなたのブラウザ内にのみ安全に保存されます。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 価格セクション -->
+    <section class="py-20 bg-slate-900/40 border-t border-slate-800">
+        <div class="max-w-xl mx-auto px-4 text-center">
+            <h2 class="text-3xl font-bold text-white mb-6">トラブル防衛費としての投資</h2>
+            <div class="bg-slate-900 border border-amber-500/30 rounded-3xl p-8 relative overflow-hidden shadow-2xl">
+                <div class="absolute top-0 right-0 bg-amber-500 text-slate-950 text-xs font-extrabold px-4 py-1.5 rounded-bl-xl">買い切り型</div>
+                <p class="text-slate-400 text-sm mb-4">個人サウナ専用 貸切枠別・薪燃料費動的計算機 完全版</p>
+                <div class="text-4xl sm:text-5xl font-black text-white mb-6">1,480円 <span class="text-sm font-normal text-slate-400">(税込)</span></div>
+                <ul class="text-sm text-slate-300 space-y-3 mb-8 text-left max-w-xs mx-auto">
+                    <li class="flex items-center gap-2"><i class="fa-solid fa-check text-amber-500"></i> 制限なしの完全版Webアプリ利用権</li>
+                    <li class="flex items-center gap-2"><i class="fa-solid fa-check text-amber-500"></i> ブラウザ自動データ保存 (localStorage)</li>
+                    <li class="flex items-center gap-2"><i class="fa-solid fa-check text-amber-500"></i> BOM付きUTF-8 CSV一括出力</li>
+                    <li class="flex items-center gap-2"><i class="fa-solid fa-check text-amber-500"></i> 追加料金なし・アップデート永続無料</li>
+                </ul>
+                <a href="https://buy.stripe.com/7sY14ncAvehW2aa9RHeQM18" class="block w-full py-4 bg-gradient-to-r from-amber-500 to-orange-600 text-slate-950 font-bold rounded-xl shadow-lg shadow-amber-500/25 hover:opacity-90 transition text-lg">
+                    今すぐ手に入れる
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- フッター -->
+    <footer class="border-t border-slate-800 py-12 text-center text-xs text-slate-500">
+        <div class="max-w-7xl mx-auto px-4 space-y-3">
+            <p>特定商取引法に基づく表記は決済画面（Stripe）にてご確認いただけます。</p>
+            <p>&copy; 2026 Venture Factory. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // 純粋計算ロジック＆最大剰余法
+        function calculateSplit(totalWeight, totalCost, dryRate, slots) {
+            const safeWeight = Math.max(0, Number(totalWeight) || 0);
+            const safeCost = Math.max(0, Number(totalCost) || 0);
+            const safeDry = Math.max(1, Number(dryRate) || 100) / 100;
+
+            let totalScore = 0;
+            const processedSlots = slots.map(slot => {
+                const weight = Math.max(0, Number(slot.weight) || 0);
+                const hours = Math.max(0, Number(slot.hours) || 0);
+                // スコア算出：重量 × 乾燥度補正 + 時間加重
+                const score = (weight * safeDry) + (hours * 2);
+                totalScore += score;
+                return { id: slot.id, name: slot.name, weight, hours, score };
+            });
+
+            if (totalScore === 0) {
+                return processedSlots.map(s => ({ ...s, cost: 0, percentage: 0 }));
+            }
+
+            let allocatedSum = 0;
+            const rawAllocations = processedSlots.map(s => {
+                const exactCost = (s.score / totalScore) * safeCost;
+                const floorCost = Math.floor(exactCost);
+                allocatedSum += floorCost;
+                return {
+                    ...s,
+                    exactCost,
+                    cost: floorCost,
+                    fraction: exactCost - floorCost,
+                    percentage: (s.score / totalScore) * 100
+                };
+            });
+
+            // 最大剰余法による端数調整
+            let remainder = safeCost - allocatedSum;
+            rawAllocations.sort((a, b) => b.fraction - a.fraction);
+            for (let i = 0; i < remainder; i++) {
+                rawAllocations[i % rawAllocations.length].cost += 1;
+            }
+
+            // 元の順序に戻す
+            rawAllocations.sort((a, b) => a.id - b.id);
+            return rawAllocations;
+        }
+
+        // デモ用インタラクション
+        document.addEventListener('DOMContentLoaded', () => {
+            let demoSlots = [
+                { id: 1, name: 'A枠（土曜午前の部）', weight: 25, hours: 4 },
+                { id: 2, name: 'B枠（土曜夜の部）', weight: 25, hours: 4 }
+            ];
+
+            const container = document.getElementById('demo-slots-container');
+            const weightInput = document.getElementById('demo-weight');
+            const costInput = document.getElementById('demo-total-cost');
+            const dryInput = document.getElementById('demo-dry-rate');
+            const resultsContainer = document.getElementById('demo-results');
+            const addSlotBtn = document.getElementById('demo-add-slot');
+            const sampleBtn = document.getElementById('demo-sample-btn');
+
+            function renderDemoSlots() {
+                container.innerHTML = '';
+                demoSlots.forEach((slot, index) => {
+                    const div = document.createElement('div');
+                    div.className = 'flex items-center gap-3 bg-slate-950 p-3 rounded-xl border border-slate-800';
+                    div.innerHTML = `
+                        <input type="text" value="${slot.name}" data-id="${slot.id}" data-field="name" class="demo-slot-input flex-1 bg-slate-900 border border-slate-800 rounded px-3 py-1.5 text-xs text-white">
+                        <div class="flex items-center gap-1">
+                            <input type="number" value="${slot.weight}" data-id="${slot.id}" data-field="weight" class="demo-slot-input w-20 bg-slate-900 border border-slate-800 rounded px-2 py-1.5 text-xs text-white">
+                            <span class="text-xs text-slate-500">kg</span>
+                        </div>
+                        <div class="flex items-center gap-1">
+                            <input type="number" value="${slot.hours}" data-id="${slot.id}" data-field="hours" class="demo-slot-input w-16 bg-slate-900 border border-slate-800 rounded px-2 py-1.5 text-xs text-white">
+                            <span class="text-xs text-slate-500">h</span>
+                        </div>
+                        <button data-id="${slot.id}" class="demo-del-btn text-slate-500 hover:text-rose-400 p-1"><i class="fa-solid fa-trash"></i></button>
+                    `;
+                    container.appendChild(div);
+                });
+                updateDemoResults();
+            }
+
+            function updateDemoResults() {
+                const results = calculateSplit(weightInput.value, costInput.value, dryInput.value, demoSlots);
+                resultsContainer.innerHTML = '';
+                results.forEach(res => {
+                    const card = document.createElement('div');
+                    card.className = 'bg-slate-900 p-3 rounded-lg border border-slate-800 text-xs';
+                    card.innerHTML = `
+                        <div class="font-bold text-slate-200 mb-1">${escapeHtml(res.name)}</div>
+                        <div class="flex justify-between text-slate-400">
+                            <span>負担額: <strong class="text-amber-400 text-sm">¥${res.cost.toLocaleString()}</strong></span>
+                            <span>按分比率: ${res.percentage.toFixed(1)}%</span>
+                        </div>
+                    `;
+                    resultsContainer.appendChild(card);
+                });
+            }
+
+            function escapeHtml(str) {
+                return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+            }
+
+            container.addEventListener('input', (e) => {
+                if (e.target.classList.contains('demo-slot-input')) {
+                    const id = Number(e.target.dataset.id);
+                    const field = e.target.dataset.field;
+                    const slot = demoSlots.find(s => s.id === id);
+                    if (slot) {
+                        slot[field] = field === 'name' ? e.target.value : Number(e.target.value);
+                        updateDemoResults();
+                    }
+                }
+            });
+
+            container.addEventListener('click', (e) => {
+                if (e.target.closest('.demo-del-btn')) {
+                    const id = Number(e.target.closest('.demo-del-btn').dataset.id);
+                    if (demoSlots.length > 1) {
+                        demoSlots = demoSlots.filter(s => s.id !== id);
+                        renderDemoSlots();
+                    }
+                }
+            });
+
+            addSlotBtn.addEventListener('click', () => {
+                const newId = demoSlots.length > 0 ? Math.max(...demoSlots.map(s => s.id)) + 1 : 1;
+                demoSlots.push({ id: newId, name: `枠 ${newId}`, weight: 15, hours: 3 });
+                renderDemoSlots();
+            });
+
+            sampleBtn.addEventListener('click', () => {
+                weightInput.value = 80;
+                costInput.value = 24000;
+                dryInput.value = 95;
+                demoSlots = [
+                    { id: 1, name: '平日家族利用枠', weight: 20, hours: 3 },
+                    { id: 2, name: '週末共同経営者A枠', weight: 35, hours: 5 },
+                    { id: 3, name: '週末共同経営者B枠', weight: 25, hours: 4 }
+                ];
+                renderDemoSlots();
+            });
+
+            [weightInput, costInput, dryInput].forEach(input => {
+                input.addEventListener('input', updateDemoResults);
+            });
+
+            renderDemoSlots();
+        });
+    </script>
+</body>
+</html>
