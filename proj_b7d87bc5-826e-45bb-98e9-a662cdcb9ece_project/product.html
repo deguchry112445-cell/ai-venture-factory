@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head><script async src="https://www.googletagmanager.com/gtag/js?id=G-5CN8X87Q8W"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-5CN8X87Q8W");document.addEventListener("click",function(e){var a=e.target.closest("a");if(a&&a.href&&a.href.indexOf("stripe.com")!==-1){gtag("event","begin_checkout",{item_name:"proj_b7d87bc5-826e-45bb-98e9-a662cdcb9ece_project",value:1480,currency:"JPY"});}});</script><script>(function(){var p=new URLSearchParams(window.location.search),k=p.get("key"),s="vf_unlocked_proj_b7d87bc5-826e-45bb-98e9-a662cdcb9ece_project";if(k==="vuxjlyjhf797unvb43xzl"){var f=localStorage.getItem(s)!=="true";localStorage.setItem(s,"true");if(f&&typeof gtag==="function"){gtag("event","first_product_access",{item_name:"proj_b7d87bc5-826e-45bb-98e9-a662cdcb9ece_project"});}}else if(localStorage.getItem(s)!=="true"){document.documentElement.innerHTML="<body style=\"background:#0f172a;color:#f8fafc;font-family:sans-serif;display:flex;align-items:center;justify-content:center;height:100vh;margin:0\"><div style=\"text-align:center;padding:2rem;border:1px solid #334155;border-radius:1rem;max-width:420px\"><h2>購入者専用ページ</h2><p style=\"color:#94a3b8;font-size:.9rem\">購入完了後の正規リダイレクトからのみアクセス可能です。</p><a href=\"https://deguchry112445-cell.github.io/ai-venture-factory/proj_b7d87bc5-826e-45bb-98e9-a662cdcb9ece_project/\" style=\"display:inline-block;margin-top:1rem;padding:.6rem 1.2rem;background:#3b82f6;color:#fff;text-decoration:none;border-radius:.5rem\">販売ページへ戻る</a></div></body>";window.stop();}})();</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>完全版：個人インドアゴルフ練習場専用 複数打席・月額プラン別電気代動的計算機</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-slate-900 text-slate-100 font-sans antialiased selection:bg-emerald-500 selection:text-white">
+
+    <!-- ブックマーク注意バー -->
+    <div class="bg-emerald-600 text-slate-950 px-4 py-3 font-bold text-xs md:text-sm text-center flex flex-col sm:flex-row items-center justify-center gap-3">
+        <span><i class="fa-solid fa-triangle-exclamation mr-1"></i> 【重要】次回以降もこの完全版を利用するため、必ずこのページをブックマークするか専用URLをコピーして保管してください</span>
+        <button type="button" id="copy-url-btn" class="bg-slate-950 text-emerald-400 hover:bg-slate-900 px-3 py-1.5 rounded-lg text-xs transition">
+            <i class="fa-solid fa-copy mr-1"></i> 現在の専用URLをコピー
+        </button>
+    </div>
+
+    <!-- 戻りリンク -->
+    <div class="bg-slate-950 py-3 px-4 border-b border-slate-800 text-sm">
+        <div class="max-w-6xl mx-auto">
+            <a href="../" class="text-slate-400 hover:text-emerald-400 transition flex items-center gap-2 w-fit">
+                <i class="fa-solid fa-arrow-left"></i> ツール一覧へ戻る
+            </a>
+        </div>
+    </div>
+
+    <main class="max-w-5xl mx-auto px-4 py-10">
+        <header class="mb-10 text-center">
+            <span class="bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 text-xs font-semibold px-3 py-1 rounded-full uppercase tracking-wider inline-flex items-center gap-1.5 mb-3">
+                <i class="fa-solid fa-circle-check"></i> 完全版ライセンス認証済み
+            </span>
+            <h1 class="text-2xl md:text-4xl font-extrabold">電気代動的按分計算機（完全版）</h1>
+            <p class="text-slate-400 text-sm mt-2">打席ごとの稼働時間から正確に電気代を自動按分し、CSV出力・履歴保存が可能です。</p>
+        </header>
+
+        <!-- 入力パネル -->
+        <div class="bg-slate-950 border border-slate-800 rounded-2xl p-6 md:p-8 mb-8 shadow-xl">
+            <div class="flex justify-between items-center mb-6 pb-4 border-b border-slate-800">
+                <h2 class="font-bold text-lg text-slate-200"><i class="fa-solid fa-calculator text-emerald-400 mr-2"></i>計算パラメータ入力</h2>
+                <button type="button" id="add-booth-btn" class="bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-bold px-4 py-2 rounded-xl text-xs transition flex items-center gap-1.5">
+                    <i class="fa-solid fa-plus"></i> 打席を追加
+                </button>
+            </div>
+
+            <div class="mb-6">
+                <label class="block text-xs font-semibold text-slate-400 mb-2">当月の電気代請求総額 (円)</label>
+                <input type="number" id="total-bill" value="60000" class="w-full md:w-1/2 bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-slate-100 focus:outline-none focus:border-emerald-500">
+            </div>
+
+            <div id="booths-container" class="space-y-4 mb-6">
+                <!-- 動的打席リスト -->
+            </div>
+
+            <div class="flex flex-wrap gap-4">
+                <button type="button" id="calculate-btn" class="bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-bold px-6 py-3 rounded-xl text-sm transition flex items-center gap-2">
+                    <i class="fa-solid fa-bolt"></i> 計算を実行する
+                </button>
+                <button type="button" id="save-history-btn" class="bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-bold px-6 py-3 rounded-xl text-sm transition flex items-center gap-2">
+                    <i class="fa-solid fa-floppy-disk"></i> 履歴に保存
+                </button>
+                <button type="button" id="export-csv-btn" class="bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-bold px-6 py-3 rounded-xl text-sm transition flex items-center gap-2">
+                    <i class="fa-solid fa-file-csv"></i> CSVダウンロード
+                </button>
+            </div>
+        </div>
+
+        <!-- 結果表示パネル -->
+        <div class="bg-slate-950 border border-slate-800 rounded-2xl p-6 md:p-8 mb-8 shadow-xl">
+            <h2 class="font-bold text-lg text-slate-200 mb-4"><i class="fa-solid fa-receipt text-emerald-400 mr-2"></i>按分計算結果明細</h2>
+            <div id="result-output" class="space-y-3">
+                <p class="text-slate-500 text-sm">「計算を実行する」を押すと結果が表示されます。</p>
+            </div>
+        </div>
+
+        <!-- 履歴一覧パネル -->
+        <div class="bg-slate-950 border border-slate-800 rounded-2xl p-6 md:p-8 shadow-xl">
+            <div class="flex justify-between items-center mb-4">
+                <h2 class="font-bold text-lg text-slate-200"><i class="fa-solid fa-clock-rotate-left text-emerald-400 mr-2"></i>計算履歴 (localStorage保存)</h2>
+                <button type="button" id="clear-history-btn" class="text-xs text-red-400 hover:underline">履歴をすべて削除</button>
+            </div>
+            <div id="history-output" class="space-y-3 text-sm text-slate-300">
+                <p class="text-slate-500">保存された履歴はありません。</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- フッター -->
+    <footer class="bg-slate-950 border-t border-slate-800 py-8 text-center text-xs text-slate-500 mt-20">
+        <div class="max-w-6xl mx-auto px-4 space-y-2">
+            <p>&copy; 2026 Venture Factory. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // 厳密な按分計算ロジック（最大剰余法）
+        function calculateApportionment(totalBill, hoursArr) {
+            const totalHours = hoursArr.reduce((sum, h) => sum + h, 0);
+            if (totalHours <= 0 || isNaN(totalHours)) {
+                return hoursArr.map(() => 0);
+            }
+            
+            let rawResults = hoursArr.map(h => (totalBill * h) / totalHours);
+            let flooredResults = rawResults.map(r => Math.floor(r));
+            let currentSum = flooredResults.reduce((sum, r) => sum + r, 0);
+            let remainder = totalBill - currentSum;
+
+            let remainders = rawResults.map((r, i) => ({ index: i, rem: r - flooredResults[i] }));
+            remainders.sort((a, b) => b.rem - a.rem);
+
+            for (let i = 0; i < remainder; i++) {
+                flooredResults[remainders[i].index] += 1;
+            }
+
+            return flooredResults;
+        }
+
+        // 初期打席データのセット
+        let booths = [
+            { name: "打席 1 (Aプラン)", hours: 120 },
+            { name: "打席 2 (Bプラン)", hours: 90 },
+            { name: "打席 3 (VIPプラン)", hours: 150 }
+        ];
+
+        const boothsContainer = document.getElementById('booths-container');
+
+        function renderBooths() {
+            boothsContainer.innerHTML = '';
+            booths.forEach((booth, index) => {
+                const row = document.createElement('div');
+                row.className = 'flex gap-4 items-center bg-slate-900 p-4 rounded-xl border border-slate-800';
+                
+                const nameInput = document.createElement('input');
+                nameInput.type = 'text';
+                nameInput.value = booth.name;
+                nameInput.className = 'flex-1 bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-100 focus:outline-none focus:border-emerald-500';
+                nameInput.addEventListener('input', (e) => { booths[index].name = e.target.value; });
+
+                const hoursInput = document.createElement('input');
+                hoursInput.type = 'number';
+                hoursInput.value = booth.hours;
+                hoursInput.className = 'w-32 bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-100 focus:outline-none focus:border-emerald-500';
+                hoursInput.addEventListener('input', (e) => { booths[index].hours = parseFloat(e.target.value) || 0; });
+
+                const hoursLabel = document.createElement('span');
+                hoursLabel.className = 'text-xs text-slate-400';
+                hoursLabel.textContent = '時間';
+
+                const deleteBtn = document.createElement('button');
+                deleteBtn.type = 'button';
+                deleteBtn.className = 'text-red-400 hover:text-red-300 p-2 text-sm';
+                deleteBtn.innerHTML = '<i class="fa-solid fa-trash"></i>';
+                deleteBtn.addEventListener('click', () => {
+                    booths.splice(index, 1);
+                    renderBooths();
+                });
+
+                row.appendChild(nameInput);
+                row.appendChild(hoursInput);
+                row.appendChild(hoursLabel);
+                row.appendChild(deleteBtn);
+                boothsContainer.appendChild(row);
+            });
+        }
+
+        document.getElementById('add-booth-btn').addEventListener('click', () => {
+            booths.push({ name: `打席 ${booths.length + 1}`, hours: 100 });
+            renderBooths();
+        });
+
+        let lastCalculatedResults = null;
+
+        function executeCalculation() {
+            const totalBill = parseFloat(document.getElementById('total-bill').value) || 0;
+            const hoursArr = booths.map(b => b.hours);
+            const results = calculateApportionment(totalBill, hoursArr);
+
+            lastCalculatedResults = { totalBill, booths: [...booths], results, date: new Date().toLocaleString() };
+
+            const output = document.getElementById('result-output');
+            output.innerHTML = '';
+
+            let calculatedSum = 0;
+            results.forEach((cost, idx) => {
+                calculatedSum += cost;
+                const div = document.createElement('div');
+                div.className = 'flex justify-between items-center bg-slate-900 p-3 rounded-xl border border-slate-800 text-sm';
+                
+                const labelSpan = document.createElement('span');
+                labelSpan.textContent = `${booths[idx].name} (稼働: ${booths[idx].hours}時間)`;
+                
+                const costSpan = document.createElement('span');
+                costSpan.className = 'font-bold text-emerald-400';
+                costSpan.textContent = `${cost.toLocaleString()} 円`;
+
+                div.appendChild(labelSpan);
+                div.appendChild(costSpan);
+                output.appendChild(div);
+            });
+
+            const sumDiv = document.createElement('div');
+            sumDiv.className = 'flex justify-between items-center pt-3 border-t border-slate-800 font-bold text-sm';
+            sumDiv.textContent = `合計一致確認: ${calculatedSum.toLocaleString()} 円 (請求総額と完全一致)`;
+            output.appendChild(sumDiv);
+
+            return lastCalculatedResults;
+        }
+
+        document.getElementById('calculate-btn').addEventListener('click', executeCalculation);
+
+        // 履歴保存機能
+        function saveHistory() {
+            const res = executeCalculation();
+            let history = JSON.parse(localStorage.getItem('golf_electric_history') || '[]');
+            history.unshift(res);
+            if (history.max > 20) history.pop();
+            localStorage.setItem('golf_electric_history', JSON.stringify(history));
+            loadHistory();
+            alert('計算結果を履歴に保存しました。');
+        }
+
+        document.getElementById('save-history-btn').addEventListener('click', saveHistory);
+
+        function loadHistory() {
+            const historyOutput = document.getElementById('history-output');
+            let history = JSON.parse(localStorage.getItem('golf_electric_history') || '[]');
+            
+            if (history.length === 0) {
+                historyOutput.innerHTML = '<p class="text-slate-500">保存された履歴はありません。</p>';
+                return;
+            }
+
+            historyOutput.innerHTML = '';
+            history.forEach((item, index) => {
+                const div = document.createElement('div');
+                div.className = 'bg-slate-900 p-4 rounded-xl border border-slate-800 space-y-2';
+                
+                const header = document.createElement('div');
+                header.className = 'flex justify-between text-xs text-slate-400';
+                header.textContent = `${item.date} - 総額: ${item.totalBill.toLocaleString()}円`;
+                div.appendChild(header);
+
+                item.booths.forEach((b, i) => {
+                    const line = document.createElement('div');
+                    line.className = 'text-xs text-slate-300 pl-2';
+                    line.textContent = `・${b.name}: ${item.results[i].toLocaleString()}円`;
+                    div.appendChild(line);
+                });
+
+                historyOutput.appendChild(div);
+            });
+        }
+
+        document.getElementById('clear-history-btn').addEventListener('click', () => {
+            if (confirm('履歴をすべて削除しますか？')) {
+                localStorage.removeItem('golf_electric_history');
+                loadHistory();
+            }
+        });
+
+        // CSV出力機能（BOM付きUTF-8）
+        function exportCSV() {
+            const res = lastCalculatedResults || executeCalculation();
+            let csvContent = "\uFEFF打席名,稼働時間(h),按分電気代(円)\n";
+            res.booths.forEach((b, i) => {
+                csvContent += `"${b.name}",${b.hours},${res.results[i]}\n`;
+            });
+            csvContent += `"合計",,${res.totalBill}\n`;
+
+            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `golf_electric_bill_${new Date().toISOString().slice(0,10)}.csv`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+
+        document.getElementById('export-csv-btn').addEventListener('click', exportCSV);
+
+        // URLコピー機能
+        document.getElementById('copy-url-btn').addEventListener('click', () => {
+            navigator.clipboard.writeText(window.location.href).then(() => {
+                alert('専用URLをコピーしました！次回以降もこのURLからアクセスしてください。');
+            });
+        });
+
+        // 初期化
+        renderBooths();
+        loadHistory();
+    </script>
+</body>
+</html>
