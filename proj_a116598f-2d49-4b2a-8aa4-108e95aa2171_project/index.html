@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head><script async src="https://www.googletagmanager.com/gtag/js?id=G-5CN8X87Q8W"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-5CN8X87Q8W");document.addEventListener("click",function(e){var a=e.target.closest("a");if(a&&a.href&&a.href.indexOf("stripe.com")!==-1){gtag("event","begin_checkout",{item_name:"proj_a116598f-2d49-4b2a-8aa4-108e95aa2171_project",value:1480,currency:"JPY"});}});</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>個人ライブ配信者専用 複数事務所・プラットフォーム別還元率動的計算機</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased font-sans">
+    <!-- ヘッダー -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <a href="../" class="text-sm text-slate-600 hover:text-slate-900 transition-colors flex items-center gap-1">
+                <i class="fa-solid fa-arrow-left"></i> ツール一覧へ戻る
+            </a>
+            <div class="font-bold text-slate-900">Venture Factory</div>
+        </div>
+    </header>
+
+    <!-- ヒーローセクション -->
+    <section class="py-16 md:py-24 bg-gradient-to-b from-white to-slate-100">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <span class="inline-block bg-indigo-100 text-indigo-700 text-xs font-semibold px-3 py-1 rounded-full uppercase tracking-wider mb-4">個人ライブ配信者専用ツール</span>
+            <h1 class="text-3xl md:text-5xl font-ext500 font-bold tracking-tight text-slate-900 mb-6">
+                複雑な還元率・手取り額を<br class="hidden sm:inline">30秒で正確に算出する専用計算ツール
+            </h1>
+            <p class="text-lg md:text-xl text-slate-600 mb-8 max-w-2xl mx-auto">
+                プラットフォームと事務所の数値を入力するだけ。毎月の給与明細の検算ミスをゼロにし、機会損失を防ぎます。
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <a href="#demo" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-4 px-8 rounded-xl shadow-lg hover:shadow-xl transition-all">
+                    無料でデモを試す <i class="fa-solid fa-arrow-down ml-2"></i>
+                </a>
+                <a href="https://buy.stripe.com/bJefZh6c70r64iiaVLeQM1c" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-4 px-8 rounded-xl shadow-lg hover:shadow-xl transition-all">
+                    今すぐ購入する (1,480円)
+                </a>
+            </div>
+            <p class="text-xs text-slate-500 mt-3">ブラウザ完結型・データ自動保存・CSV出力機能付き買い切りツール</p>
+        </div>
+    </section>
+
+    <!-- 無料ライブ体験デモ枠 -->
+    <section id="demo" class="py-16 bg-white border-y border-slate-200">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-10">
+                <h2 class="text-2xl font-bold text-slate-900 mb-2">無料ライブ体験デモ</h2>
+                <p class="text-slate-600">実際の計算ロジックをブラウザ上で今すぐお試しいただけます。</p>
+                <button type="button" id="sample-fill-btn" class="mt-4 bg-slate-200 hover:bg-slate-300 text-slate-700 text-sm font-semibold py-2 px-4 rounded-lg transition-colors">
+                    <i class="fa-solid fa-wand-magic-sparkles mr-1"></i> サンプルデータを自動入力して試す
+                </button>
+            </div>
+
+            <div class="bg-slate-50 border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-sm">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-6">
+                    <div>
+                        <label class="block text-sm font-medium text-slate-700 mb-2">プラットフォーム</label>
+                        <select id="demo-platform" class="w-full bg-white border border-slate-300 rounded-lg py-2.5 px-3 text-slate-800">
+                            <option value="TikTok">TikTok</option>
+                            <option value="17LIVE">17LIVE</option>
+                            <option value="Pococha">Pococha</option>
+                            <option value="その他">その他</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-slate-700 mb-2">総ギフト・報酬額 (円)</label>
+                        <input type="number" id="demo-amount" min="0" value="150000" class="w-full bg-white border border-slate-300 rounded-lg py-2.5 px-3 text-slate-800">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-slate-700 mb-2">事務所還元率 (%)</label>
+                        <input type="number" id="demo-rate" min="0" max="100" step="0.1" value="70" class="w-full bg-white border border-slate-300 rounded-lg py-2.5 px-3 text-slate-800">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-slate-700 mb-2">プラットフォーム手数料 (%)</label>
+                        <input type="number" id="demo-pf-fee" min="0" max="100" step="0.1" value="50" class="w-full bg-white border border-slate-300 rounded-lg py-2.5 px-3 text-slate-800">
+                    </div>
+                </div>
+
+                <div class="bg-white border border-slate-200 rounded-xl p-6 mb-6 text-center">
+                    <div class="text-sm text-slate-500 mb-1">算出された推定手取り額</div>
+                    <div id="demo-result" class="text-3xl sm:text-4xl font-ext500 font-bold text-indigo-600">¥0</div>
+                </div>
+
+                <!-- ロックされた機能 -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4 border-t border-slate-200">
+                    <button type="button" class="locked-btn bg-slate-200 text-slate-500 font-medium py-2.5 px-4 rounded-lg flex items-center justify-center gap-2 cursor-pointer">
+                        <i class="fa-solid fa-lock"></i> CSV出力
+                    </button>
+                    <button type="button" class="locked-btn bg-slate-200 text-slate-500 font-medium py-2.5 px-4 rounded-lg flex items-center justify-center gap-2 cursor-pointer">
+                        <i class="fa-solid fa-lock"></i> 履歴保存
+                    </button>
+                    <button type="button" class="locked-btn bg-slate-200 text-slate-500 font-medium py-2.5 px-4 rounded-lg flex items-center justify-center gap-2 cursor-pointer">
+                        <i class="fa-solid fa-lock"></i> 一括処理
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 価格セクション -->
+    <section id="purchase" class="py-20">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-3xl font-bold text-slate-900 mb-4">シンプルな買い切り価格</h2>
+            <p class="text-slate-600 mb-8">追加課金なし。一度のご購入で永続的にすべての機能をご利用いただけます。</p>
+            
+            <div class="bg-white border-2 border-indigo-600 rounded-3xl p-8 shadow-xl relative overflow-hidden">
+                <div class="absolute top-0 right-0 bg-indigo-600 text-white text-xs font-bold px-4 py-1.5 rounded-bl-xl">完全版</div>
+                <div class="text-4xl sm:text-5xl font-ext500 font-bold text-slate-900 mb-2">1,480<span class="text-lg font-normal text-slate-500">円（税込）</span></div>
+                <p class="text-sm text-slate-500 mb-8">買い切り型 / 永続利用可能</p>
+                
+                <ul class="text-left max-w-md mx-auto space-y-3 mb-8 text-slate-700">
+                    <li class="flex items-center gap-3"><i class="fa-solid fa-check text-emerald-500"></i> 複数プラットフォーム・事務所の動的計算</li>
+                    <li class="flex items-center gap-3"><i class="fa-solid fa-check text-emerald-500"></i> ブラウザ自動データ保存（LocalStorage）</li>
+                    <li class="flex items-center gap-3"><i class="fa-solid fa-check text-emerald-500"></i> BOM付きUTF-8 CSV一括エクスポート</li>
+                    <li class="flex items-center gap-3"><i class="fa-solid fa-check text-emerald-500"></i> ゼロ除算・負数・小数点以下の厳密な端数処理</li>
+                </ul>
+
+                <a href="https://buy.stripe.com/bJefZh6c70r64iiaVLeQM1c" class="block w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-4 rounded-xl shadow-lg hover:shadow-xl transition-all text-center">
+                    完全版を購入して今すぐ利用する
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- フッター -->
+    <footer class="bg-white border-t border-slate-200 py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-sm text-slate-500 space-y-2">
+            <p>特定商取引法に基づく表記は決済画面（Stripe）にてご確認いただけます。</p>
+            <p>&copy; 2026 Venture Factory. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // 純粋な計算ロジック関数
+        function calculateEarnings(amount, platformFeeRate, agencyRate) {
+            const validAmount = Math.max(0, Number(amount) || 0);
+            const validPfFeeRate = Math.min(100, Math.max(0, Number(platformFeeRate) || 0));
+            const validAgencyRate = Math.min(100, Math.max(0, Number(agencyRate) || 0));
+
+            // プラットフォーム手数料控除後の額
+            const afterPf = validAmount * (1 - validPfFeeRate / 100);
+            // 事務所還元率に基づく配信者の手取り額
+            const earnings = afterPf * (validAgencyRate / 100);
+
+            return Math.round(earnings);
+        }
+
+        // デモ連動
+        const demoAmount = document.getElementById('demo-amount');
+        const demoRate = document.getElementById('demo-rate');
+        const demoPfFee = document.getElementById('demo-pf-fee');
+        const demoResult = document.getElementById('demo-result');
+        const sampleFillBtn = document.getElementById('sample-fill-btn');
+
+        function updateDemo() {
+            const res = calculateEarnings(demoAmount.value, demoPfFee.value, demoRate.value);
+            demoResult.textContent = '¥' + res.toLocaleString();
+        }
+
+        [demoAmount, demoRate, demoPfFee].forEach(el => {
+            el.addEventListener('input', updateDemo);
+        });
+
+        sampleFillBtn.addEventListener('click', () => {
+            document.getElementById('demo-platform').value = 'TikTok';
+            demoAmount.value = '250000';
+            demoRate.value = '75';
+            demoPfFee.value = '50';
+            updateDemo();
+        });
+
+        updateDemo();
+
+        // ロックボタンクリック時のスムーズスクロール
+        document.querySelectorAll('.locked-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.getElementById('purchase').scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+    </script>
+</body>
+</html>
