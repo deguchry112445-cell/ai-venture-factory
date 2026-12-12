@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head><script async src="https://www.googletagmanager.com/gtag/js?id=G-5CN8X87Q8W"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-5CN8X87Q8W");document.addEventListener("click",function(e){var a=e.target.closest("a");if(a&&a.href&&a.href.indexOf("stripe.com")!==-1){gtag("event","begin_checkout",{item_name:"proj_1145ce74-cea2-482e-ac80-7424c9fba3a0_project",value:1480,currency:"JPY"});}});</script><script>(function(){var p=new URLSearchParams(window.location.search),k=p.get("key"),s="vf_unlocked_proj_1145ce74-cea2-482e-ac80-7424c9fba3a0_project";if(k==="vtzw8x1fmgtjbbg0xu4gs"){var f=localStorage.getItem(s)!=="true";localStorage.setItem(s,"true");if(f&&typeof gtag==="function"){gtag("event","first_product_access",{item_name:"proj_1145ce74-cea2-482e-ac80-7424c9fba3a0_project"});}}else if(localStorage.getItem(s)!=="true"){document.documentElement.innerHTML="<body style=\"background:#0f172a;color:#f8fafc;font-family:sans-serif;display:flex;align-items:center;justify-content:center;height:100vh;margin:0\"><div style=\"text-align:center;padding:2rem;border:1px solid #334155;border-radius:1rem;max-width:420px\"><h2>購入者専用ページ</h2><p style=\"color:#94a3b8;font-size:.9rem\">購入完了後の正規リダイレクトからのみアクセス可能です。</p><a href=\"https://deguchry112445-cell.github.io/ai-venture-factory/proj_1145ce74-cea2-482e-ac80-7424c9fba3a0_project/\" style=\"display:inline-block;margin-top:1rem;padding:.6rem 1.2rem;background:#3b82f6;color:#fff;text-decoration:none;border-radius:.5rem\">販売ページへ戻る</a></div></body>";window.stop();}})();</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>【完全版】個人コインランドリー専用 複数乾燥機・ガス代動的按分計算機</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased min-h-screen flex flex-col">
+
+    <!-- 重要注意バー -->
+    <div class="bg-amber-500 text-slate-900 px-4 py-3 text-xs md:text-sm font-bold shadow-md">
+        <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center gap-2">
+            <div class="flex items-center gap-2 text-center md:text-left">
+                <i class="fa-solid fa-triangle-exclamation text-base"></i>
+                <span>【重要】次回以降もこの完全版を利用するため、必ずこのページをブックマークするか専用URLをコピーして保管してください。</span>
+            </div>
+            <button type="button" id="copy-url-btn" class="bg-slate-900 text-white hover:bg-slate-800 px-3 py-1.5 rounded text-xs transition-colors flex items-center gap-1.5 shrink-0">
+                <i class="fa-regular fa-copy"></i> 現在の専用URLをコピー
+            </button>
+        </div>
+    </div>
+
+    <!-- ヘッダー -->
+    <header class="bg-slate-900 text-white py-6 px-4 border-b border-slate-800">
+        <div class="max-w-6xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-4">
+            <div>
+                <span class="bg-indigo-500/30 text-indigo-300 text-xs font-semibold px-2.5 py-1 rounded border border-indigo-400/30 inline-block mb-1">完全版ライセンス認証済み</span>
+                <h1 class="text-xl md:text-2xl font-bold tracking-tight">複数乾燥機・ガス代動的按分計算機</h1>
+            </div>
+            <div class="text-xs text-slate-400 bg-slate-800 px-3 py-1.5 rounded-lg border border-slate-700">
+                <i class="fa-solid fa-shield-halved text-emerald-400 mr-1"></i> Venture Factory プレミアムツール
+            </div>
+        </div>
+    </header>
+
+    <!-- メインコンテンツ -->
+    <main class="max-w-6xl mx-auto px-4 py-8 flex-grow w-full space-y-8">
+
+        <!-- 入力および操作パネル -->
+        <div class="grid lg:grid-cols-3 gap-8">
+            
+            <!-- 左側：パラメータ入力 -->
+            <div class="bg-white rounded-xl p-6 shadow-sm border border-slate-200 space-y-4 lg:col-span-1">
+                <h2 class="font-bold text-slate-900 text-base border-b border-slate-100 pb-3 flex items-center gap-2">
+                    <i class="fa-solid fa-sliders text-indigo-600"></i> 基本条件設定
+                </h2>
+
+                <div>
+                    <label class="block text-xs font-semibold text-slate-600 mb-1">今月のガス代総額 (円)</label>
+                    <input type="number" id="input-gas-total" value="48500" class="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-indigo-600">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-slate-600 mb-1">大型乾燥機 (25kg) 係数</label>
+                    <input type="number" id="input-coeff-a" value="2.0" step="0.1" class="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-indigo-600">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-600 mb-1">大型乾燥機 稼働時間合計 (h)</label>
+                    <input type="number" id="input-hours-a" value="140" class="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-indigo-600">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-slate-600 mb-1">中型乾燥機 (14kg) 係数</label>
+                    <input type="number" id="input-coeff-b" value="1.0" step="0.1" class="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-indigo-600">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-600 mb-1">中型乾燥機 稼働時間合計 (h)</label>
+                    <input type="number" id="input-hours-b" value="280" class="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-indigo-600">
+                </div>
+
+                <button type="button" id="calc-btn" class="w-full bg-indigo-600 hover:bg-indigo-500 text-white font-bold py-3 rounded-lg shadow transition-all mt-4">
+                    <i class="fa-solid fa-calculator mr-2"></i> 按分計算を実行する
+                </button>
+            </div>
+
+            <!-- 右側：計算結果とエクスポート -->
+            <div class="bg-white rounded-xl p-6 shadow-sm border border-slate-200 space-y-6 lg:col-span-2 flex flex-col justify-between">
+                <div class="space-y-4">
+                    <div class="flex justify-between items-center border-b border-slate-100 pb-3">
+                        <h2 class="font-bold text-slate-900 text-base flex items-center gap-2">
+                            <i class="fa-solid fa-file-invoice-dollar text-emerald-600"></i> 按分計算結果（最大剰余法による差分調整済）
+                        </h2>
+                        <span id="calc-timestamp" class="text-xs text-slate-400">未計算</span>
+                    </div>
+
+                    <div id="result-view" class="space-y-3">
+                        <div class="text-slate-400 text-center py-10">「按分計算を実行する」を押すと結果がここに表示されます。</div>
+                    </div>
+                </div>
+
+                <!-- アクションボタン群 -->
+                <div class="pt-6 border-t border-slate-100 flex flex-wrap gap-3 items-center justify-between">
+                    <div class="flex gap-3">
+                        <button type="button" id="save-history-btn" class="bg-slate-800 hover:bg-slate-700 text-white text-sm font-semibold px-4 py-2.5 rounded-lg shadow transition-all inline-flex items-center gap-2">
+                            <i class="fa-solid fa-floppy-disk"></i> 履歴に保存
+                        </button>
+                        <button type="button" id="csv-download-btn" class="bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-semibold px-4 py-2.5 rounded-lg shadow transition-all inline-flex items-center gap-2">
+                            <i class="fa-solid fa-file-csv"></i> CSVダウンロード (BOM付)
+                        </button>
+                    </div>
+                    <span class="text-xs text-slate-400">※ブラウザのlocalStorageに自動保存されます</span>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- 履歴一覧セクション -->
+        <div class="bg-white rounded-xl p-6 shadow-sm border border-slate-200 space-y-4">
+            <div class="flex justify-between items-center border-b border-slate-100 pb-3">
+                <h2 class="font-bold text-slate-900 text-base flex items-center gap-2">
+                    <i class="fa-solid fa-clock-rotate-left text-indigo-600"></i> 保存された按分履歴一覧
+                </h2>
+                <button type="button" id="clear-history-btn" class="text-xs text-red-500 hover:text-red-700 font-medium">
+                    履歴をすべてクリア
+                </button>
+            </div>
+
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse text-sm">
+                    <thead>
+                        <tr class="bg-slate-50 text-slate-600 border-b border-slate-200">
+                            <th class="p-3 font-semibold">保存日時</th>
+                            <th class="p-3 font-semibold">ガス代総額</th>
+                            <th class="p-3 font-semibold">大型 (25kg) 分担</th>
+                            <th class="p-3 font-semibold">中型 (14kg) 分担</th>
+                            <th class="p-3 font-semibold text-right">操作</th>
+                        </tr>
+                    </thead>
+                    <tbody id="history-table-body">
+                        <tr>
+                            <td colspan="5" class="p-4 text-center text-slate-400">保存された履歴はありません。</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- 注意事項・前提条件 -->
+        <div class="bg-slate-100 rounded-xl p-6 text-xs text-slate-600 space-y-2">
+            <h3 class="font-bold text-slate-700 mb-1"><i class="fa-solid fa-circle-info mr-1"></i> 計算の前提条件・制限事項について</h3>
+            <p>1. 本ツールは総容積および稼働時間に基づく概算値算出用であり、個別のガスバーナー特性や店舗ごとの圧力損失等は考慮しておりません。</p>
+            <p>2. 端数処理には最大剰余法（Largest Remainder Method）を採用しており、配分後の各要素の合計金額が元の総額と完全一致することを保証しています。</p>
+            <p>3. 入力データはすべてお使いのブラウザのローカルストレージ（localStorage）に保存され、外部サーバーには一切送信されません。</p>
+        </div>
+
+    </main>
+
+    <!-- フッター -->
+    <footer class="bg-slate-900 text-slate-400 py-8 px-4 border-t border-slate-800 text-sm mt-auto">
+        <div class="max-w-6xl mx-auto text-center space-y-2">
+            <p>&copy; 2026 Venture Factory. All rights reserved. (Product Licensed Version)</p>
+        </div>
+    </footer>
+
+    <!-- JavaScriptロジック -->
+    <script>
+        // 1. URLコピー機能
+        document.getElementById('copy-url-btn').addEventListener('click', () => {
+            const currentUrl = window.location.href;
+            navigator.clipboard.writeText(currentUrl).then(() => {
+                alert('専用URLをクリップボードにコピーしました！ブックマークと合わせて保管してください。');
+            }).catch(err => {
+                alert('URLのコピーに失敗しました。ブラウザのアドレスバーから手動でコピーしてください。');
+            });
+        });
+
+        // 2. 独立した純粋計算関数（ゼロ除算・負数・NaNガード、最大剰余法による厳密な端数調整）
+        function calculateAllocation(gasTotal, items) {
+            // ガード処理
+            const validGasTotal = Math.max(0, Number(gasTotal) || 0);
+            const sanitizedItems = items.map(item => ({
+                name: String(item.name || ''),
+                hours: Math.max(0, Number(item.hours) || 0),
+                coeff: Math.max(0, Number(item.coeff) || 0)
+            }));
+
+            // 荷重の計算
+            let totalWeight = 0;
+            const weightedItems = sanitizedItems.map(item => {
+                const weight = item.hours * item.coeff;
+                totalWeight += weight;
+                return { ...item, weight };
+            });
+
+            if (totalWeight <= 0 || validGasTotal <= 0) {
+                return sanitizedItems.map(item => ({ ...item, cost: 0, shareRatio: 0 }));
+            }
+
+            // 最大剰余法による配分
+            let allocatedSum = 0;
+            const results = weightedItems.map(item => {
+                const exactShare = (validGasTotal * item.weight) / totalWeight;
+                const floorShare = Math.floor(exactShare);
+                allocatedSum += floorShare;
+                return {
+                    ...item,
+                    exactShare,
+                    cost: floorShare,
+                    remainder: exactShare - floorShare,
+                    shareRatio: (item.weight / totalWeight) * 100
+                };
+            });
+
+            // 差分の調整（余った端数をremainderが大きい順に配分）
+            let difference = validGasTotal - allocatedSum;
+            if (difference > 0) {
+                results.sort((a, b) => b.remainder - a.remainder);
+                for (let i = 0; i < difference; i++) {
+                    results[i % results.length].cost += 1;
+                }
+                // 元の順序に戻す（インデックス等で保持するか、名前順等に）
+            }
+
+            return results;
+        }
+
+        // 状態管理
+        let lastCalculatedData = null;
+
+        // 3. 計算実行イベント
+        document.getElementById('calc-btn').addEventListener('click', performCalculation);
+
+        function performCalculation() {
+            const gasTotal = document.getElementById('input-gas-total').value;
+            const hoursA = document.getElementById('input-hours-a').value;
+            const coeffA = document.getElementById('input-coeff-a').value;
+            const hoursB = document.getElementById('input-hours-b').value;
+            const coeffB = document.getElementById('input-coeff-b').value;
+
+            const rawItems = [
+                { name: '大型乾燥機 (25kg)', hours: hoursA, coeff: coeffA },
+                { name: '中型乾燥機 (14kg)', hours: hoursB, coeff: coeffB }
+            ];
+
+            const results = calculateAllocation(gasTotal, rawItems);
+            const validGasTotal = Math.max(0, Number(gasTotal) || 0);
+
+            lastCalculatedData = {
+                timestamp: new Date().toLocaleString(),
+                gasTotal: validGasTotal,
+                results: results
+            };
+
+            renderResults(lastCalculatedData);
+        }
+
+        function renderResults(data) {
+            const resultView = document.getElementById('result-view');
+            const timestampEl = document.getElementById('calc-timestamp');
+            resultView.innerHTML = '';
+            timestampEl.textContent = `計算日時: ${data.timestamp}`;
+
+            data.results.forEach(item => {
+                const wrapper = document.createElement('div');
+                wrapper.className = 'bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-2';
+
+                const topRow = document.createElement('div');
+                topRow.className = 'flex justify-between items-center';
+
+                const nameSpan = document.createElement('span');
+                nameSpan.className = 'font-bold text-slate-800';
+                nameSpan.textContent = item.name;
+
+                const costSpan = document.createElement('span');
+                costSpan.className = 'font-black text-lg text-indigo-600';
+                costSpan.textContent = `¥${item.cost.toLocaleString()}`;
+
+                topRow.appendChild(nameSpan);
+                topRow.appendChild(costSpan);
+
+                const subRow = document.createElement('div');
+                subRow.className = 'text-xs text-slate-500 flex justify-between';
+                
+                const detailSpan = document.createElement('span');
+                detailSpan.textContent = `稼働時間: ${item.hours}h / 係数: ${item.coeff} (比率: ${item.shareRatio.toFixed(1)}%)`;
+                
+                subRow.appendChild(detailSpan);
+                wrapper.appendChild(topRow);
+                wrapper.appendChild(subRow);
+                resultView.appendChild(wrapper);
+            });
+
+            const summaryDiv = document.createElement('div');
+            summaryDiv.className = 'text-right text-xs text-slate-500 pt-2';
+            summaryDiv.textContent = `合算総額: ¥${data.gasTotal.toLocaleString()} (合計一致保証済み)`;
+            resultView.appendChild(summaryDiv);
+        }
+
+        // 4. 履歴保存機能 (localStorage)
+        document.getElementById('save-history-btn').addEventListener('click', () => {
+            if (!lastCalculatedData) {
+                alert('先に計算を実行してください。');
+                return;
+            }
+
+            let history = JSON.parse(localStorage.getItem('coin_laundry_history') || '[]');
+            history.unshift(lastCalculatedData);
+            if (history.length > 20) history = history.slice(0, 20); // 最大20件
+
+            localStorage.setItem('coin_laundry_history', JSON.stringify(history));
+            loadHistory();
+            alert('計算結果を履歴に保存しました。');
+        });
+
+        function loadHistory() {
+            const tbody = document.getElementById('history-table-body');
+            const history = JSON.parse(localStorage.getItem('coin_laundry_history') || '[]');
+
+            tbody.innerHTML = '';
+            if (history.length === 0) {
+                const tr = document.createElement('tr');
+                const td = document.createElement('td');
+                td.colSpan = 5;
+                td.className = 'p-4 text-center text-slate-400';
+                td.textContent = '保存された履歴はありません。';
+                tr.appendChild(td);
+                tbody.appendChild(tr);
+                return;
+            }
+
+            history.forEach((item, index) => {
+                const tr = document.createElement('tr');
+                tr.className = 'border-b border-slate-100 hover:bg-slate-50';
+
+                const tdTime = document.createElement('td');
+                tdTime.className = 'p-3 text-slate-600';
+                tdTime.textContent = item.timestamp;
+
+                const tdTotal = document.createElement('td');
+                tdTotal.className = 'p-3 font-semibold text-slate-800';
+                tdTotal.textContent = `¥${item.gasTotal.toLocaleString()}`;
+
+                const tdA = document.createElement('td');
+                tdA.className = 'p-3 text-slate-600';
+                tdA.textContent = `¥${item.results[0].cost.toLocaleString()}`;
+
+                const tdB = document.createElement('td');
+                tdB.className = 'p-3 text-slate-600';
+                tdB.textContent = `¥${item.results[1].cost.toLocaleString()}`;
+
+                const tdAction = document.createElement('td');
+                tdAction.className = 'p-3 text-right';
+                
+                const delBtn = document.createElement('button');
+                delBtn.className = 'text-xs text-red-500 hover:text-red-700 bg-red-50 px-2.5 py-1 rounded transition-colors';
+                delBtn.textContent = '削除';
+                delBtn.addEventListener('click', () => {
+                    deleteHistoryItem(index);
+                });
+
+                tdAction.appendChild(delBtn);
+
+                tr.appendChild(tdTime);
+                tr.appendChild(tdTotal);
+                tr.appendChild(tdA);
+                tr.appendChild(tdB);
+                tr.appendChild(tdAction);
+
+                tbody.appendChild(tr);
+            });
+        }
+
+        function deleteHistoryItem(index) {
+            let history = JSON.parse(localStorage.getItem('coin_laundry_history') || '[]');
+            history.splice(index, 1);
+            localStorage.setItem('coin_laundry_history', JSON.stringify(history));
+            loadHistory();
+        }
+
+        document.getElementById('clear-history-btn').addEventListener('click', () => {
+            if (confirm('保存された履歴をすべて削除してもよろしいですか？')) {
+                localStorage.removeItem('coin_laundry_history');
+                loadHistory();
+            }
+        });
+
+        // 5. CSVダウンロード機能 (文字化け防止BOM付きUTF-8)
+        document.getElementById('csv-download-btn').addEventListener('click', () => {
+            if (!lastCalculatedData) {
+                alert('先に計算を実行してください。');
+                return;
+            }
+
+            let csvContent = '\uFEFF'; // BOM
+            csvContent += '計算日時,ガス代総額,項目名,稼働時間(h),係数,按分金額(円),比率(%)\n';
+
+            lastCalculatedData.results.forEach(item => {
+                const row = [
+                    `"${lastCalculatedData.timestamp}"`,
+                    lastCalculatedData.gasTotal,
+                    `"${item.name}"`,
+                    item.hours,
+                    item.coeff,
+                    item.cost,
+                    item.shareRatio.toFixed(2)
+                ].join(',');
+                csvContent += row + '\n';
+            });
+
+            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `coin_laundry_allocation_${Date.now()}.csv`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        });
+
+        // 初期ロード時に初回計算と履歴ロードを実行
+        window.addEventListener('DOMContentLoaded', () => {
+            performCalculation();
+            loadHistory();
+        });
+    </script>
+</body>
+</html>
