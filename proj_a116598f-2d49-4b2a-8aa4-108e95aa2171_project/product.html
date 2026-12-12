@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head><script async src="https://www.googletagmanager.com/gtag/js?id=G-5CN8X87Q8W"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-5CN8X87Q8W");document.addEventListener("click",function(e){var a=e.target.closest("a");if(a&&a.href&&a.href.indexOf("stripe.com")!==-1){gtag("event","begin_checkout",{item_name:"proj_a116598f-2d49-4b2a-8aa4-108e95aa2171_project",value:1480,currency:"JPY"});}});</script><script>(function(){var p=new URLSearchParams(window.location.search),k=p.get("key"),s="vf_unlocked_proj_a116598f-2d49-4b2a-8aa4-108e95aa2171_project";if(k==="sjz0or38z5fuqa0zej4ue"){var f=localStorage.getItem(s)!=="true";localStorage.setItem(s,"true");if(f&&typeof gtag==="function"){gtag("event","first_product_access",{item_name:"proj_a116598f-2d49-4b2a-8aa4-108e95aa2171_project"});}}else if(localStorage.getItem(s)!=="true"){document.documentElement.innerHTML="<body style=\"background:#0f172a;color:#f8fafc;font-family:sans-serif;display:flex;align-items:center;justify-content:center;height:100vh;margin:0\"><div style=\"text-align:center;padding:2rem;border:1px solid #334155;border-radius:1rem;max-width:420px\"><h2>購入者専用ページ</h2><p style=\"color:#94a3b8;font-size:.9rem\">購入完了後の正規リダイレクトからのみアクセス可能です。</p><a href=\"https://deguchry112445-cell.github.io/ai-venture-factory/proj_a116598f-2d49-4b2a-8aa4-108e95aa2171_project/\" style=\"display:inline-block;margin-top:1rem;padding:.6rem 1.2rem;background:#3b82f6;color:#fff;text-decoration:none;border-radius:.5rem\">販売ページへ戻る</a></div></body>";window.stop();}})();</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>【完全版】個人ライブ配信者専用 複数事務所・プラットフォーム別還元率動的計算機</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased font-sans">
+    <!-- 注意バー -->
+    <div class="bg-amber-500 text-white py-3 px-4 text-center text-sm font-medium sticky top-0 z-50 shadow-md">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-center gap-2">
+            <span>【重要】次回以降もこの完全版を利用するため、必ずこのページをブックマークするか専用URLをコピーして保管してください</span>
+            <button id="copy-url-btn" class="bg-white text-amber-900 hover:bg-amber-100 px-3 py-1 rounded text-xs font-bold transition-colors">
+                現在の専用URLをコピー
+            </button>
+        </div>
+    </div>
+
+    <!-- ヘッダー -->
+    <header class="bg-white border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="font-bold text-slate-900 flex items-center gap-2">
+                <i class="fa-solid fa-calculator text-indigo-600"></i> ライブ配信計算機 <span class="text-xs bg-indigo-100 text-indigo-700 px-2 py-0.5 rounded">完全版</span>
+            </div>
+            <div class="text-sm text-slate-600">Venture Factory</div>
+        </div>
+    </header>
+
+    <!-- メインコンテンツ -->
+    <main class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+        <!-- 入力フォームカード -->
+        <div class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-sm mb-8">
+            <h2 class="text-xl font-bold text-slate-900 mb-6 flex items-center gap-2">
+                <i class="fa-solid fa-pen-to-square text-indigo-600"></i> 新規データ入力・計算
+            </h2>
+            <form id="calc-form" class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                <div>
+                    <label class="block text-sm font-medium text-slate-700 mb-2">配信プラットフォーム</label>
+                    <input type="text" id="platform-name" required placeholder="例: TikTok / 17LIVE" class="w-full bg-white border border-slate-300 rounded-lg py-2.5 px-3 text-slate-800">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-slate-700 mb-2">事務所名</label>
+                    <input type="text" id="agency-name" required placeholder="例: ○○プロダクション" class="w-full bg-white border border-slate-300 rounded-lg py-2.5 px-3 text-slate-800">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-slate-700 mb-2">総ギフト・報酬額 (円)</label>
+                    <input type="number" id="input-amount" min="0" required value="0" class="w-full bg-white border border-slate-300 rounded-lg py-2.5 px-3 text-slate-800">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-slate-700 mb-2">事務所還元率 (%)</label>
+                    <input type="number" id="input-agency-rate" min="0" max="100" step="0.1" required value="70" class="w-full bg-white border border-slate-300 rounded-lg py-2.5 px-3 text-slate-800">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-slate-700 mb-2">プラットフォーム手数料 (%)</label>
+                    <input type="number" id="input-pf-fee" min="0" max="100" step="0.1" required value="50" class="w-full bg-white border border-slate-300 rounded-lg py-2.5 px-3 text-slate-800">
+                </div>
+                <div class="sm:col-span-2 flex justify-end gap-4 mt-2">
+                    <button type="submit" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-6 rounded-xl shadow transition-all">
+                        <i class="fa-solid fa-plus mr-1"></i> 計算して保存する
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <!-- 一覧・エクスポートセクション -->
+        <div class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-sm">
+            <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-6">
+                <h2 class="text-xl font-bold text-slate-900 flex items-center gap-2">
+                    <i class="fa-solid fa-list text-indigo-600"></i> 計算・保存履歴一覧
+                </h2>
+                <div class="flex gap-3">
+                    <button id="export-csv-btn" class="bg-emerald-600 hover:bg-emerald-700 text-white font-medium py-2 px-4 rounded-lg text-sm transition-colors flex items-center gap-2">
+                        <i class="fa-solid fa-download">></i> CSVエクスポート
+                    </button>
+                    <button id="clear-all-btn" class="bg-rose-100 hover:bg-rose-200 text-rose-700 font-medium py-2 px-4 rounded-lg text-sm transition-colors">
+                        全削除
+                    </button>
+                </div>
+            </div>
+
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="border-b border-slate-200 text-slate-500 text-xs uppercase">
+                            <th class="py-3 px-4">プラットフォーム</th>
+                            <th class="py-3 px-4">事務所名</th>
+                            <th class="py-3 px-4 text-right">総報酬額</th>
+                            <th class="py-3 px-4 text-right">還元率</th>
+                            <th class="py-3 px-4 text-right">推計手取り額</th>
+                            <th class="py-3 px-4 text-center">操作</th>
+                        </tr>
+                    </thead>
+                    <tbody id="history-tbody">
+                        <!-- 動的に挿入 -->
+                    </tbody>
+                </table>
+                <div id="empty-message" class="text-center py-12 text-slate-400">
+                    保存された履歴はありません。上のフォームからデータを追加してください。
+                </div>
+            </div>
+        </div>
+
+        <!-- 注意書き・制限事項 -->
+        <div class="mt-8 text-xs text-slate-500 space-y-1">
+            <p>※本ツールは入力された数値をもとに算出した概算値です。実際の振込額は各プラットフォーム・事務所の規約や税務処理によって異なる場合があります。</p>
+            <p>※データはブラウザのLocalStorageに保存されます。</p>
+        </div>
+    </main>
+
+    <!-- フッター -->
+    <footer class="bg-white border-t border-slate-200 py-8 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-sm text-slate-500">
+            <p>&copy; 2026 Venture Factory. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // 独立した純粋関数による計算ロジック
+        function calculateEarnings(amount, platformFeeRate, agencyRate) {
+            const validAmount = Math.max(0, Number(amount) || 0);
+            const validPfFeeRate = Math.min(100, Math.max(0, Number(platformFeeRate) || 0));
+            const validAgencyRate = Math.min(100, Math.max(0, Number(agencyRate) || 0));
+
+            const afterPf = validAmount * (1 - validPfFeeRate / 100);
+            const earnings = afterPf * (validAgencyRate / 100);
+
+            return Math.round(earnings);
+        }
+
+        // URLコピー機能
+        document.getElementById('copy-url-btn').addEventListener('click', () => {
+            navigator.clipboard.writeText(window.location.href).then(() => {
+                alert('専用URLをコピーしました！ブックマーク等に保存してください。');
+            }).catch(err => {
+                alert('コピーに失敗しました。ブラウザのアドレスバーからコピーしてください。');
+            });
+        });
+
+        // LocalStorage管理
+        const STORAGE_KEY = 'live_calc_history_v1';
+
+        function getHistory() {
+            try {
+                const data = localStorage.getItem(STORAGE_KEY);
+                return data ? JSON.parse(data) : [];
+            } catch (e) {
+                return [];
+            }
+        }
+
+        function saveHistory(history) {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(history));
+        }
+
+        // レンダリング
+        const historyTbody = document.getElementById('history-tbody');
+        const emptyMessage = document.getElementById('empty-message');
+
+        function renderHistory() {
+            const history = getHistory();
+            historyTbody.innerHTML = '';
+
+            if (history.length === 0) {
+                emptyMessage.classList.remove('hidden');
+                return;
+            }
+
+            emptyMessage.classList.add('hidden');
+
+            history.forEach((item, index) => {
+                const tr = document.createElement('tr');
+                tr.className = 'border-b border-slate-100 hover:bg-slate-50/50';
+
+                const tdPlatform = document.createElement('td');
+                tdPlatform.className = 'py-3 px-4 font-medium text-slate-800';
+                tdPlatform.textContent = item.platform;
+
+                const tdAgency = document.createElement('td');
+                tdAgency.className = 'py-3 px-4 text-slate-600';
+                tdAgency.textContent = item.agency;
+
+                const tdAmount = document.createElement('td');
+                tdAmount.className = 'py-3 px-4 text-right text-slate-600';
+                tdAmount.textContent = '¥' + Number(item.amount).toLocaleString();
+
+                const tdRate = document.createElement('td');
+                tdRate.className = 'py-3 px-4 text-right text-slate-600';
+                tdRate.textContent = item.agencyRate + '%';
+
+                const tdResult = document.createElement('td');
+                tdResult.className = 'py-3 px-4 text-right font-bold text-indigo-600';
+                tdResult.textContent = '¥' + Number(item.result).toLocaleString();
+
+                const tdAction = document.createElement('td');
+                tdAction.className = 'py-3 px-4 text-center';
+                const deleteBtn = document.createElement('button');
+                deleteBtn.className = 'text-slate-400 hover:text-rose-600 transition-colors p-1';
+                deleteBtn.innerHTML = '<i class="fa-solid fa-trash-can"></i>';
+                deleteBtn.addEventListener('click', () => {
+                    deleteItem(index);
+                });
+                tdAction.appendChild(deleteBtn);
+
+                tr.appendChild(tdPlatform);
+                tr.appendChild(tdAgency);
+                tr.appendChild(tdAmount);
+                tr.appendChild(tdRate);
+                tr.appendChild(tdResult);
+                tr.appendChild(tdAction);
+
+                historyTbody.appendChild(tr);
+            });
+        }
+
+        function deleteItem(index) {
+            const history = getHistory();
+            history.splice(index, 1);
+            saveHistory(history);
+            renderHistory();
+        }
+
+        // フォーム送信処理
+        document.getElementById('calc-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            const platform = document.getElementById('platform-name').value;
+            const agency = document.getElementById('agency-name').value;
+            const amount = document.getElementById('input-amount').value;
+            const agencyRate = document.getElementById('input-agency-rate').value;
+            const pfFee = document.getElementById('input-pf-fee').value;
+
+            const result = calculateEarnings(amount, pfFee, agencyRate);
+
+            const newItem = {
+                platform,
+                agency,
+                amount,
+                agencyRate,
+                pfFee,
+                result,
+                createdAt: new Date().toISOString()
+            };
+
+            const history = getHistory();
+            history.unshift(newItem);
+            saveHistory(history);
+            renderHistory();
+
+            document.getElementById('calc-form').reset();
+            document.getElementById('input-amount').value = '0';
+            document.getElementById('input-agency-rate').value = '70';
+            document.getElementById('input-pf-fee').value = '50';
+        });
+
+        // 全削除
+        document.getElementById('clear-all-btn').addEventListener('click', () => {
+            if (confirm('すべての履歴を削除してもよろしいですか？')) {
+                localStorage.removeItem(STORAGE_KEY);
+                renderHistory();
+            }
+        });
+
+        // CSVエクスポート (BOM付きUTF-8)
+        document.getElementById('export-csv-btn').addEventListener('click', () => {
+            const history = getHistory();
+            if (history.length === 0) {
+                alert('エクスポートするデータがありません。');
+                return;
+            }
+
+            let csvContent = 'プラットフォーム,事務所名,総報酬額,事務所還元率,PF手数料,推計手取り額,登録日時\n';
+            history.forEach(item => {
+                csvContent += `"${item.platform}","${item.agency}",${item.amount},${item.agencyRate},${item.pfFee},${item.result},${item.createdAt}\n`;
+            });
+
+            const bom = new Uint8Array([0xEF, 0xBB, 0xBF]);
+            const blob = new Blob([bom, csvContent], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `live_earnings_history_${new Date().toISOString().slice(0, 10)}.csv`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        });
+
+        // 初期描画
+        renderHistory();
+    </script>
+</body>
+</html>
