@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head><script async src="https://www.googletagmanager.com/gtag/js?id=G-5CN8X87Q8W"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-5CN8X87Q8W");document.addEventListener("click",function(e){var a=e.target.closest("a");if(a&&a.href&&a.href.indexOf("stripe.com")!==-1){gtag("event","begin_checkout",{item_name:"proj_28c6fbde-65d3-46b9-8ca0-e4dff5ca047a_project",value:1480,currency:"JPY"});}});</script><script>(function(){var p=new URLSearchParams(window.location.search),k=p.get("key"),s="vf_unlocked_proj_28c6fbde-65d3-46b9-8ca0-e4dff5ca047a_project";if(k==="0lvgyt6o28qn0a0552c95nkc"){var f=localStorage.getItem(s)!=="true";localStorage.setItem(s,"true");if(f&&typeof gtag==="function"){gtag("event","first_product_access",{item_name:"proj_28c6fbde-65d3-46b9-8ca0-e4dff5ca047a_project"});}}else if(localStorage.getItem(s)!=="true"){document.documentElement.innerHTML="<body style=\"background:#0f172a;color:#f8fafc;font-family:sans-serif;display:flex;align-items:center;justify-content:center;height:100vh;margin:0\"><div style=\"text-align:center;padding:2rem;border:1px solid #334155;border-radius:1rem;max-width:420px\"><h2>購入者専用ページ</h2><p style=\"color:#94a3b8;font-size:.9rem\">購入完了後の正規リダイレクトからのみアクセス可能です。</p><a href=\"https://deguchry112445-cell.github.io/ai-venture-factory/proj_28c6fbde-65d3-46b9-8ca0-e4dff5ca047a_project/\" style=\"display:inline-block;margin-top:1rem;padding:.6rem 1.2rem;background:#3b82f6;color:#fff;text-decoration:none;border-radius:.5rem\">販売ページへ戻る</a></div></body>";window.stop();}})();</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>【完全版】個人シェア美容室専用 動的按分計算機 | Venture Factory</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Noto Sans JP', 'Inter', sans-serif; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased">
+    <!-- 納品ページ上部 注意バー -->
+    <div class="bg-amber-500 text-slate-900 px-4 py-3 text-center text-xs md:text-sm font-bold shadow">
+        <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-center gap-2">
+            <span>【重要】次回以降もこの完全版を利用するため、必ずこのページをブックマークするか専用URLをコピーして保管してください。</span>
+            <button id="copy-url-btn" class="bg-slate-900 text-white px-3 py-1 rounded text-xs font-semibold hover:bg-slate-800 transition-colors flex items-center gap-1">
+                <i class="fa-solid fa-copy"></i> 現在の専用URLをコピー
+            </button>
+        </div>
+    </div>
+
+    <!-- ヘッダー -->
+    <header class="bg-white border-b border-slate-200">
+        <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+                <span class="text-xs font-semibold px-3 py-1 bg-indigo-50 text-indigo-700 rounded-full">完全版</span>
+                <h1 class="text-base md:text-lg font-bold text-slate-900">面貸し・薬剤費 動的按分計算機</h1>
+            </div>
+            <span class="text-xs text-slate-500">Venture Factory</span>
+        </div>
+    </header>
+
+    <!-- メインコンテンツ -->
+    <main class="max-w-6xl mx-auto px-4 py-8">
+        <div class="grid lg:grid-cols-3 gap-8">
+            <!-- 左側：入力パネル -->
+            <div class="lg:col-span-1 space-y-6">
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+                    <h2 class="font-bold text-slate-900 text-base mb-4 flex items-center gap-2">
+                        <i class="fa-solid fa-sliders text-indigo-600"></i> 精算条件の入力
+                    </h2>
+                    
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">共用薬剤費・変動費総額 (円)</label>
+                            <input type="number" id="total-cost" value="60000" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">対象メンバーの管理</label>
+                            <div id="members-container" class="space-y-2 mb-3">
+                                <!-- メンバー行がJSで動的挿入されます -->
+                            </div>
+                            <button id="add-member-btn" class="w-full py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg text-xs font-semibold transition-colors flex items-center justify-center gap-1">
+                                <i class="fa-solid fa-plus"></i> メンバーを追加
+                            </button>
+                        </div>
+
+                        <button id="calc-btn" class="w-full py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl shadow transition-colors text-sm">
+                            按分計算を実行する
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 前提条件・制限事項の明記 -->
+                <div class="bg-slate-100 p-4 rounded-xl border border-slate-200 text-xs text-slate-600 space-y-2">
+                    <div class="font-bold text-slate-700"><i class="fa-solid fa-circle-info mr-1"></i> 前提条件・制限事項</div>
+                    <p>※本ツールは入力された月間施術人数をベースに総額を動的に按分する計算機です。</p>
+                    <p>※1円未満の端数が発生した場合は「最大剰余法」により誤差を自動調整し、合計金額が元金額と100%一致することを保証します。</p>
+                    <p>※データはブラウザのlocalStorageに自動保存されます。</p>
+                </div>
+            </div>
+
+            <!-- 右側：結果・出力パネル -->
+            <div class="lg:col-span-2 space-y-6">
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+                    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
+                        <h2 class="font-bold text-slate-900 text-base flex items-center gap-2">
+                            <i class="fa-solid fa-file-invoice-dollar text-indigo-600"></i> 計算結果・精算明細
+                        </h2>
+                        <div class="flex items-center gap-2 w-full sm:w-auto">
+                            <button id="save-history-btn" class="flex-1 sm:flex-none px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold rounded-lg transition-colors flex items-center justify-center gap-1">
+                                <i class="fa-solid fa-bookmark"></i> 履歴に保存
+                            </button>
+                            <button id="csv-download-btn" class="flex-1 sm:flex-none px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold rounded-lg transition-colors flex items-center justify-center gap-1">
+                                <i class="fa-solid fa-download"></i> CSV出力
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 結果テーブル -->
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse text-sm">
+                            <thead>
+                                <tr class="border-b border-slate-200 text-xs text-slate-500 bg-slate-50">
+                                    <th class="py-3 px-4 font-semibold">メンバー名</th>
+                                    <th class="py-3 px-4 font-semibold">月間施術人数</th>
+                                    <th class="py-3 px-4 font-semibold">按分比率</th>
+                                    <th class="py-3 px-4 font-semibold text-right">負担金額 (税込)</th>
+                                </tr>
+                            </thead>
+                            <tbody id="result-table-body">
+                                <!-- JSで動的挿入 -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- 過去の保存履歴セクション -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+                    <div class="flex justify-between items-center mb-4">
+                        <h3 class="font-bold text-slate-900 text-sm flex items-center gap-2">
+                            <i class="fa-solid fa-clock-rotate-left text-indigo-600"></i> 保存された計算履歴
+                        </h3>
+                        <button id="clear-history-btn" class="text-xs text-red-600 hover:underline">
+                            履歴をすべて削除
+                        </button>
+                    </div>
+                    <div id="history-list" class="space-y-3">
+                        <!-- JSで動的挿入 -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- フッター -->
+    <footer class="bg-white border-t border-slate-200 mt-16 py-8 text-center text-xs text-slate-500">
+        <p>&copy; 2026 Venture Factory. All rights reserved.</p>
+    </footer>
+
+    <!-- 完全版用アプリケーションロジック -->
+    <script>
+        // 状態管理
+        let state = {
+            totalCost: 60000,
+            members: [
+                { name: 'Aさん', count: 40 },
+                { name: 'Bさん', count: 35 },
+                { name: 'Cさん', count: 25 }
+            ]
+        };
+
+        // URLコピー機能
+        document.getElementById('copy-url-btn').addEventListener('click', () => {
+            navigator.clipboard.writeText(window.location.href).then(() => {
+                alert('専用URLをクリップボードにコピーしました！');
+            }).catch(err => {
+                alert('コピーに失敗しました。アドレスバーから手動でコピーしてください。');
+            });
+        });
+
+        // ローカルストレージからの読み込み
+        const savedState = localStorage.getItem('vf_hair_calc_state');
+        if (savedState) {
+            try {
+                state = JSON.parse(savedState);
+            } catch (e) {
+                console.error('State load error', e);
+            }
+        }
+
+        function saveStateToStorage() {
+            localStorage.setItem('vf_hair_calc_state', JSON.stringify(state));
+        }
+
+        // DOM描画関数
+        function renderMembers() {
+            const container = document.getElementById('members-container');
+            container.innerHTML = '';
+            state.members.forEach((member, index) => {
+                const row = document.createElement('div');
+                row.className = 'flex items-center gap-2';
+                
+                const nameInput = document.createElement('input');
+                nameInput.type = 'text';
+                nameInput.value = member.name;
+                nameInput.className = 'w-1/2 px-3 py-2 rounded border border-slate-300 text-sm';
+                nameInput.placeholder = 'メンバー名';
+                nameInput.addEventListener('input', (e) => {
+                    state.members[index].name = e.target.value;
+                    saveStateToStorage();
+                });
+
+                const countInput = document.createElement('input');
+                countInput.type = 'number';
+                countInput.value = member.count;
+                countInput.className = 'w-1/3 px-3 py-2 rounded border border-slate-300 text-sm';
+                countInput.placeholder = '施術数';
+                countInput.min = '0';
+                countInput.addEventListener('input', (e) => {
+                    state.members[index].count = parseFloat(e.target.value) || 0;
+                    saveStateToStorage();
+                });
+
+                const deleteBtn = document.createElement('button');
+                deleteBtn.type = 'button';
+                deleteBtn.className = 'w-10 h-10 bg-red-50 text-red-600 rounded hover:bg-red-100 flex items-center justify-center text-xs';
+                deleteBtn.innerHTML = '<i class="fa-solid fa-trash"></i>';
+                deleteBtn.addEventListener('click', () => {
+                    if(state.members.length <= 1) {
+                        alert('最低1名のメンバーが必要です。');
+                        return;
+                    }
+                    state.members.splice(index, 1);
+                    saveStateToStorage();
+                    renderMembers();
+                    calculateAndRender();
+                });
+
+                row.appendChild(nameInput);
+                row.appendChild(countInput);
+                row.appendChild(deleteBtn);
+                container.appendChild(row);
+            });
+        }
+
+        // 純粋計算関数（最大剰余法による100%一致保証）
+        function calculateAllocation(totalCost, members) {
+            let counts = members.map(m => Math.max(0, m.count));
+            let totalCount = counts.reduce((a, b) => a + b, 0);
+
+            if (totalCount === 0 || totalCost <= 0) {
+                return members.map(m => ({ ...m, ratio: 0, allocated: 0 }));
+            }
+
+            let rawAllocations = counts.map(c => (totalCost * c) / totalCount);
+            let floored = rawAllocations.map(Math.floor);
+            let remainders = rawAllocations.map((val, idx) => ({ idx, rem: val - floored[idx] }));
+            remainders.sort((a, b) => b.rem - a.rem);
+
+            let allocated = [...floored];
+            let diff = totalCost - floored.reduce((a, b) => a + b, 0);
+            for (let i = 0; i < diff; i++) {
+                allocated[remainders[i].idx] += 1;
+            }
+
+            return members.map((m, idx) => ({
+                name: m.name,
+                count: m.count,
+                ratio: (m.count / totalCount) * 100,
+                allocated: allocated[idx]
+            }));
+        }
+
+        function calculateAndRender() {
+            const totalCostInput = document.getElementById('total-cost');
+            state.totalCost = parseFloat(totalCostInput.value) || 0;
+            saveStateToStorage();
+
+            const results = calculateAllocation(state.totalCost, state.members);
+            const tbody = document.getElementById('result-table-body');
+            tbody.innerHTML = '';
+
+            results.forEach(res => {
+                const tr = document.createElement('tr');
+                tr.className = 'border-b border-slate-100 hover:bg-slate-50/50';
+
+                const tdName = document.createElement('td');
+                tdName.className = 'py-3 px-4 font-medium text-slate-800';
+                tdName.textContent = res.name;
+
+                const tdCount = document.createElement('td');
+                tdCount.className = 'py-3 px-4 text-slate-600';
+                tdCount.textContent = res.count + ' 件';
+
+                const tdRatio = document.createElement('td');
+                tdRatio.className = 'py-3 px-4 text-slate-600';
+                tdRatio.textContent = res.ratio.toFixed(1) + ' %';
+
+                const tdAllocated = document.createElement('td');
+                tdAllocated.className = 'py-3 px-4 text-right font-bold text-slate-900';
+                tdAllocated.textContent = res.allocated.toLocaleString() + ' 円';
+
+                tr.appendChild(tdName);
+                tr.appendChild(tdCount);
+                tr.appendChild(tdRatio);
+                tr.appendChild(tdAllocated);
+                tbody.appendChild(tr);
+            });
+
+            // 合計行
+            const trTotal = document.createElement('tr');
+            trTotal.className = 'bg-slate-50 font-bold';
+            
+            const tdTotalLabel = document.createElement('td');
+            tdTotalLabel.className = 'py-3 px-4';
+            tdTotalLabel.textContent = '合計';
+            tdTotalLabel.colSpan = 3;
+
+            const tdTotalVal = document.createElement('td');
+            tdTotalVal.className = 'py-3 px-4 text-right text-indigo-600';
+            tdTotalVal.textContent = state.totalCost.toLocaleString() + ' 円';
+
+            trTotal.appendChild(tdTotalLabel);
+            trTotal.appendChild(tdTotalVal);
+            tbody.appendChild(trTotal);
+        }
+
+        // メンバー追加ボタン
+        document.getElementById('add-member-btn').addEventListener('click', () => {
+            const newId = state.members.length + 1;
+            state.members.push({ name: `メンバー${String.fromCharCode(64 + newId)}`, count: 20 });
+            saveStateToStorage();
+            renderMembers();
+            calculateAndRender();
+        });
+
+        document.getElementById('calc-btn').addEventListener('click', calculateAndRender);
+        document.getElementById('total-cost').addEventListener('input', calculateAndRender);
+
+        // CSVダウンロード機能 (BOM付きUTF-8)
+        document.getElementById('csv-download-btn').addEventListener('click', () => {
+            const results = calculateAllocation(state.totalCost, state.members);
+            let csv = '\uFEFF'; // BOM
+            csv += 'メンバー名,月間施術人数,按分比率(%),負担金額(円)\n';
+            results.forEach(r => {
+                csv += `"${r.name}",${r.count},${r.ratio.toFixed(2)},${r.allocated}\n`;
+            });
+            csv += `"合計",,,${state.totalCost}\n`;
+
+            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `按分精算明細_${new Date().toISOString().slice(0,10)}.csv`;
+            a.click();
+            URL.revokeObjectURL(url);
+        });
+
+        // 履歴保存機能
+        let history = JSON.parse(localStorage.getItem('vf_hair_calc_history') || '[]');
+
+        function renderHistory() {
+            const container = document.getElementById('history-list');
+            container.innerHTML = '';
+            if(history.length === 0) {
+                container.innerHTML = '<div class="text-xs text-slate-400 text-center py-4">保存された履歴はありません</div>';
+                return;
+            }
+            history.forEach((item, index) => {
+                const div = document.createElement('div');
+                div.className = 'p-3 rounded-lg border border-slate-200 bg-slate-50 flex justify-between items-center text-xs';
+                
+                const left = document.createElement('div');
+                left.innerHTML = `<span class="font-bold text-slate-700 block mb-1">${item.date}</span><span class="text-slate-500">総額: ${item.totalCost.toLocaleString()}円 / メンバー数: ${item.members.length}名</span>`;
+                
+                const right = document.createElement('button');
+                right.className = 'px-3 py-1 bg-white border border-slate-300 hover:bg-slate-100 rounded text-slate-700 font-semibold';
+                right.textContent = '読み込む';
+                right.addEventListener('click', () => {
+                    state.totalCost = item.totalCost;
+                    state.members = JSON.parse(JSON.stringify(item.members));
+                    document.getElementById('total-cost').value = state.totalCost;
+                    saveStateToStorage();
+                    renderMembers();
+                    calculateAndRender();
+                    alert('履歴を読み込みました！');
+                });
+
+                div.appendChild(left);
+                div.appendChild(right);
+                container.appendChild(div);
+            });
+        }
+
+        document.getElementById('save-history-btn').addEventListener('click', () => {
+            const newItem = {
+                date: new Date().toLocaleString(),
+                totalCost: state.totalCost,
+                members: JSON.parse(JSON.stringify(state.members))
+            };
+            history.unshift(newItem);
+            if(history.length > 10) history.pop(); // 最大10件
+            localStorage.setItem('vf_hair_calc_history', JSON.stringify(history));
+            renderHistory();
+            alert('現在の計算結果を履歴に保存しました！');
+        });
+
+        document.getElementById('clear-history-btn').addEventListener('click', () => {
+            if(confirm('保存された履歴をすべて削除しますか？')) {
+                history = [];
+                localStorage.removeItem('vf_hair_calc_history');
+                renderHistory();
+            }
+        });
+
+        // 初期化実行
+        document.getElementById('total-cost').value = state.totalCost;
+        renderMembers();
+        calculateAndRender();
+        renderHistory();
+    </script>
+</body>
+</html>
